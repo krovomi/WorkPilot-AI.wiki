@@ -2,7 +2,7 @@
 
 **WorkPilot AI** is an autonomous multi-agent coding framework that **plans, builds, and validates** software for you. Describe a goal — WorkPilot AI handles analysis, breakdown, implementation, testing, review and merge.
 
-![WorkPilot AI Kanban Board](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/main/.github/assets/WorkPilot-AI-Kanban.png)
+![WorkPilot AI Kanban Board](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
 
 ---
 
