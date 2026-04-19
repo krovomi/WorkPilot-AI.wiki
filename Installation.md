@@ -100,8 +100,8 @@ The OAuth token is saved in your OS keychain (macOS Keychain / Windows Credentia
 | Grok / xAI | API Key | `XAI_API_KEY` |
 | Ollama (local) | Endpoint | `OLLAMA_BASE_URL` |
 | Azure OpenAI | API Key + Endpoint | `AZURE_OPENAI_*` |
-| GitHub Copilot | OAuth | Via UI |
-| OpenAI-compatible custom | API Key | Via UI |
+| GitHub Copilot | OAuth | via UI |
+| OpenAI-compatible custom | API Key | via UI |
 <!-- AUTOGEN:PROVIDERS:END -->
 
 👉 More details: [AI Providers](AI-Providers)

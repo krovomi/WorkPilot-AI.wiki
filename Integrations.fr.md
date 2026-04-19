@@ -3,7 +3,15 @@
 WorkPilot AI se connecte à vos outils habituels pour importer des issues, créer des PRs, notifier votre équipe, et étendre les capacités des agents.
 
 <!-- AUTOGEN:INTEGRATIONS:START -->
-<!-- Liste régénérée depuis apps/backend/integrations/ par scripts/wiki/generate_inventories.py -->
+| Intégration | Chemin |
+|-------------|--------|
+| **azure_devops** | [apps/backend/integrations/azure_devops](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/azure_devops) |
+| **graphiti** | [apps/backend/integrations/graphiti](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/graphiti) |
+| **linear** | [apps/backend/integrations/linear](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/linear) |
+| **windsurf_mcp** | [apps/backend/integrations/windsurf_mcp.py](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/windsurf_mcp.py) |
+| **windsurf_proxy** | [apps/backend/integrations/windsurf_proxy](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/windsurf_proxy) |
+
+_Auto-generated from `apps/backend/integrations/` · 5 integrations._
 <!-- AUTOGEN:INTEGRATIONS:END -->
 
 ---

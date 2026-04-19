@@ -7,16 +7,16 @@ WorkPilot AI est **multi-fournisseurs** : vous pouvez utiliser Claude, OpenAI, G
 ## 🎯 Fournisseurs supportés
 
 <!-- AUTOGEN:PROVIDERS:START -->
-| Fournisseur | Méthode d'authentification | Notes |
-|-------------|---------------------------|-------|
-| **Anthropic Claude** | OAuth (abonnement) **ou** API Key | Recommandé — compatibilité max |
-| **OpenAI** | OAuth (abonnement) **ou** API Key | GPT-4, GPT-4o… |
-| **Google Gemini** | API Key | Gemini 1.5 Pro, 2.0 Flash |
-| **Grok / xAI** | API Key | Grok 2, Grok 2-Mini |
-| **Ollama** | Endpoint local | Modèles locaux (Llama, Mistral, Qwen…) |
-| **Azure OpenAI** | API Key + Endpoint | Pour les déploiements Azure |
-| **GitHub Copilot** | OAuth (abonnement) **ou** API Key | Intégration native |
-| **Endpoint custom OpenAI-compatible** | API Key + base URL | ex : **z.ai** pour les modèles GLM, Together.ai, Fireworks… |
+| Fournisseur | Authentification | Variable d'environnement |
+|-------------|------------------|-------------------------|
+| Anthropic Claude | OAuth / API Key | `ANTHROPIC_API_KEY` |
+| OpenAI | OAuth / API Key | `OPENAI_API_KEY` |
+| Google Gemini | API Key | `GOOGLE_API_KEY` |
+| Grok / xAI | API Key | `XAI_API_KEY` |
+| Ollama (local) | Endpoint | `OLLAMA_BASE_URL` |
+| Azure OpenAI | API Key + Endpoint | `AZURE_OPENAI_*` |
+| GitHub Copilot | OAuth | via UI |
+| OpenAI-compatible custom | API Key | via UI |
 <!-- AUTOGEN:PROVIDERS:END -->
 
 ---

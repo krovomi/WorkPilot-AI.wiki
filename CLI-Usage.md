@@ -6,7 +6,7 @@ WorkPilot AI ships a CLI for headless use and CI/CD integration.
 
 <!-- AUTOGEN:CLI:START -->
 ```
-_(auto-generated from `python -m workpilot --help` and `docs/CLI-USAGE.md`)_
+Source: `docs/CLI-USAGE.md`
 ```
 <!-- AUTOGEN:CLI:END -->
 

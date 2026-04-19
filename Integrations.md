@@ -5,9 +5,15 @@
 WorkPilot AI connects to third-party systems for issue tracking, source hosting, and tool execution (MCP).
 
 <!-- AUTOGEN:INTEGRATIONS:START -->
-| Integration | Path | Status |
-|-------------|------|--------|
-| _(auto-generated from `apps/backend/integrations/`)_ | | |
+| Integration | Path |
+|-------------|------|
+| **azure_devops** | [apps/backend/integrations/azure_devops](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/azure_devops) |
+| **graphiti** | [apps/backend/integrations/graphiti](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/graphiti) |
+| **linear** | [apps/backend/integrations/linear](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/linear) |
+| **windsurf_mcp** | [apps/backend/integrations/windsurf_mcp.py](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/windsurf_mcp.py) |
+| **windsurf_proxy** | [apps/backend/integrations/windsurf_proxy](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/integrations/windsurf_proxy) |
+
+_Auto-generated from `apps/backend/integrations/` · 5 integrations._
 <!-- AUTOGEN:INTEGRATIONS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
