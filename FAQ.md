@@ -1,204 +1,204 @@
-# FAQ — Questions fréquentes
+# FAQ — Frequently Asked Questions
 
 ---
 
-## 🎯 Général
+## 🎯 General
 
-### Qu'est-ce que WorkPilot AI, en une phrase ?
-Un **framework autonome multi-agents** qui planifie, code et valide des logiciels à votre place, à partir d'une description en langage naturel.
+### What is WorkPilot AI, in one sentence?
+An **autonomous multi-agent framework** that plans, codes, and validates software on your behalf, from a natural-language description.
 
-### Quelle différence avec Copilot ou Cursor ?
-Copilot et Cursor vous assistent pendant que **vous** codez (autocomplétion, chat). WorkPilot AI **exécute des tâches complètes** de bout en bout : il planifie, code, teste, valide, corrige si besoin, puis vous propose une fusion. Vous restez dans la boucle via deux points de contrôle : l'approbation de la spec et la fusion.
+### How is it different from Copilot or Cursor?
+Copilot and Cursor assist **you** while you code (autocomplete, chat). WorkPilot AI **executes full tasks** end to end: it plans, codes, tests, validates, fixes if needed, then proposes a merge. You stay in the loop via two checkpoints: spec approval and merge.
 
-### Est-ce gratuit ?
-WorkPilot AI est **open source sous AGPL-3.0** — gratuit à utiliser. Les coûts IA (appels Claude, OpenAI…) sont à votre charge et dépendent de votre abonnement / usage de clés API.
+### Is it free?
+WorkPilot AI is **open source under AGPL-3.0** — free to use. AI costs (Claude, OpenAI calls…) are on you and depend on your subscription / API key usage.
 
-### Puis-je l'utiliser en entreprise ?
-Oui, sous réserve de respecter l'AGPL-3.0 :
-- Usage interne : aucune obligation supplémentaire
-- Redistribution modifiée ou SaaS exposé : votre code modifié doit aussi être AGPL-3.0
+### Can I use it in a company?
+Yes, subject to AGPL-3.0:
+- Internal use: no extra obligation
+- Modified redistribution or exposed SaaS: your modified code must also be AGPL-3.0
 
-Une **licence commerciale closed-source** est disponible — contactez l'équipe.
+A **closed-source commercial license** is available — contact the team.
 
 ---
 
-## 💰 Coût et modèles IA
+## 💰 Cost and AI models
 
-### Combien ça coûte de faire tourner WorkPilot AI ?
-Cela dépend entièrement du fournisseur IA, du modèle choisi, et de la taille de vos tâches. À titre indicatif :
-- Tâche SIMPLE avec Claude Haiku : quelques centimes
-- Tâche STANDARD avec Claude Sonnet : 0,10 à 1 €
-- Tâche COMPLEX avec Claude Opus : 1 à 10 € ou plus
+### How much does it cost to run WorkPilot AI?
+It fully depends on the AI provider, chosen model, and task size. Rough guidance:
+- SIMPLE task with Claude Haiku: a few cents
+- STANDARD task with Claude Sonnet: €0.10–€1
+- COMPLEX task with Claude Opus: €1–€10 or more
 
-Utilisez le **Cost Estimator** avant de lancer, et surveillez le **Analytics Dashboard** après.
+Use the **Cost Estimator** before launching, and watch the **Analytics Dashboard** afterwards.
 
-### Puis-je utiliser mon abonnement Claude / ChatGPT ?
-Oui. WorkPilot AI supporte **OAuth** pour Claude et OpenAI — pas besoin d'API key payante si vous avez déjà un abonnement actif.
+### Can I use my Claude / ChatGPT subscription?
+Yes. WorkPilot AI supports **OAuth** for Claude and OpenAI — no paid API key needed if you already have an active subscription.
 
-### Quel modèle choisir pour quel usage ?
-Stratégie recommandée :
-| Tâche | Modèle |
-|-------|--------|
+### Which model for which use?
+Recommended strategy:
+| Task | Model |
+|------|-------|
 | Spec creation | Sonnet |
-| Planning complexe | Opus |
+| Complex planning | Opus |
 | Coding | Sonnet |
-| QA Review simple | Haiku ou Sonnet |
+| Simple QA Review | Haiku or Sonnet |
 | QA Fix | Sonnet |
 
-Utilisez **Arena Mode** pour comparer et affiner.
+Use **Arena Mode** to compare and refine.
 
-### Peut-on tourner 100 % hors-ligne ?
-Oui, avec **Ollama** (modèles locaux) + embeddings Graphiti locaux. La qualité sera inférieure aux modèles cloud de pointe mais l'option existe pour la confidentialité max.
-
----
-
-## 🔐 Sécurité et confidentialité
-
-### Mon code est-il envoyé à Anthropic / OpenAI ?
-**Oui, les fichiers utilisés** dans le contexte d'une tâche sont envoyés au fournisseur IA. C'est comment les LLM fonctionnent.
-
-Pour limiter :
-- Le filtrage **redacte automatiquement** les secrets détectés
-- `.env`, `.git`, `node_modules/` sont **exclus par défaut**
-- Vous pouvez désactiver l'envoi de fichiers spécifiques via `.workpilotignore`
-
-### Comment sont stockés mes credentials ?
-Jamais en clair. Toujours dans le trousseau OS natif :
-- macOS : Keychain
-- Windows : Credential Manager
-- Linux : libsecret / kwallet
-
-### L'IA peut-elle exécuter `rm -rf` sur ma machine ?
-**Non.** L'allowlist dynamique bloque systématiquement les commandes destructrices, et toutes les opérations filesystem sont confinées au répertoire projet.
-
-### Que se passe-t-il si un agent « déraille » ?
-- Les changements sont dans un **worktree isolé** (main intacte)
-- Vous pouvez **abort** à tout moment
-- Un **Discard** supprime tout sans toucher à main
-- Les 50 itérations max de QA empêchent les boucles infinies
-- Le budget de tokens est plafonné (`Paramètres → Sécurité → Budget max`)
+### Can it run 100% offline?
+Yes, with **Ollama** (local models) + local Graphiti embeddings. Quality will be lower than frontier cloud models, but the option exists for max privacy.
 
 ---
 
-## 🧠 Modèles et qualité
+## 🔐 Security and privacy
 
-### L'IA fait des erreurs. Comment je me protège ?
-Plusieurs garde-fous :
-- **Spec Review** : vous approuvez avant exécution
-- **Human Review** : vous inspectez le diff avant fusion
-- **Worktree isolé** : main inchangée tant que non fusionnée
-- **QA automatique** : critères d'acceptation validés par un agent indépendant
-- **AI Review** : 2e agent critique le diff
-- **Tests obligatoires** (via critères d'acceptation)
+### Is my code sent to Anthropic / OpenAI?
+**Yes — files used** in a task's context are sent to the AI provider. That's how LLMs work.
 
-### Pourquoi ma tâche échoue toujours au QA ?
-Les causes les plus fréquentes :
-1. **Critères d'acceptation flous** — réécrivez-les mesurables
-2. **Tests flaky** existants qui ne passent pas toujours
-3. **Contexte incomplet** — l'agent n'a pas vu un fichier pertinent
-4. **Conflit entre critères** — deux exigences incompatibles
+To limit:
+- Filtering **auto-redacts** detected secrets
+- `.env`, `.git`, `node_modules/` are **excluded by default**
+- You can disable sending specific files via `.workpilotignore`
 
-Consultez **Agent Replay** pour voir exactement où ça coince.
+### How are my credentials stored?
+Never in plaintext. Always in the native OS keychain:
+- macOS: Keychain
+- Windows: Credential Manager
+- Linux: libsecret / kwallet
 
-### Les agents peuvent-ils se tromper silencieusement ?
-Théoriquement oui. C'est pour ça que :
-- Les critères d'acceptation sont vérifiés par un **agent indépendant** (QA Reviewer)
-- Un **Workflow Logger** trace tout
-- Vous **reviewez** le diff avant fusion
-- L'**AI Review** offre un 2e regard IA
+### Can the AI run `rm -rf` on my machine?
+**No.** The dynamic allowlist systematically blocks destructive commands, and all filesystem operations are confined to the project directory.
 
-Conseil : ne fusionnez jamais à l'aveugle une tâche dont vous ne comprenez pas le diff.
+### What if an agent "goes rogue"?
+- Changes live in an **isolated worktree** (main stays intact)
+- You can **abort** anytime
+- A **Discard** removes everything without touching main
+- The 50 QA iterations cap prevents infinite loops
+- Token budget is capped (`Settings → Security → Max budget`)
 
 ---
 
-## 🏗 Utilisation
+## 🧠 Models and quality
 
-### Puis-je utiliser WorkPilot AI sur n'importe quel projet ?
-Le projet doit être un **dépôt Git initialisé**. Les frameworks suivants sont détectés automatiquement (liste non exhaustive) : React, Vue, Angular, Svelte, Django, Flask, FastAPI, Express, NestJS, Next.js, Nuxt, Rust/Cargo, Go, Java/Maven, Java/Gradle.
+### The AI makes mistakes. How do I protect myself?
+Multiple safeguards:
+- **Spec Review**: you approve before execution
+- **Human Review**: you inspect the diff before merge
+- **Isolated worktree**: main unchanged until merged
+- **Automatic QA**: acceptance criteria validated by an independent agent
+- **AI Review**: a second agent critiques the diff
+- **Tests required** (via acceptance criteria)
 
-Pour les stacks non détectées, vous pouvez configurer manuellement les commandes de build et test dans **Paramètres → Projet**.
+### Why does my task keep failing QA?
+Most common causes:
+1. **Fuzzy acceptance criteria** — rewrite them measurable
+2. **Flaky existing tests** that don't always pass
+3. **Incomplete context** — the agent didn't see a relevant file
+4. **Conflicting criteria** — two incompatible requirements
 
-### Puis-je travailler sur plusieurs projets en même temps ?
-Oui. Chaque projet a son propre contexte, mémoire, paramètres. Basculez entre projets via la liste en haut à gauche.
+Check **Agent Replay** to see exactly where it's stuck.
 
-### Peut-on exécuter des tâches en parallèle ?
-Oui — jusqu'à **12 agents simultanés** (configurable). Chaque tâche = un worktree isolé, pas d'interférence.
+### Can agents fail silently?
+In theory yes. That's why:
+- Acceptance criteria are verified by an **independent agent** (QA Reviewer)
+- A **Workflow Logger** traces everything
+- You **review** the diff before merge
+- **AI Review** offers a second AI pair of eyes
 
-### Mon IDE est VS Code / JetBrains. Comment j'intègre ?
-WorkPilot AI est une **application standalone**. Travaillez en parallèle :
-- VS Code pour écrire vous-même
-- WorkPilot AI pour déléguer des tâches à des agents
-
-Une intégration IDE est dans la [roadmap](Roadmap).
-
-### Puis-je exécuter WorkPilot AI sur un serveur sans écran ?
-Oui, utilisez la **CLI** : voir [Utilisation CLI](CLI-Usage). C'est aussi l'approche recommandée pour CI/CD.
-
----
-
-## 🧪 Développement et contribution
-
-### Je veux contribuer. Par où commencer ?
-- Lisez [Contribuer](Contribuer)
-- Parcourez les issues labellisées `good first issue`
-- Rejoignez le [Discord](https://discord.gg/KCXaPBr4Dj)
-
-### Puis-je ajouter un nouveau fournisseur IA ?
-Oui — le code est modulaire. Voir `apps/backend/integrations/` et le code de Claude/OpenAI comme référence. Ouvrez une issue pour discuter avant de coder.
-
-### Comment ajouter un nouvel agent spécialisé ?
-1. Créez un prompt dans `apps/backend/prompts/<nom>.md`
-2. Créez une invocation via `create_client(agent_type="<nom>")`
-3. Ajoutez l'entrée UI (bouton, palette) — côté frontend
-4. Ajoutez les traductions i18n
+Tip: never blindly merge a task whose diff you don't understand.
 
 ---
 
-## 📦 Releases et mises à jour
+## 🏗 Usage
 
-### Les mises à jour sont-elles automatiques ?
-Oui, sur desktop — WorkPilot AI vérifie périodiquement et propose la mise à jour en bannière. Vous pouvez désactiver dans **Paramètres → Avancé → Auto-update**.
+### Can I use WorkPilot AI on any project?
+The project must be an **initialized Git repository**. These frameworks are detected automatically (non-exhaustive): React, Vue, Angular, Svelte, Django, Flask, FastAPI, Express, NestJS, Next.js, Nuxt, Rust/Cargo, Go, Java/Maven, Java/Gradle.
 
-### Release stable vs beta ?
-- **Stable** : recommandé pour tous
-- **Beta** : fonctionnalités en avant-première, potentiellement instable
+For non-detected stacks, you can manually configure build and test commands in **Settings → Project**.
 
-Changez dans **Paramètres → Avancé → Channel**.
+### Can I work on multiple projects at once?
+Yes. Each project has its own context, memory, and settings. Switch between projects via the list in the top-left.
 
-### Comment vérifier l'intégrité d'un téléchargement ?
-Chaque release inclut des **SHA256** et un **scan VirusTotal** publié en commentaire de release. Voir [Sécurité](Securite#intégrité-des-releases).
+### Can I run tasks in parallel?
+Yes — up to **12 simultaneous agents** (configurable). Each task = one isolated worktree, no interference.
 
----
+### My IDE is VS Code / JetBrains. How do I integrate?
+WorkPilot AI is a **standalone app**. Work in parallel:
+- VS Code to write yourself
+- WorkPilot AI to delegate tasks to agents
 
-## 🧭 Mémoire et context
+An IDE integration is on the [roadmap](Roadmap).
 
-### Graphiti prend beaucoup de place ?
-Non, quelques MB par projet en général. La compaction périodique (`--compact`) maintient la taille.
-
-### Puis-je désactiver la mémoire ?
-Oui : `GRAPHITI_ENABLED=false` ou **Paramètres → Mémoire → Désactiver**. Chaque tâche partira alors de zéro.
-
-### Les mémoires sont-elles partagées entre projets ?
-Non, chaque projet a son propre graphe. C'est voulu : les conventions du projet A ne doivent pas polluer le projet B.
+### Can I run WorkPilot AI on a headless server?
+Yes, use the **CLI**: see [CLI Usage](CLI-Usage). This is also the recommended approach for CI/CD.
 
 ---
 
-## 🌍 Internationalisation
+## 🧪 Development and contribution
 
-### WorkPilot AI existe en quelles langues ?
-**Français** et **Anglais** officiellement. D'autres langues peuvent être ajoutées par contribution — voir [Contribuer](Contribuer#i18n).
+### I want to contribute. Where do I start?
+- Read [Contributing](Contributing)
+- Browse issues labeled `good first issue`
+- Join [Discord](https://discord.gg/KCXaPBr4Dj)
 
-### Comment changer la langue ?
-**Paramètres → Langue** — bascule instantanée.
+### Can I add a new AI provider?
+Yes — the code is modular. See `apps/backend/integrations/` and Claude/OpenAI code as a reference. Open an issue to discuss before coding.
 
-### L'IA répond-elle en français ?
-Oui, si la langue de l'interface est en français ET si le projet le permet (les commentaires de code restent souvent en anglais selon les conventions projet). Vous pouvez aussi préciser dans la spec : « les messages d'erreur doivent être en français ».
+### How do I add a new specialized agent?
+1. Create a prompt at `apps/backend/prompts/<name>.md`
+2. Create an invocation via `create_client(agent_type="<name>")`
+3. Add the UI entry (button, palette) — frontend side
+4. Add i18n translations
 
 ---
 
-## 🆘 Problèmes non listés ?
+## 📦 Releases and updates
 
-- Consultez [Dépannage](Depannage)
-- Cherchez dans les [Issues GitHub](https://github.com/tleub-ebp/WorkPilot-AI/issues)
-- Posez la question sur [Discussions](https://github.com/tleub-ebp/WorkPilot-AI/discussions)
-- Rejoignez le [Discord](https://discord.gg/KCXaPBr4Dj)
+### Are updates automatic?
+Yes, on desktop — WorkPilot AI checks periodically and offers the update in a banner. You can disable in **Settings → Advanced → Auto-update**.
+
+### Stable release vs beta?
+- **Stable**: recommended for everyone
+- **Beta**: early features, potentially unstable
+
+Change in **Settings → Advanced → Channel**.
+
+### How do I verify download integrity?
+Every release includes **SHA256** and a **VirusTotal scan** published in the release comments. See [Security](Security#release-integrity).
+
+---
+
+## 🧭 Memory and context
+
+### Does Graphiti take a lot of space?
+No, a few MB per project typically. Periodic compaction (`--compact`) keeps size in check.
+
+### Can I disable memory?
+Yes: `GRAPHITI_ENABLED=false` or **Settings → Memory → Disable**. Each task then starts from zero.
+
+### Is memory shared between projects?
+No, each project has its own graph. This is deliberate: project A's conventions shouldn't pollute project B.
+
+---
+
+## 🌍 Internationalization
+
+### What languages does WorkPilot AI support?
+**French** and **English** officially. Other languages can be added by contribution — see [Contributing](Contributing#i18n).
+
+### How do I change language?
+**Settings → Language** — instant switch.
+
+### Does the AI reply in English?
+Yes, if the UI language is English AND the project allows it (code comments often stay in English per project convention). You can also specify in the spec: "error messages should be in English".
+
+---
+
+## 🆘 Issue not listed?
+
+- See [Troubleshooting](Troubleshooting)
+- Search [GitHub Issues](https://github.com/tleub-ebp/WorkPilot-AI/issues)
+- Ask in [Discussions](https://github.com/tleub-ebp/WorkPilot-AI/discussions)
+- Join [Discord](https://discord.gg/KCXaPBr4Dj)

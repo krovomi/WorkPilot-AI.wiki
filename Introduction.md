@@ -1,96 +1,96 @@
-# Introduction à WorkPilot AI
+# Introduction to WorkPilot AI
 
-## Qu'est-ce que WorkPilot AI ?
+## What is WorkPilot AI?
 
-**WorkPilot AI** est une application de bureau (disponible aussi en ligne de commande) qui vous permet de **décrire un objectif logiciel en langage naturel** — et laisse des agents d'intelligence artificielle s'occuper de tout le cycle de développement : planification, implémentation, tests, revue qualité, puis fusion.
+**WorkPilot AI** is a desktop application (also available as a CLI) that lets you **describe a software goal in natural language** — and lets AI agents handle the entire development cycle: planning, implementation, testing, quality review, then merge.
 
-Plutôt que de copier-coller du code généré par une IA dans votre éditeur, WorkPilot AI :
+Instead of copying AI-generated code into your editor, WorkPilot AI:
 
-1. **Analyse votre projet** automatiquement (framework, langage, outils de test…)
-2. **Crée une spécification détaillée** à partir de votre demande
-3. **Décompose le travail** en sous-tâches ordonnées
-4. **Code** dans un espace de travail isolé (git worktree)
-5. **Valide** avec un agent QA qui vérifie les critères d'acceptation
-6. **Corrige** automatiquement ce qui ne passe pas
-7. **Propose** une fusion sémantique vers votre branche principale
+1. **Analyzes your project** automatically (framework, language, test tooling…)
+2. **Creates a detailed spec** from your request
+3. **Breaks the work down** into ordered subtasks
+4. **Codes** in an isolated workspace (git worktree)
+5. **Validates** with a QA agent that checks acceptance criteria
+6. **Fixes** automatically anything that fails
+7. **Proposes a semantic merge** back to your main branch
 
-Tout cela sans jamais toucher à votre branche `main` tant que vous n'avez pas validé.
-
----
-
-## À qui s'adresse WorkPilot AI ?
-
-### 🎯 Développeurs individuels
-- Prototyper plus vite des fonctionnalités
-- Automatiser les tâches répétitives (refactoring, migrations, tests)
-- Explorer un codebase inconnu avec l'agent Insights
-
-### 🏢 Équipes et entreprises
-- Automatiser le triage et la résolution d'issues GitHub/GitLab/Jira
-- Revues de PR assistées par IA
-- Génération de tests et de documentation à l'échelle
-- Réponse automatique aux incidents (Self-Healing)
-
-### 🎓 Apprenants et curieux
-- **Learning Mode** — comprendre les décisions des agents étape par étape
-- **Pair Programming** — coder en binôme avec une IA
-- **Arena Mode** — comparer plusieurs modèles IA sur la même tâche
+All of this without ever touching your `main` branch until you approve.
 
 ---
 
-## En quoi est-ce différent des autres outils IA ?
+## Who is WorkPilot AI for?
 
-| Outil typique (Copilot, Cursor…) | WorkPilot AI |
-|----------------------------------|--------------|
-| Autocomplétion ou chat inline | **Agents autonomes** qui travaillent de bout en bout |
-| Un seul modèle à la fois | **Multi-fournisseurs + multi-comptes**, bascule auto en cas de rate limit |
-| Vous pilotez à chaque étape | **Pipeline autonome** : Planner → Coder → QA → Fixer |
-| Modifie directement vos fichiers | **Worktrees isolés** — votre `main` reste intacte |
-| Pas de vision de l'ensemble | **Kanban visuel** + **Mission Control** pour orchestrer plusieurs agents |
-| Sans mémoire entre sessions | **Graphiti** — mémoire graphe persistante |
+### 🎯 Individual developers
+- Prototype features faster
+- Automate repetitive tasks (refactoring, migrations, tests)
+- Explore an unfamiliar codebase with the Insights agent
 
----
+### 🏢 Teams and enterprises
+- Automate triage and resolution of GitHub/GitLab/Jira issues
+- AI-assisted PR reviews
+- Test and documentation generation at scale
+- Automated incident response (Self-Healing)
 
-## Fonctionnalités phares
-
-### 🔄 Pipeline autonome de développement
-Chaque tâche traverse un pipeline complet : un **Planner** évalue la complexité, un **Coder** implémente (avec des sous-agents parallèles si nécessaire), un **QA Reviewer** valide les critères d'acceptation, et un **QA Fixer** corrige automatiquement jusqu'à 50 itérations si besoin.
-
-### 🎛 Multi-agents et parallélisme
-Jusqu'à **12 terminaux d'agents simultanés**. Orchestrez plusieurs builds en parallèle depuis le **Mission Control** — un tableau de bord style NASA affichant le statut en temps réel, la consommation de tokens, les fichiers modifiés et le raisonnement de chaque agent.
-
-### 🏝 Espaces de travail isolés
-Chaque tâche s'exécute dans un **git worktree dédié**. Votre branche principale n'est jamais modifiée tant que vous n'avez pas approuvé la fusion. Un moteur de **fusion sémantique IA** résout les conflits lorsque plusieurs worktrees reviennent sur `main`.
-
-### 🔐 Sécurité à trois couches
-1. **Sandbox OS** — les commandes bash s'exécutent en isolation
-2. **Restrictions filesystem** — opérations limitées au répertoire projet
-3. **Allowlist dynamique** — seules les commandes approuvées pour la stack détectée sont autorisées
-
-### 🌍 Multilingue et multi-thèmes
-Interface complète en **français et anglais**, **7+ thèmes de couleurs** (Default, Dusk, Lime, Ocean, Retro, Neo…) avec variantes claire et sombre.
-
-### 🧠 Mémoire persistante (Graphiti)
-Les agents retiennent les insights d'une session à l'autre grâce à un **graphe sémantique**. Ils n'ont plus à redécouvrir votre architecture à chaque tâche.
-
-### 🔌 Intégrations riches
-GitHub, GitLab, Azure DevOps, Linear, Jira, Windsurf, MCP Marketplace. Importez des issues, laissez une IA les investiguer, générez des PR automatiquement.
+### 🎓 Learners and curious minds
+- **Learning Mode** — understand agent decisions step by step
+- **Pair Programming** — code side-by-side with an AI
+- **Arena Mode** — compare multiple AI models on the same task
 
 ---
 
-## Cas d'usage concrets
+## How is it different from other AI tools?
 
-| Situation | Ce que fait WorkPilot AI |
-|-----------|--------------------------|
-| « Ajoute l'authentification OAuth à mon API » | Planifie, code, teste, documente — dans un worktree isolé |
-| « Trie les 50 issues GitHub ouvertes » | Importe, catégorise par sévérité, propose des investigations |
-| « Migre ce projet React 17 → React 19 » | Utilise le Migration Agent avec détection de breaking changes |
-| « Pourquoi ce test échoue en CI ? » | Self-Healing analyse le log, propose et applique un fix |
-| « Explique-moi cette base de code » | L'agent **Insights** répond avec recherche sémantique |
-| « Compare Claude vs GPT-4 sur cette refacto » | **Arena Mode** exécute la même tâche sur plusieurs modèles |
+| Typical tool (Copilot, Cursor…) | WorkPilot AI |
+|--------------------------------|--------------|
+| Inline autocomplete or chat | **Autonomous agents** that work end to end |
+| One model at a time | **Multi-provider + multi-account**, auto-switches on rate limit |
+| You drive every step | **Autonomous pipeline**: Planner → Coder → QA → Fixer |
+| Modifies your files directly | **Isolated worktrees** — your `main` stays untouched |
+| No global view | **Visual Kanban** + **Mission Control** to orchestrate many agents |
+| No cross-session memory | **Graphiti** — persistent graph memory |
 
 ---
 
-## Prochaine étape
+## Flagship features
 
-➡️ [Installation & Démarrage rapide](Installation)
+### 🔄 Autonomous development pipeline
+Every task flows through a full pipeline: a **Planner** assesses complexity, a **Coder** implements (with parallel subagents if needed), a **QA Reviewer** validates acceptance criteria, and a **QA Fixer** automatically corrects issues for up to 50 iterations.
+
+### 🎛 Multi-agent parallelism
+Up to **12 simultaneous agent terminals**. Orchestrate multiple builds in parallel from **Mission Control** — a NASA-style dashboard showing real-time status, token consumption, file changes, and per-agent reasoning.
+
+### 🏝 Isolated workspaces
+Each task runs in a **dedicated git worktree**. Your main branch is never modified until you approve the merge. An **AI-powered semantic merge engine** resolves conflicts when multiple worktrees come back to `main`.
+
+### 🔐 Three-layer security
+1. **OS Sandbox** — bash commands run in isolation
+2. **Filesystem restrictions** — operations limited to the project directory
+3. **Dynamic allowlist** — only commands approved for the detected stack are allowed
+
+### 🌍 Multilingual, multi-theme
+Full **French and English** UI, **7+ color themes** (Default, Dusk, Lime, Ocean, Retro, Neo…) each with light and dark variants.
+
+### 🧠 Persistent memory (Graphiti)
+Agents retain insights across sessions via a **semantic graph**. They no longer need to rediscover your architecture on every task.
+
+### 🔌 Rich integrations
+GitHub, GitLab, Azure DevOps, Linear, Jira, Windsurf, MCP Marketplace. Import issues, let AI investigate them, auto-create PRs.
+
+---
+
+## Concrete use cases
+
+| Situation | What WorkPilot AI does |
+|-----------|------------------------|
+| "Add OAuth authentication to my API" | Plans, codes, tests, documents — all in an isolated worktree |
+| "Triage the 50 open GitHub issues" | Imports, categorizes by severity, proposes investigations |
+| "Migrate this project from React 17 → 19" | Uses the Migration Agent with breaking-change detection |
+| "Why does this test fail in CI?" | Self-Healing analyzes the log, proposes and applies a fix |
+| "Explain this codebase to me" | The **Insights** agent answers with semantic search |
+| "Compare Claude vs GPT-4 on this refactor" | **Arena Mode** runs the same task on multiple models |
+
+---
+
+## Next step
+
+➡️ [Installation & Quick Start](Installation)

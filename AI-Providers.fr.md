@@ -6,6 +6,7 @@ WorkPilot AI est **multi-fournisseurs** : vous pouvez utiliser Claude, OpenAI, G
 
 ## 🎯 Fournisseurs supportés
 
+<!-- AUTOGEN:PROVIDERS:START -->
 | Fournisseur | Méthode d'authentification | Notes |
 |-------------|---------------------------|-------|
 | **Anthropic Claude** | OAuth (abonnement) **ou** API Key | Recommandé — compatibilité max |
@@ -16,6 +17,7 @@ WorkPilot AI est **multi-fournisseurs** : vous pouvez utiliser Claude, OpenAI, G
 | **Azure OpenAI** | API Key + Endpoint | Pour les déploiements Azure |
 | **GitHub Copilot** | OAuth (abonnement) **ou** API Key | Intégration native |
 | **Endpoint custom OpenAI-compatible** | API Key + base URL | ex : **z.ai** pour les modèles GLM, Together.ai, Fireworks… |
+<!-- AUTOGEN:PROVIDERS:END -->
 
 ---
 

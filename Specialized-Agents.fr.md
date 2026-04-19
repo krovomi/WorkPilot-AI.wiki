@@ -2,6 +2,10 @@
 
 Au-delà du pipeline principal (Planner / Coder / QA), WorkPilot AI inclut une bibliothèque d'**agents spécialisés** utilisables à la demande, depuis le Kanban, la palette de commandes ou la CLI.
 
+<!-- AUTOGEN:AGENTS:START -->
+<!-- Tableau régénéré automatiquement depuis apps/backend/prompts/ par scripts/wiki/generate_inventories.py -->
+<!-- AUTOGEN:AGENTS:END -->
+
 ---
 
 ## 🧪 Test Generator

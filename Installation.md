@@ -1,76 +1,76 @@
-# Installation & Démarrage rapide
+# Installation & Quick Start
 
-Ce guide vous aide à installer WorkPilot AI sur votre machine et à le lancer pour la première fois.
+This guide helps you install WorkPilot AI and run it for the first time.
 
 ---
 
-## ✅ Prérequis système
+## ✅ System requirements
 
-### Configuration minimale
-| Ressource | Minimum | Recommandé |
-|-----------|---------|------------|
-| **OS** | Windows 10+ / macOS 10.15+ / Ubuntu 20.04+ | Dernières versions |
-| **RAM** | 8 Go | 16 Go |
-| **Stockage** | 2 Go libres | 5 Go libres |
-| **Réseau** | Connexion internet stable | — |
+### Minimum configuration
+| Resource | Minimum | Recommended |
+|----------|---------|-------------|
+| **OS** | Windows 10+ / macOS 10.15+ / Ubuntu 20.04+ | Latest versions |
+| **RAM** | 8 GB | 16 GB |
+| **Storage** | 2 GB free | 5 GB free |
+| **Network** | Stable internet | — |
 
-### Dépendances logicielles (développement depuis les sources)
-- **Node.js v24.12.0 LTS** (recommandé)
+### Software dependencies (for source development)
+- **Node.js v24.12.0 LTS** (recommended)
 - **Python 3.12+**
-- **Git** (dépôt initialisé obligatoire sur le projet cible)
+- **Git** (initialized repository required on target projects)
 - **pnpm 8+**
-- **Claude Code CLI** (recommandé) — `pnpm install -g @anthropic-ai/claude-code`
+- **Claude Code CLI** (recommended) — `pnpm install -g @anthropic-ai/claude-code`
 
 ---
 
-## 🔽 Option 1 — Application de bureau (recommandé)
+## 🔽 Option 1 — Desktop application (recommended)
 
-C'est la méthode la plus simple. Téléchargez l'installeur correspondant à votre plateforme depuis la page [**Releases**](https://github.com/tleub-ebp/WorkPilot-AI/releases).
+The easiest method. Download the installer for your platform from the [**Releases**](https://github.com/tleub-ebp/WorkPilot-AI/releases) page.
 
 ### Windows
-1. Téléchargez `WorkPilot-AI-<version>-win32-x64.exe`
-2. Double-cliquez sur l'installeur
-3. Laissez Windows vérifier la signature puis lancez l'application
+1. Download `WorkPilot-AI-<version>-win32-x64.exe`
+2. Double-click the installer
+3. Let Windows verify the signature then launch the app
 
 ### macOS
-- **Apple Silicon (M1/M2/M3)** : `WorkPilot-AI-<version>-darwin-arm64.dmg`
-- **Intel** : `WorkPilot-AI-<version>-darwin-x64.dmg`
+- **Apple Silicon (M1/M2/M3)**: `WorkPilot-AI-<version>-darwin-arm64.dmg`
+- **Intel**: `WorkPilot-AI-<version>-darwin-x64.dmg`
 
-Ouvrez le `.dmg` et glissez l'application dans `Applications`.
+Open the `.dmg` and drag the app into `Applications`.
 
 ### Linux
-- **AppImage** (universel) : `WorkPilot-AI-<version>-linux-x86_64.AppImage` — rendez-le exécutable puis lancez-le
-- **Debian/Ubuntu** : `.deb` installable via `sudo dpkg -i`
-- **Flatpak** : `.flatpak`
+- **AppImage** (universal): `WorkPilot-AI-<version>-linux-x86_64.AppImage` — make executable and run
+- **Debian/Ubuntu**: `.deb` installable via `sudo dpkg -i`
+- **Flatpak**: `.flatpak`
 
-Toutes les releases incluent des **checksums SHA256** et des scans **VirusTotal** pour vérifier l'intégrité.
+All releases ship with **SHA256 checksums** and **VirusTotal scans**.
 
 ---
 
-## 🛠 Option 2 — Depuis les sources (contributeurs)
+## 🛠 Option 2 — From source (contributors)
 
 ```bash
-# 1. Cloner le dépôt
+# 1. Clone the repository
 git clone https://github.com/tleub-ebp/WorkPilot-AI.git
 cd WorkPilot-AI
 
-# 2. Installer toutes les dépendances (Node + Python auto)
+# 2. Install all dependencies (Node + Python auto)
 pnpm install
 
-# 3. Lancer en mode développement (Electron + Vite HMR)
+# 3. Run in development mode (Electron + Vite HMR)
 pnpm run dev
 ```
 
-Le script crée automatiquement l'environnement virtuel Python et installe toutes les dépendances.
+The script automatically creates the Python virtual environment and installs all dependencies.
 
-### Installation manuelle (si l'automatique échoue)
+### Manual install (if automatic fails)
 ```bash
-# Backend Python
+# Python backend
 cd apps/backend
 uv venv && uv pip install -r requirements.txt
-# ou : python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+# or: python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 
-# Frontend Electron
+# Electron frontend
 cd ../frontend
 pnpm install
 pnpm run dev
@@ -78,83 +78,85 @@ pnpm run dev
 
 ---
 
-## 🔑 Configuration du fournisseur IA
+## 🔑 AI provider configuration
 
-À la première ouverture, WorkPilot AI vous guide pour configurer au moins **un fournisseur IA**.
+On first launch, WorkPilot AI guides you through connecting at least **one AI provider**.
 
-### Claude (recommandé — abonnement OAuth)
+### Claude (recommended — OAuth subscription)
 ```bash
 claude
-# Tapez : /login
-# Suivez le lien dans le navigateur
+# Type: /login
+# Follow the link in your browser
 ```
-Le token OAuth est automatiquement sauvegardé dans le trousseau de votre OS (Keychain macOS / Credential Manager Windows / libsecret Linux).
+The OAuth token is saved in your OS keychain (macOS Keychain / Windows Credential Manager / Linux libsecret).
 
-### Autres fournisseurs supportés
-| Fournisseur | Méthode | Variable |
-|-------------|---------|----------|
+### Supported providers
+<!-- AUTOGEN:PROVIDERS:START -->
+| Provider | Auth method | Environment variable |
+|----------|-------------|----------------------|
 | Anthropic Claude | OAuth / API Key | `ANTHROPIC_API_KEY` |
 | OpenAI | OAuth / API Key | `OPENAI_API_KEY` |
 | Google Gemini | API Key | `GOOGLE_API_KEY` |
 | Grok / xAI | API Key | `XAI_API_KEY` |
 | Ollama (local) | Endpoint | `OLLAMA_BASE_URL` |
 | Azure OpenAI | API Key + Endpoint | `AZURE_OPENAI_*` |
-| GitHub Copilot | OAuth | Via l'interface |
-| Endpoint compatible OpenAI | API Key custom | Via l'interface |
+| GitHub Copilot | OAuth | Via UI |
+| OpenAI-compatible custom | API Key | Via UI |
+<!-- AUTOGEN:PROVIDERS:END -->
 
-👉 Plus de détails : [Fournisseurs IA](Fournisseurs-IA)
+👉 More details: [AI Providers](AI-Providers)
 
 ---
 
-## 📁 Préparer votre projet
+## 📁 Prepare your project
 
-WorkPilot AI opère sur un **dépôt Git initialisé**. Assurez-vous que votre projet contient :
+WorkPilot AI operates on an **initialized Git repository**. Make sure your project contains:
 
 ```
-mon-projet/
-├── .git/                  # obligatoire
-├── package.json           # ou requirements.txt / Cargo.toml / go.mod…
+my-project/
+├── .git/                  # required
+├── package.json           # or requirements.txt / Cargo.toml / go.mod…
 └── …
 ```
 
-La **détection automatique de stack** reconnaît les frameworks courants :
-- **Frontend** : React, Vue, Angular, Svelte…
-- **Backend** : Django, Flask, FastAPI, Express, NestJS…
-- **Langages** : TypeScript, JavaScript, Python, Rust, Go, Java…
-- **Outils** : Vite, Webpack, Cargo, Poetry, Maven, Gradle…
-- **Tests** : Jest, Vitest, Pytest, Playwright, Cypress…
+**Automatic stack detection** recognizes common frameworks:
+- **Frontend**: React, Vue, Angular, Svelte…
+- **Backend**: Django, Flask, FastAPI, Express, NestJS…
+- **Languages**: TypeScript, JavaScript, Python, Rust, Go, Java…
+- **Tools**: Vite, Webpack, Cargo, Poetry, Maven, Gradle…
+- **Tests**: Jest, Vitest, Pytest, Playwright, Cypress…
 
 ---
 
-## ✔️ Vérification de l'installation
+## ✔️ Verify installation
 
 ```bash
-node --version       # v24.12.0 ou supérieur
-python --version     # 3.12 ou supérieur
+node --version       # v24.12.0 or higher
+python --version     # 3.12 or higher
 git --version
-claude --version     # si Claude Code CLI installé
+claude --version     # if Claude Code CLI is installed
 ```
 
-Dans l'application, ouvrez le panneau **Paramètres → Diagnostic** : toutes les lignes doivent être vertes.
+In the app, open **Settings → Diagnostics**: all checks should be green.
 
 ---
 
-## ❗ Dépannage rapide
+## ❗ Quick troubleshooting
 
-| Problème | Solution |
-|----------|----------|
-| Node.js introuvable | Réinstaller depuis [nodejs.org](https://nodejs.org) avec l'option "Add to PATH" |
-| Modules natifs (xterm, pty…) | `cd apps/frontend && pnpm run rebuild` |
-| Python manquant | Installer Python 3.12+ puis l'ajouter au PATH |
-| Token Claude expiré | `claude` puis `/login` |
-| API Key invalide | Vérifier les variables d'environnement dans `.env-files/.env` |
-| Problème OAuth | Révoquer dans les paramètres du fournisseur puis réautoriser |
-| UI lente | Redémarrer l'app, fermer les autres terminaux IA |
+| Problem | Solution |
+|---------|----------|
+| Node.js not found | Reinstall from [nodejs.org](https://nodejs.org) with "Add to PATH" |
+| Native modules (xterm, pty…) | `cd apps/frontend && pnpm run rebuild` |
+| Python missing | Install Python 3.12+ and add to PATH |
+| Claude token expired | `claude` then `/login` |
+| Invalid API key | Check env vars in `.env-files/.env` |
+| OAuth issue | Revoke in provider settings and re-authorize |
+| Slow UI | Restart app, close other AI terminals |
 
-Besoin de plus ? ➡️ [Dépannage complet](Depannage)
+More? ➡️ [Full troubleshooting](Troubleshooting)
 
 ---
 
-## Prochaine étape
+## Next step
 
-➡️ [Votre premier projet](Premier-projet)
+➡️ [Your first project](First-Project)
