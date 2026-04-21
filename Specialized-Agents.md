@@ -9,6 +9,7 @@ Beyond the main pipeline (Planner / Coder / QA), WorkPilot AI ships a library of
 |-------|-------------|----------|
 | `architecture_reviewer` | [apps/backend/prompts/architecture_reviewer.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_reviewer.md) | Analysis |
 | `architecture_visualizer` | [apps/backend/prompts/architecture_visualizer.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_visualizer.md) | Analysis |
+| `bounty_judge` | [apps/backend/prompts/bounty_judge.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/prompts/bounty_judge.md) | Other |
 | `breaking_change_detector` | [apps/backend/prompts/breaking_change_detector.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/prompts/breaking_change_detector.md) | Migration |
 | `browser_agent` | [apps/backend/prompts/browser_agent.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/prompts/browser_agent.md) | Browser |
 | `code_migration` | [apps/backend/prompts/code_migration.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/prompts/code_migration.md) | Migration |
@@ -67,7 +68,7 @@ Beyond the main pipeline (Planner / Coder / QA), WorkPilot AI ships a library of
 | `pr_template_filler` | [apps/backend/prompts/github/pr_template_filler.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_template_filler.md) | GitHub |
 | `spam_detector` | [apps/backend/prompts/github/spam_detector.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/prompts/github/spam_detector.md) | GitHub |
 
-_Auto-generated from `apps/backend/prompts/` · 59 agents._
+_Auto-generated from `apps/backend/prompts/` · 60 agents._
 <!-- AUTOGEN:AGENTS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->

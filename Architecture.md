@@ -17,6 +17,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/api_watcher` | [apps/backend/api_watcher](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/api_watcher) |
 | `backend/architecture` | [apps/backend/architecture](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/architecture) |
 | `backend/architecture_visualizer` | [apps/backend/architecture_visualizer](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/architecture_visualizer) |
+| `backend/bounty_board` | [apps/backend/bounty_board](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/bounty_board) |
 | `backend/browser_agent` | [apps/backend/browser_agent](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/browser_agent) |
 | `backend/carbon_profiler` | [apps/backend/carbon_profiler](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/carbon_profiler) |
 | `backend/cli` | [apps/backend/cli](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/cli) |
@@ -75,6 +76,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/streaming` | [apps/backend/streaming](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/streaming) |
 | `backend/task_logger` | [apps/backend/task_logger](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/task_logger) |
 | `backend/teams` | [apps/backend/teams](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/teams) |
+| `backend/tech_debt` | [apps/backend/tech_debt](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/tech_debt) |
 | `backend/ui` | [apps/backend/ui](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/ui) |
 | `frontend/e2e` | [apps/frontend/e2e](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/frontend/e2e) |
 | `frontend/resources` | [apps/frontend/resources](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/frontend/resources) |
