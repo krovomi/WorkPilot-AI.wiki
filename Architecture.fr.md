@@ -93,6 +93,7 @@ Vue d'ensemble de l'architecture de WorkPilot AI pour les développeurs curieux 
 | `backend/task_logger` | [apps/backend/task_logger](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/task_logger) |
 | `backend/teams` | [apps/backend/teams](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/teams) |
 | `backend/tech_debt` | [apps/backend/tech_debt](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/tech_debt) |
+| `backend/test_generation` | [apps/backend/test_generation](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/test_generation) |
 | `backend/timeline` | [apps/backend/timeline](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/timeline) |
 | `backend/ui` | [apps/backend/ui](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/ui) |
 | `backend/virtual_reviewer` | [apps/backend/virtual_reviewer](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/virtual_reviewer) |
