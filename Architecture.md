@@ -10,6 +10,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/accessibility_agent` | [apps/backend/accessibility_agent](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/accessibility_agent) |
 | `backend/adversarial_qa` | [apps/backend/adversarial_qa](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/adversarial_qa) |
 | `backend/agent_coach` | [apps/backend/agent_coach](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/agent_coach) |
+| `backend/agent_endpoints` | [apps/backend/agent_endpoints](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/agent_endpoints) |
 | `backend/agent_health` | [apps/backend/agent_health](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/agent_health) |
 | `backend/agents` | [apps/backend/agents](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/agents) |
 | `backend/analysis` | [apps/backend/analysis](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/analysis) |
@@ -34,12 +35,14 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/continuous_ai` | [apps/backend/continuous_ai](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/continuous_ai) |
 | `backend/core` | [apps/backend/core](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/core) |
 | `backend/cost_intelligence` | [apps/backend/cost_intelligence](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/cost_intelligence) |
+| `backend/dashboard` | [apps/backend/dashboard](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/dashboard) |
 | `backend/database_agent` | [apps/backend/database_agent](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/database_agent) |
 | `backend/design_to_code` | [apps/backend/design_to_code](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/design_to_code) |
 | `backend/doc_drift_detector` | [apps/backend/doc_drift_detector](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/doc_drift_detector) |
 | `backend/documentation` | [apps/backend/documentation](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/documentation) |
 | `backend/domain_agents` | [apps/backend/domain_agents](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/domain_agents) |
 | `backend/environment` | [apps/backend/environment](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/environment) |
+| `backend/event_hooks` | [apps/backend/event_hooks](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/event_hooks) |
 | `backend/flaky_test_detective` | [apps/backend/flaky_test_detective](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/flaky_test_detective) |
 | `backend/generational_tests` | [apps/backend/generational_tests](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/generational_tests) |
 | `backend/git_surgeon` | [apps/backend/git_surgeon](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/git_surgeon) |
@@ -88,10 +91,12 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/self_healing` | [apps/backend/self_healing](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/self_healing) |
 | `backend/services` | [apps/backend/services](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/services) |
 | `backend/skills` | [apps/backend/skills](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/skills) |
+| `backend/slash_commands` | [apps/backend/slash_commands](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/slash_commands) |
 | `backend/spec` | [apps/backend/spec](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/spec) |
 | `backend/spec_refinement` | [apps/backend/spec_refinement](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/spec_refinement) |
 | `backend/src` | [apps/backend/src](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/src) |
 | `backend/streaming` | [apps/backend/streaming](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/streaming) |
+| `backend/system_status` | [apps/backend/system_status](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/system_status) |
 | `backend/task_logger` | [apps/backend/task_logger](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/task_logger) |
 | `backend/teams` | [apps/backend/teams](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/teams) |
 | `backend/tech_debt` | [apps/backend/tech_debt](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/apps/backend/tech_debt) |
