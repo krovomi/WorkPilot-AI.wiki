@@ -267,6 +267,80 @@ Système d'**apprentissage analytique** continu :
 
 ---
 
+## 🧪 Formula Lab
+
+**Estimation pré-dev** du coût et du taux de succès pour chaque combinaison **Fournisseur × Modèle × Effort de raisonnement**, *avant* de lancer une tâche.
+
+- Compare des dizaines de combinaisons dans un tableau triable
+- Coûts en euros, **calibrés sur votre historique réel** (mesuré / calibré / heuristique)
+- Passe optionnelle « Affiner avec l'IA » sur les meilleures formules
+- Recherche de modèles, catalogue de prix à jour
+- Applique une formule d'un clic (provider + modèle + effort par phase)
+
+Idéal pour **négocier un budget** ou choisir la config la moins chère qui tient l'objectif de qualité.
+
+---
+
+## 🔥 Hot-Swap LLM & contrôle d'exécution
+
+Reprenez la main sur une tâche **pendant** son exécution.
+
+- **Hot-Swap LLM** — changez de fournisseur, de modèle ou d'effort de raisonnement **au prochain tour** ; le contexte est rejoué sur le nouveau moteur (fluide en Codage ; interruption + reprise en Planification/Validation)
+- **Pause & Reprise** — suspendez une tâche et reprenez plus tard, contexte intégralement préservé, éventuellement sur un autre fournisseur
+- **Refaire une phase** — relancez à la demande la Planification, le Codage ou la Validation sans repartir de zéro
+- **Flow de revue PR-first** — revue humaine guidée avec checklist DoD souple, « Valider et clore », et **abandon réversible** d'une tâche
+
+---
+
+## ⚖️ Consensus Arbiter
+
+Quand plusieurs agents émettent des avis divergents (par ex. un scan **sécurité** vs une revue **QA**), l'arbitre de consensus les **réconcilie en un verdict unique** et met en évidence les conflits fichier par fichier, plutôt que de laisser l'utilisateur trancher à l'aveugle.
+
+---
+
+## 🎓 Agent Coach
+
+Un coach qui **analyse votre usage réel** (coût, modèles, latence) reconstruit depuis l'historique des exécutions et propose :
+- des modèles moins chers à qualité équivalente
+- de meilleurs niveaux d'effort par phase
+- des ajustements de prompt par agent
+
+---
+
+## 🌱 Carbon Profiler
+
+Estime l'**énergie consommée (kWh)** et l'**empreinte carbone** de vos exécutions d'agents, agrégées par tâche et par modèle, à partir d'un registre alimenté à chaque session (avec backfill de l'historique).
+
+---
+
+## 🩺 Flaky Test Detective
+
+Analyse les **rapports de tests** pour repérer les tests **instables** (qui passent puis échouent sans changement de code).
+
+- Parseurs multi-formats : **JUnit XML** et **.NET TRX** (dispatch selon la racine du rapport)
+- Détecte le langage du projet et propose la **bonne commande** de test quand aucun rapport n'est trouvé
+- Ignore les tests non exécutés, normalise les durées
+
+---
+
+## 🚀 Release Coordinator
+
+Orchestre la **préparation des releases** : vérification de l'état de préparation, génération du changelog et coordination des montées de version.
+
+---
+
+## 🖥 Mode serveur multi-utilisateurs
+
+Déployez WorkPilot AI de façon **centralisée** pour une équipe :
+- Authentification **JWT** / **Microsoft Entra**, hachage argon2
+- **Claims** et attribution par utilisateur, gestionnaire d'exécutions partagé
+- **Inscription sur invitation** : modèle d'invitation, envoi SMTP, acceptation publique rate-limitée
+- Portail d'administration des invitations
+
+Activé via `WORKPILOT_SERVER_MODE`.
+
+---
+
 ## Prochaine étape
 
 ➡️ [Contribuer au projet](Contribuer)

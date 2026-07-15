@@ -19,6 +19,10 @@ Le menu latéral donne accès à toutes les fonctionnalités. Voici les plus imp
 | **Architecture Visualizer** | Graphes de dépendances et de modules |
 | **Changelog** | Notes de version générées automatiquement |
 | **Analytics** | Coût, consommation, temps d'exécution |
+| **Formula Lab** | Estimation coût/succès par Fournisseur × Modèle × Effort |
+| **Agent Coach** | Conseils coût/modèle basés sur l'usage réel |
+| **Carbon Profiler** | Empreinte énergie/carbone des exécutions |
+| **Agent Debugger / Replay** | Points d'arrêt live + rejeu pas-à-pas des sessions |
 | **Settings** | Fournisseurs IA, intégrations, préférences |
 
 ---
@@ -181,6 +185,15 @@ Les paramètres sont découpés en sections :
 | **Apparence** | Thème, langue, police |
 | **Sécurité** | Allowlist, paramètres de sandbox |
 | **Diagnostic** | Tests de connexion, version des dépendances |
+
+---
+
+## 🧭 Onboarding guidé
+
+Pour bien démarrer après l'installation :
+
+- **Centre de configuration (Setup Hub)** — une checklist guidée post-installation : statut des fournisseurs IA, intégrations à connecter, deep-links vers la bonne section des paramètres. Accessible depuis la barre latérale (Compass), le haut des Paramètres (« Prise en main ») et une bannière sur la page d'accueil sans projet.
+- **Visite guidée pas-à-pas** — un mode « Me guider pas à pas » avec **coachmarks** (spotlight) qui surligne chaque cible à l'écran et débloque le bouton « Suivant » une fois l'étape réellement réalisée.
 
 ---
 
