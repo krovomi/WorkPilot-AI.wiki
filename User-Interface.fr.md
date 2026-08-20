@@ -163,11 +163,11 @@ Tableau de bord de **consommation et coût** :
 ## 🎨 Personnalisation & raccourcis
 
 - **Palette de commandes** (`Cmd/Ctrl+K`) — accès clavier à toutes les fonctions, avec fuzzy search
-- **7+ thèmes** : Default, Dusk, Lime, Ocean, Retro, Neo — chacun avec variantes claire/sombre
+- **7 thèmes** : Default, Dusk, Lime, Ocean, Retro, Neo, Forest — chacun avec variantes claire/sombre
 - **Éditeur de thème custom** : color picker, preview live, import/export JSON
 - **Bilingue** : bascule Français ↔ Anglais dans les paramètres
 
-👉 Plus de détails : [Personnalisation](Personnalisation)
+👉 Plus de détails : [Personnalisation](Customization.fr)
 
 ---
 
@@ -199,4 +199,4 @@ Pour bien démarrer après l'installation :
 
 ## Prochaine étape
 
-➡️ [Créer une spec — du besoin à la spécification validée](Creer-une-spec)
+➡️ [Créer une spec — du besoin à la spécification validée](Creating-a-Spec.fr)

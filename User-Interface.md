@@ -159,7 +159,7 @@ Auto-generates **release notes** from completed tasks over a given period.
 ## 🎨 Customization & shortcuts
 
 - **Command palette** (`Cmd/Ctrl+K`) — keyboard access to all features, with fuzzy search
-- **7+ themes**: Default, Dusk, Lime, Ocean, Retro, Neo — each with light/dark variants
+- **7 themes**: Default, Dusk, Lime, Ocean, Retro, Neo, Forest — each with light/dark variants
 - **Custom theme editor**: color picker, live preview, JSON import/export
 - **Bilingual**: French ↔ English toggle in settings
 

@@ -15,11 +15,11 @@ This guide helps you install WorkPilot AI and run it for the first time.
 | **Network** | Stable internet | — |
 
 ### Software dependencies (for source development)
-- **Node.js v24.12.0 LTS** (recommended)
+- **Node.js 20+** (CI builds on Node 22)
 - **Python 3.12+**
 - **Git** (initialized repository required on target projects)
 - **pnpm 8+**
-- **Claude Code CLI** (recommended) — `pnpm install -g @anthropic-ai/claude-code`
+- **Claude Code CLI** (recommended) — `pnpm add -g @anthropic-ai/claude-code`
 
 ---
 
@@ -131,7 +131,7 @@ my-project/
 ## ✔️ Verify installation
 
 ```bash
-node --version       # v24.12.0 or higher
+node --version       # v20 or higher
 python --version     # 3.12 or higher
 git --version
 claude --version     # if Claude Code CLI is installed

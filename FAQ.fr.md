@@ -139,7 +139,7 @@ Oui, utilisez la **CLI** : voir [Utilisation CLI](CLI-Usage). C'est aussi l'appr
 ## 🧪 Développement et contribution
 
 ### Je veux contribuer. Par où commencer ?
-- Lisez [Contribuer](Contribuer)
+- Lisez [Contribuer](Contributing.fr)
 - Parcourez les issues labellisées `good first issue`
 - Rejoignez le [Discord](https://discord.gg/KCXaPBr4Dj)
 
@@ -166,7 +166,7 @@ Oui, sur desktop — WorkPilot AI vérifie périodiquement et propose la mise à
 Changez dans **Paramètres → Avancé → Channel**.
 
 ### Comment vérifier l'intégrité d'un téléchargement ?
-Chaque release inclut des **SHA256** et un **scan VirusTotal** publié en commentaire de release. Voir [Sécurité](Securite#intégrité-des-releases).
+Chaque release inclut des **SHA256** et un **scan VirusTotal** publié en commentaire de release. Voir [Sécurité](Security.fr#intégrité-des-releases).
 
 ---
 
@@ -186,7 +186,7 @@ Non, chaque projet a son propre graphe. C'est voulu : les conventions du projet 
 ## 🌍 Internationalisation
 
 ### WorkPilot AI existe en quelles langues ?
-**Français** et **Anglais** officiellement. D'autres langues peuvent être ajoutées par contribution — voir [Contribuer](Contribuer#i18n).
+**Français** et **Anglais** officiellement. D'autres langues peuvent être ajoutées par contribution — voir [Contribuer](Contributing.fr#i18n).
 
 ### Comment changer la langue ?
 **Paramètres → Langue** — bascule instantanée.
@@ -198,7 +198,7 @@ Oui, si la langue de l'interface est en français ET si le projet le permet (les
 
 ## 🆘 Problèmes non listés ?
 
-- Consultez [Dépannage](Depannage)
+- Consultez [Dépannage](Troubleshooting.fr)
 - Cherchez dans les [Issues GitHub](https://github.com/krovomi/WorkPilot-AI/issues)
 - Posez la question sur [Discussions](https://github.com/krovomi/WorkPilot-AI/discussions)
 - Rejoignez le [Discord](https://discord.gg/KCXaPBr4Dj)

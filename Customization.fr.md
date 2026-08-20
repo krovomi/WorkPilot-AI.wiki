@@ -6,7 +6,7 @@ WorkPilot AI est entièrement personnalisable : thèmes de couleurs, langue, rac
 
 ## 🎨 Thèmes de couleurs
 
-WorkPilot AI embarque **7+ thèmes** prêts à l'emploi, chacun avec variantes claire et sombre :
+WorkPilot AI embarque **7 thèmes** prêts à l'emploi, chacun avec variantes claire et sombre :
 
 | Thème | Ambiance |
 |-------|----------|
@@ -233,4 +233,4 @@ Le fichier contient :
 
 ## Prochaine étape
 
-➡️ [Fonctionnalités avancées — Mission Control, Arena, Self-Healing…](Fonctionnalites-avancees)
+➡️ [Fonctionnalités avancées — Mission Control, Arena, Self-Healing…](Advanced-Features.fr)

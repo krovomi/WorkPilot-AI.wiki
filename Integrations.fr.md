@@ -219,4 +219,4 @@ L'agent `incident_proactive_analyzer` lit ces sources, propose et applique des f
 
 ## Prochaine étape
 
-➡️ [Fournisseurs IA — Claude, OpenAI, Gemini, Grok, Ollama…](Fournisseurs-IA)
+➡️ [Fournisseurs IA — Claude, OpenAI, Gemini, Grok, Ollama…](AI-Providers.fr)

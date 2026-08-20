@@ -68,7 +68,7 @@ Chaque tâche s'exécute dans un **git worktree dédié**. Votre branche princip
 3. **Allowlist dynamique** — seules les commandes approuvées pour la stack détectée sont autorisées
 
 ### 🌍 Multilingue et multi-thèmes
-Interface complète en **français et anglais**, **7+ thèmes de couleurs** (Default, Dusk, Lime, Ocean, Retro, Neo…) avec variantes claire et sombre.
+Interface complète en **français et anglais**, **7 thèmes de couleurs** (Default, Dusk, Lime, Ocean, Retro, Neo, Forest) avec variantes claire et sombre.
 
 ### 🧠 Mémoire persistante (Graphiti)
 Les agents retiennent les insights d'une session à l'autre grâce à un **graphe sémantique**. Ils n'ont plus à redécouvrir votre architecture à chaque tâche.

@@ -343,4 +343,4 @@ Activé via `WORKPILOT_SERVER_MODE`.
 
 ## Prochaine étape
 
-➡️ [Contribuer au projet](Contribuer)
+➡️ [Contribuer au projet](Contributing.fr)

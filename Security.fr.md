@@ -157,11 +157,11 @@ Toutes les releases publiées sur GitHub incluent :
 ### Vérifier un téléchargement
 ```bash
 # Linux/macOS
-sha256sum WorkPilot-AI-1.0.0-linux-x86_64.AppImage
+sha256sum WorkPilot-AI-1.1.0-linux-x86_64.AppImage
 # Comparer avec la valeur publiée sur la page de release
 
 # Windows PowerShell
-Get-FileHash WorkPilot-AI-1.0.0-win32-x64.exe -Algorithm SHA256
+Get-FileHash WorkPilot-AI-1.1.0-win32-x64.exe -Algorithm SHA256
 ```
 
 ---
@@ -260,4 +260,4 @@ Voir [SECURITY.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/SEC
 
 ## Prochaine étape
 
-➡️ [Personnalisation — thèmes, langues, raccourcis](Personnalisation)
+➡️ [Personnalisation — thèmes, langues, raccourcis](Customization.fr)

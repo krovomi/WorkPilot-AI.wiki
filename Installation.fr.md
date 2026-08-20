@@ -15,11 +15,11 @@ Ce guide vous aide à installer WorkPilot AI sur votre machine et à le lancer p
 | **Réseau** | Connexion internet stable | — |
 
 ### Dépendances logicielles (développement depuis les sources)
-- **Node.js v24.12.0 LTS** (recommandé)
+- **Node.js 20+** (la CI construit sur Node 22)
 - **Python 3.12+**
 - **Git** (dépôt initialisé obligatoire sur le projet cible)
 - **pnpm 8+**
-- **Claude Code CLI** (recommandé) — `pnpm install -g @anthropic-ai/claude-code`
+- **Claude Code CLI** (recommandé) — `pnpm add -g @anthropic-ai/claude-code`
 
 ---
 
@@ -102,7 +102,7 @@ Le token OAuth est automatiquement sauvegardé dans le trousseau de votre OS (Ke
 | GitHub Copilot | OAuth | Via l'interface |
 | Endpoint compatible OpenAI | API Key custom | Via l'interface |
 
-👉 Plus de détails : [Fournisseurs IA](Fournisseurs-IA)
+👉 Plus de détails : [Fournisseurs IA](AI-Providers.fr)
 
 ---
 
@@ -129,7 +129,7 @@ La **détection automatique de stack** reconnaît les frameworks courants :
 ## ✔️ Vérification de l'installation
 
 ```bash
-node --version       # v24.12.0 ou supérieur
+node --version       # v20 ou supérieur
 python --version     # 3.12 ou supérieur
 git --version
 claude --version     # si Claude Code CLI installé
@@ -151,10 +151,10 @@ Dans l'application, ouvrez le panneau **Paramètres → Diagnostic** : toutes le
 | Problème OAuth | Révoquer dans les paramètres du fournisseur puis réautoriser |
 | UI lente | Redémarrer l'app, fermer les autres terminaux IA |
 
-Besoin de plus ? ➡️ [Dépannage complet](Depannage)
+Besoin de plus ? ➡️ [Dépannage complet](Troubleshooting.fr)
 
 ---
 
 ## Prochaine étape
 
-➡️ [Votre premier projet](Premier-projet)
+➡️ [Votre premier projet](First-Project.fr)

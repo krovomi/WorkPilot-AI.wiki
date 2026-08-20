@@ -84,7 +84,7 @@ QA Fixer  →  Corrige et relance
 
 Le **QA Reviewer** lit les critères d'acceptation et vérifie chaque point. S'il détecte des échecs, il génère un `QA_FIX_REQUEST.md` que le **QA Fixer** lit et applique.
 
-👉 Plus de détails : [Pipeline multi-agents](Pipeline-multi-agents)
+👉 Plus de détails : [Pipeline multi-agents](Multi-Agent-Pipeline.fr)
 
 ---
 
@@ -121,7 +121,7 @@ Particulièrement utile quand **plusieurs tâches tournent en parallèle**.
 
 Les nœuds du graphe = entités (fichiers, classes, concepts), les arêtes = relations (importe, appelle, dépend de, etc.).
 
-👉 Plus de détails : [Système de mémoire](Systeme-de-memoire)
+👉 Plus de détails : [Système de mémoire](Memory-System.fr)
 
 ---
 
@@ -177,7 +177,7 @@ Chaque exécution d'agent est encadrée par **trois couches de sécurité** :
 2. **Restrictions filesystem** — opérations limitées au répertoire projet
 3. **Allowlist dynamique** — commandes approuvées selon la stack détectée (pas de `rm -rf /`, pas d'accès réseau inattendu…)
 
-👉 Plus de détails : [Sécurité](Securite)
+👉 Plus de détails : [Sécurité](Security.fr)
 
 ---
 
@@ -212,4 +212,4 @@ Le nombre de phases influence la profondeur de planification et la robustesse de
 
 ## Prochaine étape
 
-➡️ [Visite guidée de l'interface utilisateur](Interface-utilisateur)
+➡️ [Visite guidée de l'interface utilisateur](User-Interface.fr)

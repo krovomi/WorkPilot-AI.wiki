@@ -193,7 +193,7 @@ Gérer la **base de connaissances Graphiti** : indexation, nettoyage, requêtage
 - Répond à des questions transverses : « Quelle convention utilise-t-on pour X ? »
 - Oublie automatiquement les informations obsolètes
 
-👉 Plus de détails : [Système de mémoire](Systeme-de-memoire)
+👉 Plus de détails : [Système de mémoire](Memory-System.fr)
 
 ---
 

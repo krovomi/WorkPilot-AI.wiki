@@ -15,8 +15,8 @@ La CLI de WorkPilot AI permet un usage **sans interface graphique** : serveurs h
 
 ## ✅ Prérequis
 
-- **Python 3.9+** (3.12 recommandé)
-- **Claude Code CLI** : `pnpm install -g @anthropic-ai/claude-code`
+- **Python 3.12+**
+- **Claude Code CLI** : `pnpm add -g @anthropic-ai/claude-code`
 - **Git** (dépôt initialisé sur le projet cible)
 
 ### Installer Python
@@ -305,4 +305,4 @@ python validate_spec.py --spec-dir specs/001-feature --checkpoint all
 
 ## Prochaine étape
 
-➡️ [Sécurité et isolation](Securite)
+➡️ [Sécurité et isolation](Security.fr)

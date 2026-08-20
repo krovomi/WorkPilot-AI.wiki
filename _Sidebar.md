@@ -1,11 +1,11 @@
 ### 📖 WorkPilot AI Wiki
 
-🌐 [**English**](Home) · [**Français**](Home-fr)
+🌐 [**English**](Introduction) · [**Français**](Introduction.fr)
 
 ---
 
 **Getting started / Pour débuter**
-- [🏠 Home](Home) · [fr](Home-fr)
+- [🏠 Home](Home)
 - [📘 Introduction](Introduction) · [fr](Introduction.fr)
 - [⚡ Installation](Installation) · [fr](Installation.fr)
 - [🚀 First project](First-Project) · [fr](First-Project.fr)

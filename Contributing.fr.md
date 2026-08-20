@@ -31,7 +31,7 @@ Avant de toucher au code, gardez ces règles en tête (extraites de `CLAUDE.md`)
 ## 🛠 Setup environnement de dev
 
 ### Prérequis
-- Python 3.8+ avec `uv`
+- Python 3.12+ avec `uv`
 - Node.js 20+ (24 recommandé) avec `pnpm 8+`
 - Git
 
@@ -257,4 +257,4 @@ En contribuant, vous acceptez que vos contributions soient licenciées sous **AG
 
 ## Prochaine étape
 
-➡️ [Dépannage](Depannage)
+➡️ [Dépannage](Troubleshooting.fr)

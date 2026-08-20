@@ -229,4 +229,4 @@ active = workflow_logger.get_active_traces()
 
 ## Prochaine étape
 
-➡️ [Agents spécialisés — Test Generator, Refactorer, Migration…](Agents-specialises)
+➡️ [Agents spécialisés — Test Generator, Refactorer, Migration…](Specialized-Agents.fr)

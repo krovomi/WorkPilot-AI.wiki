@@ -213,4 +213,4 @@ Checks effectués :
 
 ## Prochaine étape
 
-➡️ [Comprendre le pipeline multi-agents](Pipeline-multi-agents)
+➡️ [Comprendre le pipeline multi-agents](Multi-Agent-Pipeline.fr)

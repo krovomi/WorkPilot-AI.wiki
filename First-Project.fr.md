@@ -101,7 +101,7 @@ Planner → Coder → QA Reviewer → QA Fixer (en boucle si besoin) → Prêt �
 - Le **QA Reviewer** valide contre les critères d'acceptation
 - Si échec → le **QA Fixer** corrige, puis le Reviewer repasse (jusqu'à 50 itérations)
 
-👉 Plus de détails : [Pipeline multi-agents](Pipeline-multi-agents)
+👉 Plus de détails : [Pipeline multi-agents](Multi-Agent-Pipeline.fr)
 
 ---
 
@@ -149,7 +149,7 @@ Bouton **« Discard »** : supprime le worktree sans toucher à `main`. Parfait 
 
 ## Prochaines étapes
 
-- 🧠 [Comprendre les concepts clés](Concepts-cles)
-- 🖥 [Explorer l'interface utilisateur](Interface-utilisateur)
+- 🧠 [Comprendre les concepts clés](Key-Concepts.fr)
+- 🖥 [Explorer l'interface utilisateur](User-Interface.fr)
 - 🔌 [Connecter vos outils (GitHub, Jira, Linear…)](Integrations)
-- 🎛 [Utiliser le Mission Control pour plusieurs agents](Fonctionnalites-avancees#mission-control)
+- 🎛 [Utiliser le Mission Control pour plusieurs agents](Advanced-Features.fr#mission-control)

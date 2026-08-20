@@ -225,4 +225,4 @@ Ne jamais utiliser `anthropic.Anthropic()` directement ; toujours passer par `cr
 
 ## Prochaine étape
 
-➡️ [Système de mémoire — Graphiti et persistance](Systeme-de-memoire)
+➡️ [Système de mémoire — Graphiti et persistance](Memory-System.fr)

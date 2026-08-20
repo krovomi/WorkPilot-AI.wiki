@@ -20,19 +20,55 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.0.0 — Stable actuelle
-- Pipeline multi-agents complet (Planner / Coder / QA Reviewer / QA Fixer)
-- Kanban visuel avec Spec Review et Human Review
-- Mission Control multi-agents
-- Mémoire Graphiti
-- Intégrations GitHub, GitLab, Linear, Jira, Azure DevOps
-- 7+ thèmes + éditeur custom
-- Bilingue FR/EN
-- Multi-fournisseurs IA avec bascule automatique
-- Support Windows, macOS, Linux + auto-updates
+### v1.1.0 — Stable actuelle
 
-### v1.0.0-alpha.1 — Beta channel
-- Fonctionnalités en avant-première avant intégration stable
+*Multi-Provider, Formula Lab & agents autonomes.* Plus de 150 fonctionnalités
+et 150 correctifs depuis la 1.0.0. Détail complet dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/develop/CHANGELOG.md).
+
+**Indépendance vis-à-vis du fournisseur**
+- Chaque phase peut tourner sur Claude, OpenAI, Gemini, Grok, GitHub Copilot,
+  Azure OpenAI, un Ollama local ou n'importe quel endpoint compatible OpenAI
+- Cœur *one-shot* et journal de conversation neutres, rejoués sur le nouveau
+  moteur à la reprise
+- Catalogues de modèles live + statiques unifiés, registre de modèles centralisé
+
+**Contrôle d'exécution**
+- **Hot-Swap LLM** — changer de fournisseur, de modèle ou d'effort de
+  raisonnement en cours de tâche
+- **Pause & reprise** sur tous les statuts, avec bascule de fournisseur
+- **Re-run par phase** — refaire planification, code ou validation à la demande
+
+**Kanban & workflow**
+- **Formula Lab** — estimation coût/succès avant lancement par
+  Fournisseur × Modèle × Effort, calibrée sur l'usage réel, tarifs en EUR
+- Revue humaine guidée orientée PR, « approuver & clore », abandon réversible
+- Filtres à chips, duplication de tâche, barre de commandes rapide
+
+**Nouveaux agents**
+- Consensus Arbiter, Agent Coach, Carbon Profiler, Release Coordinator
+- Flaky Test Detective, Virtual Reviewer, Blast Radius, Bounty Board
+- Agent Debugger avec points d'arrêt persistants, et Agent Replay
+
+**Visuel & design**
+- Design-to-Code et canevas de programmation visuelle
+- Preuve visuelle par capture automatique, intégrée aux commentaires de PR
+- App Emulator embarqué dans la modale de tâche
+
+**Déploiement & équipe**
+- **Mode serveur multi-utilisateurs** — JWT / Microsoft Entra, claims par
+  utilisateur, gestionnaire d'exécutions, inscription sur invitation
+- Bots Slack / Teams, canaux d'alerte Self-Healing réels
+
+**Mémoire & optimisation**
+- Mémoire Graphiti et boucle d'apprentissage continue
+- Optimisation des tokens : prompt système, mapping d'effort, cache de prompt,
+  compaction de contexte
+- Tableau de bord d'usage, prédicteur et estimateur de coût
+
+**Sécurité**
+- Chiffrement de la piste d'audit, garde anti-injection, gouvernance des
+  licences, durcissement SSRF sur les webhooks sortants
 
 ---
 
@@ -142,7 +178,7 @@ Les issues GitHub taggées `feature-request` sont ordonnées par nombre de 👍.
 3. **Discord** — discussions informelles
 
 ### Contribuer
-Le meilleur moyen d'accélérer une feature = la coder et la proposer en PR. Voir [Contribuer](Contribuer).
+Le meilleur moyen d'accélérer une feature = la coder et la proposer en PR. Voir [Contribuer](Contributing.fr).
 
 ---
 
