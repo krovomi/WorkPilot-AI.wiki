@@ -1,6 +1,6 @@
 # Feuille de route
 
-Cette page récapitule la **direction** prise par WorkPilot AI. Pour voir le détail des jalons et issues, consultez les [Milestones GitHub](https://github.com/tleub-ebp/WorkPilot-AI/milestones).
+Cette page récapitule la **direction** prise par WorkPilot AI. Pour voir le détail des jalons et issues, consultez les [Milestones GitHub](https://github.com/krovomi/WorkPilot-AI/milestones).
 
 > ℹ️ Cette roadmap est **indicative** et peut évoluer — les priorités s'ajustent selon les retours de la communauté.
 
@@ -148,8 +148,8 @@ Le meilleur moyen d'accélérer une feature = la coder et la proposer en PR. Voi
 
 ## 📮 Se tenir informé
 
-- 📢 [Releases](https://github.com/tleub-ebp/WorkPilot-AI/releases) — notes de version détaillées
-- 📰 [Discussions Announcements](https://github.com/tleub-ebp/WorkPilot-AI/discussions/categories/announcements)
+- 📢 [Releases](https://github.com/krovomi/WorkPilot-AI/releases) — notes de version détaillées
+- 📰 [Discussions Announcements](https://github.com/krovomi/WorkPilot-AI/discussions/categories/announcements)
 - 💬 [Discord](https://discord.gg/KCXaPBr4Dj) — canaux `#changelog` et `#roadmap`
 - 📹 [YouTube @AndreMikalsen](https://www.youtube.com/@AndreMikalsen) — démos et tutoriels
 
@@ -157,4 +157,4 @@ Le meilleur moyen d'accélérer une feature = la coder et la proposer en PR. Voi
 
 ## 🔁 Mises à jour de cette page
 
-Cette page est mise à jour après chaque release majeure. La version « vivante » des priorités reste les [Milestones GitHub](https://github.com/tleub-ebp/WorkPilot-AI/milestones) et le backlog public.
+Cette page est mise à jour après chaque release majeure. La version « vivante » des priorités reste les [Milestones GitHub](https://github.com/krovomi/WorkPilot-AI/milestones) et le backlog public.

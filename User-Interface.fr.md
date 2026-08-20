@@ -29,7 +29,7 @@ Le menu latéral donne accès à toutes les fonctionnalités. Voici les plus imp
 
 ## 📋 Kanban Board
 
-![Kanban](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
+![Kanban](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
 
 ### Colonnes types
 
@@ -56,7 +56,7 @@ Le menu latéral donne accès à toutes les fonctionnalités. Voici les plus imp
 
 ## 🧑‍💻 Agent Terminals
 
-![Agent Terminals](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Agents-terminals.png)
+![Agent Terminals](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Agents-terminals.png)
 
 Jusqu'à **12 terminaux IA en parallèle**, chacun étant un agent Claude indépendant.
 
@@ -119,7 +119,7 @@ Chaque suggestion peut être **convertie en tâche** d'un clic.
 
 ## 🗺 Roadmap
 
-![Roadmap](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-roadmap.png)
+![Roadmap](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-roadmap.png)
 
 Planification de fonctionnalités assistée par IA :
 - Analyse de votre produit et de la concurrence

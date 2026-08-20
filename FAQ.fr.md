@@ -199,6 +199,6 @@ Oui, si la langue de l'interface est en français ET si le projet le permet (les
 ## 🆘 Problèmes non listés ?
 
 - Consultez [Dépannage](Depannage)
-- Cherchez dans les [Issues GitHub](https://github.com/tleub-ebp/WorkPilot-AI/issues)
-- Posez la question sur [Discussions](https://github.com/tleub-ebp/WorkPilot-AI/discussions)
+- Cherchez dans les [Issues GitHub](https://github.com/krovomi/WorkPilot-AI/issues)
+- Posez la question sur [Discussions](https://github.com/krovomi/WorkPilot-AI/discussions)
 - Rejoignez le [Discord](https://discord.gg/KCXaPBr4Dj)

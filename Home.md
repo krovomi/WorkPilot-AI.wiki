@@ -2,7 +2,7 @@
 
 **WorkPilot AI** is an autonomous multi-agent coding framework that **plans, builds, and validates** software for you. Describe a goal — WorkPilot AI handles analysis, breakdown, implementation, testing, review and merge.
 
-![WorkPilot AI Kanban Board](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
+![WorkPilot AI Kanban Board](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
 
 ---
 
@@ -44,11 +44,11 @@ Commencez ici si vous préférez le français.
 
 ## 🔗 Links / Liens
 
-- 🏠 [GitHub Repository](https://github.com/tleub-ebp/WorkPilot-AI)
-- 🐛 [Issues](https://github.com/tleub-ebp/WorkPilot-AI/issues)
-- 💬 [Discussions](https://github.com/tleub-ebp/WorkPilot-AI/discussions)
-- 📦 [Releases](https://github.com/tleub-ebp/WorkPilot-AI/releases)
-- 📜 [AGPL-3.0 License](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/LICENSE)
+- 🏠 [GitHub Repository](https://github.com/krovomi/WorkPilot-AI)
+- 🐛 [Issues](https://github.com/krovomi/WorkPilot-AI/issues)
+- 💬 [Discussions](https://github.com/krovomi/WorkPilot-AI/discussions)
+- 📦 [Releases](https://github.com/krovomi/WorkPilot-AI/releases)
+- 📜 [AGPL-3.0 License](https://github.com/krovomi/WorkPilot-AI/blob/develop/LICENSE)
 
 ---
 

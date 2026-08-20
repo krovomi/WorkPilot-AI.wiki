@@ -25,7 +25,7 @@ Ce guide vous aide à installer WorkPilot AI sur votre machine et à le lancer p
 
 ## 🔽 Option 1 — Application de bureau (recommandé)
 
-C'est la méthode la plus simple. Téléchargez l'installeur correspondant à votre plateforme depuis la page [**Releases**](https://github.com/tleub-ebp/WorkPilot-AI/releases).
+C'est la méthode la plus simple. Téléchargez l'installeur correspondant à votre plateforme depuis la page [**Releases**](https://github.com/krovomi/WorkPilot-AI/releases).
 
 ### Windows
 1. Téléchargez `WorkPilot-AI-<version>-win32-x64.exe`
@@ -51,7 +51,7 @@ Toutes les releases incluent des **checksums SHA256** et des scans **VirusTotal*
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/tleub-ebp/WorkPilot-AI.git
+git clone https://github.com/krovomi/WorkPilot-AI.git
 cd WorkPilot-AI
 
 # 2. Installer toutes les dépendances (Node + Python auto)

@@ -199,6 +199,6 @@ Yes, if the UI language is English AND the project allows it (code comments ofte
 ## 🆘 Issue not listed?
 
 - See [Troubleshooting](Troubleshooting)
-- Search [GitHub Issues](https://github.com/tleub-ebp/WorkPilot-AI/issues)
-- Ask in [Discussions](https://github.com/tleub-ebp/WorkPilot-AI/discussions)
+- Search [GitHub Issues](https://github.com/krovomi/WorkPilot-AI/issues)
+- Ask in [Discussions](https://github.com/krovomi/WorkPilot-AI/discussions)
 - Join [Discord](https://discord.gg/KCXaPBr4Dj)

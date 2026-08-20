@@ -25,7 +25,7 @@ The sidebar gives access to all features. Here are the most important ones for a
 
 ## 📋 Kanban Board
 
-![Kanban](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
+![Kanban](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
 
 ### Typical columns
 
@@ -52,7 +52,7 @@ The sidebar gives access to all features. Here are the most important ones for a
 
 ## 🧑‍💻 Agent Terminals
 
-![Agent Terminals](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Agents-terminals.png)
+![Agent Terminals](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Agents-terminals.png)
 
 Up to **12 parallel AI terminals**, each an independent Claude agent.
 
@@ -115,7 +115,7 @@ Each suggestion can be **converted to a task** in one click.
 
 ## 🗺 Roadmap
 
-![Roadmap](https://raw.githubusercontent.com/tleub-ebp/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-roadmap.png)
+![Roadmap](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-roadmap.png)
 
 AI-assisted feature planning:
 - Product and competitor analysis

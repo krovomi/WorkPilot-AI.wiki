@@ -37,7 +37,7 @@
 
 ### 🔗 Links
 
-- [📦 Releases](https://github.com/tleub-ebp/WorkPilot-AI/releases)
-- [🐛 Issues](https://github.com/tleub-ebp/WorkPilot-AI/issues)
-- [💬 Discussions](https://github.com/tleub-ebp/WorkPilot-AI/discussions)
-- [📜 AGPL-3.0 License](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/LICENSE)
+- [📦 Releases](https://github.com/krovomi/WorkPilot-AI/releases)
+- [🐛 Issues](https://github.com/krovomi/WorkPilot-AI/issues)
+- [💬 Discussions](https://github.com/krovomi/WorkPilot-AI/discussions)
+- [📜 AGPL-3.0 License](https://github.com/krovomi/WorkPilot-AI/blob/develop/LICENSE)

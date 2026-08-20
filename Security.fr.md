@@ -243,7 +243,7 @@ Si vous découvrez une faille :
 
 Une réponse initiale est envoyée sous 72 h en général.
 
-Voir [SECURITY.md](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/docs/SECURITY.md) pour le processus complet.
+Voir [SECURITY.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/SECURITY.md) pour le processus complet.
 
 ---
 

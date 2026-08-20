@@ -1,6 +1,6 @@
 # Contribuer au projet
 
-Merci de vouloir contribuer à WorkPilot AI ! Ce guide résume le processus — la source de référence reste [`CONTRIBUTING.md`](https://github.com/tleub-ebp/WorkPilot-AI/blob/develop/CONTRIBUTING.md) dans le dépôt.
+Merci de vouloir contribuer à WorkPilot AI ! Ce guide résume le processus — la source de référence reste [`CONTRIBUTING.md`](https://github.com/krovomi/WorkPilot-AI/blob/develop/CONTRIBUTING.md) dans le dépôt.
 
 ---
 
@@ -42,7 +42,7 @@ git clone https://github.com/<votre-user>/WorkPilot-AI.git
 cd WorkPilot-AI
 
 # Ajouter le remote upstream
-git remote add upstream https://github.com/tleub-ebp/WorkPilot-AI.git
+git remote add upstream https://github.com/krovomi/WorkPilot-AI.git
 
 # Installer toutes les dépendances
 pnpm run install:all
@@ -244,8 +244,8 @@ Utilisez le template de PR :
 ## 🆘 Besoin d'aide ?
 
 - **Discord** : [rejoindre la communauté](https://discord.gg/KCXaPBr4Dj)
-- **Discussions GitHub** : [https://github.com/tleub-ebp/WorkPilot-AI/discussions](https://github.com/tleub-ebp/WorkPilot-AI/discussions)
-- **Issues** : [https://github.com/tleub-ebp/WorkPilot-AI/issues](https://github.com/tleub-ebp/WorkPilot-AI/issues)
+- **Discussions GitHub** : [https://github.com/krovomi/WorkPilot-AI/discussions](https://github.com/krovomi/WorkPilot-AI/discussions)
+- **Issues** : [https://github.com/krovomi/WorkPilot-AI/issues](https://github.com/krovomi/WorkPilot-AI/issues)
 
 ---
 
