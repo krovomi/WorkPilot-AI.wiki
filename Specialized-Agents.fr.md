@@ -7,7 +7,6 @@ Au-delà du pipeline principal (Planner / Coder / QA), WorkPilot AI inclut une b
 |-------|----------------|-----------|
 | `architecture_reviewer` | [apps/backend/prompts/architecture_reviewer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_reviewer.md) | Analysis |
 | `architecture_visualizer` | [apps/backend/prompts/architecture_visualizer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_visualizer.md) | Analysis |
-| `bounty_judge` | [apps/backend/prompts/bounty_judge.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/bounty_judge.md) | Other |
 | `breaking_change_detector` | [apps/backend/prompts/breaking_change_detector.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/breaking_change_detector.md) | Migration |
 | `browser_agent` | [apps/backend/prompts/browser_agent.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/browser_agent.md) | Browser |
 | `code_migration` | [apps/backend/prompts/code_migration.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/code_migration.md) | Migration |
@@ -43,14 +42,11 @@ Au-delà du pipeline principal (Planner / Coder / QA), WorkPilot AI inclut une b
 | `spec_researcher` | [apps/backend/prompts/spec_researcher.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/spec_researcher.md) | Other |
 | `spec_writer` | [apps/backend/prompts/spec_writer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/spec_writer.md) | Other |
 | `validation_fixer` | [apps/backend/prompts/validation_fixer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/validation_fixer.md) | Other |
-| `QA_REVIEW_SYSTEM_PROMPT` | [apps/backend/prompts/github/QA_REVIEW_SYSTEM_PROMPT.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/QA_REVIEW_SYSTEM_PROMPT.md) | GitHub |
-| `duplicate_detector` | [apps/backend/prompts/github/duplicate_detector.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/duplicate_detector.md) | GitHub |
 | `issue_analyzer` | [apps/backend/prompts/github/issue_analyzer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/issue_analyzer.md) | GitHub |
 | `issue_triager` | [apps/backend/prompts/github/issue_triager.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/issue_triager.md) | GitHub |
 | `pr_ai_triage` | [apps/backend/prompts/github/pr_ai_triage.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_ai_triage.md) | GitHub |
 | `pr_codebase_fit_agent` | [apps/backend/prompts/github/pr_codebase_fit_agent.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_codebase_fit_agent.md) | GitHub |
 | `pr_finding_validator` | [apps/backend/prompts/github/pr_finding_validator.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_finding_validator.md) | GitHub |
-| `pr_fixer` | [apps/backend/prompts/github/pr_fixer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_fixer.md) | GitHub |
 | `pr_followup` | [apps/backend/prompts/github/pr_followup.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_followup.md) | GitHub |
 | `pr_followup_comment_agent` | [apps/backend/prompts/github/pr_followup_comment_agent.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_followup_comment_agent.md) | GitHub |
 | `pr_followup_newcode_agent` | [apps/backend/prompts/github/pr_followup_newcode_agent.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_followup_newcode_agent.md) | GitHub |
@@ -64,9 +60,8 @@ Au-delà du pipeline principal (Planner / Coder / QA), WorkPilot AI inclut une b
 | `pr_security_agent` | [apps/backend/prompts/github/pr_security_agent.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_security_agent.md) | GitHub |
 | `pr_structural` | [apps/backend/prompts/github/pr_structural.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_structural.md) | GitHub |
 | `pr_template_filler` | [apps/backend/prompts/github/pr_template_filler.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_template_filler.md) | GitHub |
-| `spam_detector` | [apps/backend/prompts/github/spam_detector.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/spam_detector.md) | GitHub |
 
-_Auto-generated from `apps/backend/prompts/` · 60 agents._
+_Auto-generated from `apps/backend/prompts/` · 55 agents._
 <!-- AUTOGEN:AGENTS:END -->
 
 ---
