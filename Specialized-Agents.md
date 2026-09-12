@@ -7,6 +7,8 @@ Beyond the main pipeline (Planner / Coder / QA), WorkPilot AI ships a library of
 <!-- AUTOGEN:AGENTS:START -->
 | Agent | Prompt file | Category |
 |-------|-------------|----------|
+| `architecture_map_delta` | [apps/backend/prompts/architecture_map_delta.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_map_delta.md) | Other |
+| `architecture_map_repair` | [apps/backend/prompts/architecture_map_repair.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_map_repair.md) | Other |
 | `architecture_reviewer` | [apps/backend/prompts/architecture_reviewer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_reviewer.md) | Analysis |
 | `architecture_visualizer` | [apps/backend/prompts/architecture_visualizer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_visualizer.md) | Analysis |
 | `breaking_change_detector` | [apps/backend/prompts/breaking_change_detector.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/breaking_change_detector.md) | Migration |
@@ -63,7 +65,7 @@ Beyond the main pipeline (Planner / Coder / QA), WorkPilot AI ships a library of
 | `pr_structural` | [apps/backend/prompts/github/pr_structural.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_structural.md) | GitHub |
 | `pr_template_filler` | [apps/backend/prompts/github/pr_template_filler.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_template_filler.md) | GitHub |
 
-_Auto-generated from `apps/backend/prompts/` · 55 agents._
+_Auto-generated from `apps/backend/prompts/` · 57 agents._
 <!-- AUTOGEN:AGENTS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
