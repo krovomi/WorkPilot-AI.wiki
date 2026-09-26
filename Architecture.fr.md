@@ -38,6 +38,7 @@ Vue d'ensemble de l'architecture de WorkPilot AI pour les développeurs curieux 
 | `backend/database_agent` | [apps/backend/database_agent](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/database_agent) |
 | `backend/design_to_code` | [apps/backend/design_to_code](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/design_to_code) |
 | `backend/doc_drift_detector` | [apps/backend/doc_drift_detector](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/doc_drift_detector) |
+| `backend/docintel` | [apps/backend/docintel](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/docintel) |
 | `backend/documentation` | [apps/backend/documentation](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/documentation) |
 | `backend/domain_agents` | [apps/backend/domain_agents](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/domain_agents) |
 | `backend/environment` | [apps/backend/environment](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/environment) |
