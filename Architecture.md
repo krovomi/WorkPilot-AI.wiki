@@ -76,8 +76,6 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/pair_realtime` | [apps/backend/pair_realtime](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/pair_realtime) |
 | `backend/parallel_variations` | [apps/backend/parallel_variations](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/parallel_variations) |
 | `backend/performance` | [apps/backend/performance](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/performance) |
-| `backend/planner_lib` | [apps/backend/planner_lib](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/planner_lib) |
-| `backend/prediction` | [apps/backend/prediction](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prediction) |
 | `backend/progress_indicator` | [apps/backend/progress_indicator](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/progress_indicator) |
 | `backend/project` | [apps/backend/project](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/project) |
 | `backend/prompts` | [apps/backend/prompts](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts) |
@@ -91,7 +89,6 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/review` | [apps/backend/review](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/review) |
 | `backend/rtk` | [apps/backend/rtk](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/rtk) |
 | `backend/runners` | [apps/backend/runners](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/runners) |
-| `backend/sandbox` | [apps/backend/sandbox](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/sandbox) |
 | `backend/scheduling` | [apps/backend/scheduling](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/scheduling) |
 | `backend/scripts` | [apps/backend/scripts](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/scripts) |
 | `backend/security` | [apps/backend/security](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/security) |
@@ -103,7 +100,6 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/slash_commands` | [apps/backend/slash_commands](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/slash_commands) |
 | `backend/spec` | [apps/backend/spec](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/spec) |
 | `backend/spec_refinement` | [apps/backend/spec_refinement](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/spec_refinement) |
-| `backend/src` | [apps/backend/src](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/src) |
 | `backend/streaming` | [apps/backend/streaming](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/streaming) |
 | `backend/system_status` | [apps/backend/system_status](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/system_status) |
 | `backend/task_logger` | [apps/backend/task_logger](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/task_logger) |

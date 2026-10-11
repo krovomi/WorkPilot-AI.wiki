@@ -39,7 +39,6 @@ Au-delà du pipeline principal (Planner / Coder / QA), WorkPilot AI inclut une b
 | `roadmap_discovery` | [apps/backend/prompts/roadmap_discovery.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/roadmap_discovery.md) | Roadmap |
 | `roadmap_features` | [apps/backend/prompts/roadmap_features.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/roadmap_features.md) | Roadmap |
 | `spec_critic` | [apps/backend/prompts/spec_critic.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/spec_critic.md) | Other |
-| `spec_gatherer` | [apps/backend/prompts/spec_gatherer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/spec_gatherer.md) | Other |
 | `spec_quick` | [apps/backend/prompts/spec_quick.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/spec_quick.md) | Other |
 | `spec_researcher` | [apps/backend/prompts/spec_researcher.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/spec_researcher.md) | Other |
 | `spec_writer` | [apps/backend/prompts/spec_writer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/spec_writer.md) | Other |
@@ -63,7 +62,7 @@ Au-delà du pipeline principal (Planner / Coder / QA), WorkPilot AI inclut une b
 | `pr_structural` | [apps/backend/prompts/github/pr_structural.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_structural.md) | GitHub |
 | `pr_template_filler` | [apps/backend/prompts/github/pr_template_filler.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_template_filler.md) | GitHub |
 
-_Auto-generated from `apps/backend/prompts/` · 57 agents._
+_Auto-generated from `apps/backend/prompts/` · 56 agents._
 <!-- AUTOGEN:AGENTS:END -->
 
 ---
