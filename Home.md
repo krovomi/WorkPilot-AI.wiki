@@ -6,6 +6,12 @@
 
 ---
 
+## 🆕 What's new in 1.3.1 / Nouveautés de la 1.3.1
+
+PR follow-through to merge, goal mode, "needs you" notifications (ntfy, Telegram), OpenTelemetry GenAI traces, Best-of-N, automations (replacing the Continuous AI daemon), ACP agents (Gemini CLI), OS sandbox, MCP 2026 tasks and MCP Apps, repo bench, Windows apps verified through UI Automation, and honest reasoning effort on every provider. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
+
+---
+
 ## 🌐 Choose your language / Choisissez votre langue
 
 ### 🇬🇧 [English Wiki →](Introduction)

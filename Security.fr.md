@@ -29,6 +29,18 @@ Chaque commande exécutée par un agent passe par un **subprocess contrôlé** :
 - Capture stdout/stderr sans interprétation directe du shell
 - Pas de héritage de file descriptors sensibles
 
+Depuis la **1.3.1**, ces commandes tournent dans un vrai **bac à sable de l'OS** : bubblewrap sous
+Linux, Seatbelt sous macOS. Les commandes de la boucle WorkPilot et des CLI OpenCode, pi et
+Gemini (ACP) y sont confinées :
+- écritures limitées au worktree de la tâche ;
+- clés SSH, jetons et fichiers d'identifiants de la personne cachés ;
+- réseau limité aux hôtes du provider et aux registres de paquets, par un proxy filtrant qui nomme
+  ce qu'il refuse (hôtes supplémentaires : `WORKPILOT_SANDBOX_HOSTS`).
+
+Claude Code et Codex gardent leur propre bac à sable, signalé comme tel. Sans bac à sable possible
+(Windows, Ubuntu avec AppArmor restrictif), la carte le dit au lancement ;
+`WORKPILOT_SANDBOX=required` refuse alors de démarrer, `off` le désactive.
+
 ---
 
 ## 📁 Couche 2 — Restrictions filesystem
@@ -121,6 +133,13 @@ Plusieurs comptes (Claude, OpenAI, etc.) peuvent coexister sans conflit. Chaque 
 
 ### Validation d'input
 Tous les inputs utilisateur (noms de profil, URLs d'endpoints custom, commandes…) sont **validés et sanitizés** avant usage.
+
+### Aucun secret dans l'interface (1.3.1)
+L'interface sait qu'une clé ou un jeton est configuré, jamais sa valeur : le processus principal
+renvoie un masque, et les tests de connexion aux providers tournent dans le processus principal.
+Seule la page de l'application atteint un handler IPC ; un chemin reçu de l'interface doit être
+dans un projet enregistré ou un dossier choisi dans une boîte de dialogue, et un chemin d'outil ou
+du backend saisi dans les réglages est vérifié avant d'être exécuté.
 
 ---
 

@@ -20,7 +20,48 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.1.0 — Stable actuelle
+### v1.3.1 — Stable actuelle (28 octobre 2026)
+
+*La carte va jusqu'au bout, et l'effort annoncé est celui reçu.* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+**Onze nouveautés** (annexe G de l'audit)
+- **La carte suit sa PR jusqu'au merge** : check rouge et fil de revue partent au QA fixer, commit
+  vérifié puis poussé, jamais en force ; le merge reste humain
+- **Mode objectif** : une commande et son code de sortie disent quand une tâche est finie
+- **« Besoin de toi »** : notification bureau, ntfy ou Telegram quand une tâche attend ; plan
+  approuvable depuis Telegram
+- **Traces OpenTelemetry GenAI** identiques pour tous les providers
+- **Best-of-N** : une tâche construite 2 à 4 fois, classée sur des chiffres, la personne choisit
+- **Automatisations** : issue étiquetée, CI rouge ou horaire → une carte brouillon
+- **Agents ACP**, Gemini CLI d'abord, avec les questions de l'agent sur la carte
+- **Bac à sable de l'OS** (bubblewrap, Seatbelt) autour des commandes d'agent
+- **MCP 2026-07-28** : tasks et MCP Apps dans le panneau de tâche
+- **Banc de rejeu** : vos cartes terminées rejouées par chaque moteur, jugées par des tests cachés
+- **Applications Windows** (WPF, WinForms, WinUI) vérifiées par UI Automation
+
+**Effort honnête** — chaque provider reçoit l'effort sur sa propre échelle, et le sélecteur affiche
+ce qui est réellement envoyé.
+
+**Durcissement** (lots M1 à M10) — aucune commande construite depuis l'interface, aucun secret
+stocké dans le renderer, frontière renderer → main vérifiée, CI qui construit et migre l'image
+serveur, contrats d'architecture testés, 17 800 lignes de code mort retirées, cycle `core ⇄ agents`
+ramené de 81 à 26 unités.
+
+**⚠️ Incompatible** — le démon « Continuous AI » est retiré, remplacé par les automatisations.
+
+### v1.3.0 — 20 octobre 2026
+
+*pi, filigranes, CI lisible.* pi (pi.dev) comme harness et comme provider (modes JSON et RPC,
+garde-fou d'écriture) ; les caractères invisibles qui portent une marque de provenance sont
+retirés de chaque fichier écrit par un agent ; la CI nomme le test qui échoue.
+
+### v1.2.x — août 2026
+
+Workflows déclaratifs, skills au standard Agent Skills, 141 alertes de code scanning traitées
+(1.2.0) ; build macOS Intel et chaîne de release fiabilisée (1.2.1).
+
+### v1.1.0
 
 *Multi-Provider, Formula Lab & agents autonomes.* Plus de 150 fonctionnalités
 et 150 correctifs depuis la 1.0.0. Détail complet dans le
@@ -129,7 +170,8 @@ et 150 correctifs depuis la 1.0.0. Détail complet dans le
 
 ### Multi-LLM orchestration
 - Répartir automatiquement les sous-agents sur **plusieurs modèles** (ex : Opus pour le planning, Sonnet pour le coding, Haiku pour la revue)
-- Apprentissage automatique du meilleur mix selon le type de tâche
+- Apprentissage automatique du meilleur mix selon le type de tâche — premier pas livré en 1.3.1 :
+  le banc de rejeu nourrit Formula Lab et le routeur, et Best-of-N compare des moteurs sur une vraie tâche
 
 ### Benchmarks publics
 - Suite de benchmarks pour comparer WorkPilot AI à d'autres frameworks (SWE-bench, HumanEval…)
@@ -145,6 +187,9 @@ et 150 correctifs depuis la 1.0.0. Détail complet dans le
 ## 🌅 Long terme (vision)
 
 ### Agents proactifs en continu
+- Premier pas livré en 1.3.1 : les **automatisations** créent une carte quand une issue est
+  étiquetée, quand la CI passe au rouge ou à heure fixe — toujours une carte visible, jamais une
+  action en silence
 - WorkPilot AI devient un **collègue permanent** qui :
   - Surveille votre projet en continu
   - Propose des améliorations sans qu'on lui demande
