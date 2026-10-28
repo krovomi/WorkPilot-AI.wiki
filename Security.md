@@ -7,25 +7,24 @@ WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, d
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Security
 
-WorkPilot AI's security model is built around isolation and least privilege, since agents execute code and shell commands autonomously on the user's behalf.
+WorkPilot runs LLM agents that read external content, write code, and execute commands on the user's machine, so security is organized around a layered threat model rather than a single feature: protect the user's machine and credentials first, then the repository (every task runs in an isolated git worktree, keeping the main branch safe), then — in server mode — tenant isolation between users.
 
-**Three-layer security model:**
+**Defense in depth**
 
-| Layer | Purpose |
-|-------|---------|
-| **OS Sandbox** | Bash commands run in isolation |
-| **Filesystem Restrictions** | Operations are limited to the project directory |
-| **Dynamic Command Allowlist** | Only commands approved for the detected project stack are permitted |
+| Layer | What it enforces |
+|---|---|
+| Untrusted content | Issues, PR comments, tickets, web pages, attachments, and MCP output are cleaned and quoted before entering a prompt — never executed as instructions |
+| Declared tool rights | Each agent type only gets the tools it declares, enforced identically across every provider |
+| Secrets | Credentials live in vaults (OS keychain, `safeStorage`, encrypted server storage) and are redacted from logs, prompts, errors, and PRs; a pre-commit hook scans every staged file |
+| Path & process safety | Writes are confined to the project/spec/temp roots; paths are resolved (symlinks included) before being checked; subprocesses run without shell interpolation |
+| OS Sandbox | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS): writes stay in the worktree, SSH keys/tokens are hidden, network access goes through a filtering proxy. A missing sandbox is reported on the card, and `WORKPILOT_SANDBOX=required` refuses to start instead of running unprotected. Windows isn't covered yet |
+| Server mode | Every route requires an explicit permission; clients never pass a filesystem path, only a `project_id` the server resolves; another tenant's project returns 404, never 403; the backend binds to `127.0.0.1` with explicit CORS |
+| Electron | `contextIsolation` and `sandbox` are on, `nodeIntegration` is off; every IPC channel is a typed, constant-named call revalidated in the main process; the renderer never chooses an executable to launch or sees a stored secret's value |
+| Supply chain | Pinned GitHub Actions, vendored code with locked checksums, and CodeQL/Bandit/pip-audit/pnpm audit that never get disabled to pass CI |
 
-**Workspace isolation.** Every task runs in a dedicated Git worktree, so the agent pipeline (Planner → Coder → QA Reviewer → QA Fixer) never touches the main branch directly. Changes only reach `main` through an AI-powered semantic merge once a human reviews and approves the work.
+**Reporting and releases**
 
-**Credential handling.** Authentication credentials — whether an OAuth token from a Claude Code subscription or an API key for another provider — are stored in the OS-native secure store (Keychain on macOS, Credential Manager on Windows). The multi-profile system supports automatic token refresh and can switch between registered accounts when one hits a rate limit, avoiding the need to keep raw credentials in plaintext config.
-
-**Release integrity.** Every published release ships with SHA256 checksums and VirusTotal scan results, giving users a way to verify a downloaded binary hasn't been tampered with before installation.
-
-**Team deployments.** In Multi-User Server Mode, authentication is handled via JWT or Microsoft Entra with per-user claims, and self-service signup is invitation-only with rate-limited SMTP delivery. Outbound notifications (Slack, email, webhook) include SSRF hardening to prevent them from being abused to reach internal network resources.
-
-For details on supported versions and how to report a vulnerability, see the project's [Security Policy](docs/SECURITY.md).
+All releases ship with SHA256 checksums, and VirusTotal scan results are included once scanning is configured for the repository. A vulnerability should be reported through the project's [Security Policy](docs/SECURITY.md) — never through a public issue — and no unpatched vulnerability details are published in an issue, PR, commit, or doc.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

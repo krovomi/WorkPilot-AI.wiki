@@ -5,29 +5,24 @@
 Common issues, diagnostic commands, log locations, and how to open a good bug report.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Troubleshooting
+Common Issues and Fixes
 
-Most build and connection problems fall into a handful of categories, each with a documented fix.
+WorkPilot AI's git hooks are deliberately fast: `pre-commit` runs ruff/Biome on staged files plus a blocking secret scan, and `pre-push` runs ruff and Biome, both within tight time budgets. The full suite (pytest, typecheck, Vitest, build on three OSes) only runs in CI, so most real problems surface there rather than locally — rerunning everything on every commit was judged to cost minutes without guaranteeing more.
 
-**Claude authentication** — If the agent pipeline fails to authenticate, check `~/.claude/profiles.json` for the active profile, or trigger a token refresh via the UI or `refresh_all_tokens()` in `main.claude_profile.token_refresh`. Expired tokens are resolved by running `claude` and re-running `/login`; invalid API keys should be checked directly in your environment variables, and persistent OAuth issues usually mean revoking and reauthorizing the app.
-
-**Cross-platform build issues** — Never hardcode paths or rely on `process.platform`. Use the platform abstraction helpers (`isWindows()`, `findExecutable()`, `joinPaths()`) from `core.platform` (backend) or `apps/frontend/src/main/platform/` (frontend) — CI exercises all three supported OSes, so platform-specific shortcuts tend to fail there even when they work locally.
-
-**grepai connectivity** — Confirm the server is up with `curl http://localhost:9000/health`; if it's down, start it via `python grepai_launcher.py` in `src/connectors/grepai`. Semantic search silently falls back to standard `grep` when grepai is unavailable, so a missing server degrades functionality rather than breaking it outright.
-
-**Memory system (Graphiti)** — Verify connectivity with `check_connection()` in `integrations.graphiti.client`, and enable it with `GRAPHITI_ENABLED=true` if it isn't already active.
-
-**Performance** — For slow or unresponsive runs, check `logs/workflow.log` for detailed traces, and consider reducing the number of concurrent agents in settings.
-
-| Issue | First step |
+| Problem area | Typical fix |
 |---|---|
-| Auth failures | Check `~/.claude/profiles.json`, refresh tokens |
-| Cross-platform build errors | Use `core.platform` / frontend platform helpers |
-| grepai unreachable | `curl http://localhost:9000/health`, relaunch if needed |
-| Memory/Graphiti errors | `check_connection()`, set `GRAPHITI_ENABLED=true` |
-| Slow or stuck runs | Review `logs/workflow.log`, lower concurrent agent count |
+| Node.js not found | Reinstall from nodejs.org with "Add to PATH" |
+| Native modules broken | `pnpm run rebuild` inside `apps/frontend` |
+| Python missing | Install Python 3.12+, add to PATH |
+| Claude token expired | Run `claude`, then `/login` |
+| Invalid API key | Check the relevant environment variable |
+| OAuth problems | Revoke and reauthorize the app |
+| Low memory / slow UI | Close unused apps, restart WorkPilot AI |
+| Network timeout | Check your internet connection |
 
-When none of the above resolves the issue, `pytest tests/ -v` from the backend virtual environment surfaces test failures with more context, and `logs/workflow.log` remains the primary source of truth for tracing what each agent, skill, or hook actually did during a run.
+**Windows specifics** get the most attention, since the setup there has more failure modes than macOS/Linux: `pywin32` must be installed into *both* independent virtual environments (the repo root `.venv` and `apps/backend/.venv`) — if `import pywintypes` still fails after the postinstall script, recreating the venv from scratch is more reliable than patching it further. `pnpm run dev` intentionally opens a second, elevated console (for an admin-only visual-capture feature); set `WORKPILOT_NO_ELEVATE=1` to skip it, and delete `apps/frontend/.env-files/.env` if it was created by that elevated process and now blocks writes. Smart App Control or WDAC can block freshly installed native npm binaries (`.node` files) during `electron-vite dev` — disable Smart App Control (personal machines) or have IT allow the file (managed machines). PowerShell also rejects `cmd.exe` syntax like `rmdir /s /q`; use `Remove-Item -Recurse -Force` instead. Finally, a corrupted base Python install (not just the venv) shows up as `ModuleNotFoundError: No module named 'pip'` or a persistent `pywintypes` import failure — the fix is a full Python reinstall followed by recreating every project venv.
+
+Escape hatches exist for slow or failing hooks (`PRE_COMMIT_SKIP_TESTS=1`, `--no-verify`, `PRE_PUSH_TIMEOUT_MS`), but per repo policy these are for diagnosis only — a test or security check is never weakened just to get a green run; the root cause is fixed instead.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

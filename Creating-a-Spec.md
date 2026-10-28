@@ -7,33 +7,30 @@ A **spec** is the self-contained contract that tells agents what to build. This 
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Creating a Spec
 
-Before any code is written, WorkPilot AI turns a task description into a specification — a structured plan the Planner and Coder agents build against. This can be done from the desktop app or headlessly via the backend CLI.
+A task in WorkPilot AI begins with a **spec**: before any code is written, the AI analyzes the request and produces a specification that is reviewed and approved before implementation starts (the **Spec Approval Workflow**). This gives a human checkpoint at the cheapest possible point in the pipeline.
 
-From the CLI, run from `apps/backend/`:
+Specs can be created from the desktop UI or headlessly from the CLI:
 
 ```bash
-python runners/spec_runner.py --interactive       # guided, interactive creation
-python runners/spec_runner.py --task "..."         # create from a task description
-python runners/spec_runner.py --continue 001-feature  # resume an interrupted spec
+cd apps/backend
+python runners/spec_runner.py --interactive        # guided, interactive
+python runners/spec_runner.py --task "Add OAuth login"  # from a task description
+python runners/spec_runner.py --continue 001-feature     # resume an interrupted spec
 ```
 
-A complexity-assessment step inspects the task and selects one of three tiers, each mapping to a different number of pipeline phases:
+Each spec is assessed for complexity, which determines how many phases the build will run through:
 
-| Tier | Phases | When Used |
-|------|--------|-----------|
-| **SIMPLE** | 3 | 1–2 files, single service, no integrations (UI fixes, text changes) |
-| **STANDARD** | 6 | 3–10 files, 1–2 services, minimal integrations (features, bug fixes) |
+| Tier | Phases | Typical scope |
+|------|--------|---------------|
+| **SIMPLE** | 3 | 1–2 files, single service, no integrations |
+| **STANDARD** | 6 | 3–10 files, 1–2 services, minimal integrations |
 | **COMPLEX** | 8 | 10+ files, multiple services, external integrations |
 
-You can override the automatic assessment with `--complexity`, e.g. `python runners/spec_runner.py --task "Fix button color" --complexity simple`.
+Beyond complexity, a spec also carries a **task kind** — `feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, or `spike` — decided deterministically at creation time rather than by a model call. The kind is shown on the card and can be edited, and it selects which declarative workflow actually runs: a bug fix starts by reproducing the issue, an investigation produces a report with no code changes, and a RUN writes a procedure for a human to read before any command executes.
 
-Each spec is stored in its own directory (`.workpilot/specs/XXX-name/`), containing `spec.md`, `requirements.json`, `context.json`, `implementation_plan.json`, and later the QA artifacts (`qa_report.md`, `QA_FIX_REQUEST.md`) once a build runs. Specs can be validated independently:
+Spec artifacts live under `.workpilot/specs/<id>-<name>/` (git-ignored), including `spec.md`, `requirements.json`, `context.json`, and later the implementation plan and QA reports. The spec pipeline also supports plan resumption, `FR-###` requirement traceability, and `[NEEDS CLARIFICATION]` markers for points the spec writer couldn't resolve on its own.
 
-```bash
-python validate_spec.py --spec-dir specs/001-feature --checkpoint all
-```
-
-Once a spec exists, it appears in `python run.py --list` and can be picked up for an autonomous build (`python run.py --spec 001`), where the Planner, Coder, and QA agents take over. WorkPilot AI also supports a **Spec Approval Workflow**, letting a human review and approve the AI-generated specification before implementation begins.
+Once approved, the spec hands off to the Planner, which breaks it into phased subtasks for the Coder to implement.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

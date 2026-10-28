@@ -7,21 +7,30 @@ WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowle
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Memory System
 
-WorkPilot AI's memory layer is built on **Graphiti**, a graph-based semantic memory store that lets agents retain insights across sessions rather than starting from scratch on every task. It's implemented in `integrations/graphiti/` and configured through the Electron app's onboarding/settings UI — CLI users can enable it directly by setting `GRAPHITI_ENABLED=true` in `.env-files/.env`.
+WorkPilot AI's agents share a single persistent memory — a long-term "brain" rather than per-session scratch space — so that insight from one build is available to the next, and to a different agent entirely.
 
-Beyond the knowledge graph itself, a separate **Memory Search (`mem-search`)** layer provides progressive, token-efficient retrieval over existing memories — specifically `task_logger` traces and patterns extracted by the Learning Loop. It answers "have we hit this before?" without forcing an agent to load every candidate record just to discard most of them:
+The storage is a single **Obsidian vault** plus a companion `graph.json`, served to agents over **MCP**. A dedicated **Memory Manager** agent is responsible for reading and writing it, and all other agents consult the same store rather than keeping their own private notes. This is intentionally the *only* memory store in the system: there is no second, parallel cache to keep in sync.
 
-| Layer | Cost | Purpose |
-|-------|------|---------|
-| Index | ~100 tokens, always built | Lightweight lookup across candidate memories |
-| Timeline | A couple of lines per entry | Quick scan of the top matches |
-| Detail | Full record, fetched by id | Complete context, only on demand |
+Retrieval is designed to be cheap by default. **Memory Search** uses a three-layer, progressive lookup:
 
-The index is held to a fixed token budget by dropping entries (never by truncating what it keeps), and building it never reads a full record body — so the retrieval cost stays proportional to what's actually used. This progressive-disclosure approach is exposed to agents via `skills/tooling/mem-search/`.
+| Layer | Cost | When it's used |
+|---|---|---|
+| Index | ~100 tokens | Always checked first |
+| Timeline | fetched on demand | When the index points to something relevant |
+| Full record | fetched on demand | Only when the detail is actually needed |
 
-Complementing both is the **Memory Manager** agent, which handles Graphiti knowledge-base upkeep, and the broader **Learning Loop**, which extracts patterns from completed builds and A/B-replays promoted changes — so improvements are backed by observed runs rather than guesses.
+This keeps routine lookups nearly free while still allowing an agent to pull the complete history of a past build when it matters.
 
-Together, these systems mean an agent working on a task can draw on relevant history — prior bugs, patterns, and decisions — without re-deriving context every session, while keeping retrieval costs proportional to what's genuinely needed.
+Memory is configurable but on by default:
+
+| Variable | Purpose |
+|---|---|
+| `BRAIN_ENABLED` | Set to `false` to turn memory off entirely (default: on) |
+| `WORKPILOT_BRAIN_DIR` | Where the vault lives on disk (default: `~/.workpilot/brain`) |
+
+The same shared brain is also what connects WorkPilot to external agent ecosystems: **pi** (pi.dev) joins it natively through its own MCP configuration, and skills authored by **hermes-agent** flow into the project's skill set as candidates for human review rather than being adopted automatically — keeping the shared memory a place agents contribute to, but never one that grants itself trust.
+
+Session History complements this at a narrower scope: it lets you browse and replay individual past agent sessions with full statistics, separate from the cross-session knowledge held in the brain.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

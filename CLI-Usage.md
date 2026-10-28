@@ -11,35 +11,36 @@ Source: `docs/CLI-USAGE.md`
 <!-- AUTOGEN:CLI:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-For headless operation, CI/CD pipelines, or terminal-only workflows, WorkPilot AI's full functionality is available without the desktop UI through the Python backend CLI.
+## CLI Usage
 
-## Setup
+For headless operation, CI/CD pipelines, or terminal-only workflows, WorkPilot AI's full pipeline — spec creation, build, QA, review, and merge — is available without the desktop UI, driven entirely from `apps/backend/`.
 
-CLI usage requires Python 3.9+ and the Claude Code CLI (`pnpm install -g @anthropic-ai/claude-code`). From `apps/backend`, create a virtual environment (`uv venv && uv pip install -r requirements.txt`, or the standard `venv` equivalent), then copy `.env-files/.env.example` to `.env-files/.env` and add an OAuth token obtained via `claude setup-token`.
+### Typical flow
 
-## Core Workflow
+```bash
+cd apps/backend
+python runners/spec_runner.py --interactive   # create a spec interactively
+python run.py --spec 001                      # run the autonomous build
+python run.py --spec 001 --qa                  # run QA validation
+python run.py --spec 001 --review              # review what changed
+python run.py --spec 001 --merge               # merge the finished worktree
+```
 
-| Step | Command |
-|------|---------|
-| Create a spec | `python runners/spec_runner.py --interactive` or `--task "..."` |
-| List specs | `python run.py --list` |
-| Run a build | `python run.py --spec 001` |
-| QA validation | `python run.py --spec 001 --qa` |
-| Review changes | `python run.py --spec 001 --review` |
-| Merge to project | `python run.py --spec 001 --merge` |
-| Discard build | `python run.py --spec 001 --discard` |
+### Key areas
 
-Spec creation automatically assesses complexity and assigns a tier — **SIMPLE** (3 phases, 1–2 files), **STANDARD** (6 phases, 3–10 files), or **COMPLEX** (8 phases, multiple services and integrations) — which determines how many pipeline phases run.
+| Area | What it does |
+|---|---|
+| **Spec creation** | `runners/spec_runner.py` assesses task complexity (SIMPLE/STANDARD/COMPLEX) and generates a phased spec; supports `--continue` to resume an interrupted spec |
+| **Builds** | `run.py --spec <id>` drives the agent pipeline (planner → coder → QA) inside an isolated git worktree; `--list` shows all specs and their status |
+| **QA loop** | Reviewer and Fixer alternate automatically within a pass budget set by the QA phase's effort level; a recurring issue escalates to a human via `QA_ESCALATION.md` instead of looping forever |
+| **Workspace management** | Each build lives in its own git worktree; `--review`, `--merge`, and `--discard` let you inspect, integrate, or drop the result without touching your main branch |
+| **Interactive control** | A running build can be paused (`Ctrl+C` once) or steered with a `PAUSE` file and a `HUMAN_INPUT.md` note dropped into the spec directory |
 
-## Builds and Workspaces
+### Setup essentials
 
-Every build runs in an isolated Git worktree under `.worktrees/`, so changes can be tested independently before merging into the main project. After QA validation completes (or is skipped with `--skip-qa`), the QA Reviewer and QA Fixer loop automatically until acceptance criteria pass, up to 50 iterations.
+Running the CLI requires Python 3.12+ and the Claude Code CLI, a virtual environment under `apps/backend/`, and credentials in `apps/backend/.env-files/.env` (copied from the `.example` file, never committed). A Claude OAuth token comes from `claude setup-token`; other providers are configured through their own API keys.
 
-While a build is running, `Ctrl+C` once pauses it for added instructions, and pressing it twice exits. Alternatively, a `PAUSE` file dropped into the spec directory pauses after the current session, and instructions can be injected via a `HUMAN_INPUT.md` file.
-
-## Configuration
-
-Key environment variables include `CLAUDE_CODE_OAUTH_TOKEN` (required), `AUTO_BUILD_MODEL`, `DEFAULT_BRANCH`, plus optional integration keys (`LINEAR_API_KEY`, `GITLAB_TOKEN`) and Graphiti memory settings (`GRAPHITI_ENABLED`, provider keys). Specs can be validated independently with `python validate_spec.py --spec-dir specs/001-feature --checkpoint all`.
+The full reference — environment variables, integrations (Linear, GitLab), and the shared memory ("brain") settings — lives in [docs/CLI-USAGE.md](docs/CLI-USAGE.md).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

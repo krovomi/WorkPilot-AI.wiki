@@ -20,11 +20,11 @@ WorkPilot AI is multi-provider by design. The table below is regenerated automat
 <!-- AUTOGEN:NARRATIVE:START -->
 ## AI Providers
 
-WorkPilot AI is provider-agnostic by design: agents run through the Claude Agent SDK, but the underlying model can come from any of several supported providers, each with its own authentication path.
+WorkPilot AI is provider-agnostic: a task's provider, model, and effort level can be set per phase and hot-swapped mid-task, with context replayed on the new engine for the next turn. Authentication is handled per provider rather than globally — only a Claude build requires the Claude OAuth token, so a task configured for another provider is never blocked by it.
 
 | Provider | Auth Method |
 |----------|-------------|
-| **Anthropic Claude** | OAuth (Claude Code subscription) or API key |
+| **Anthropic Claude** | OAuth (subscription) or API key |
 | **OpenAI** | OAuth (subscription) or API key |
 | **Google Gemini** | API key |
 | **Grok / xAI** | API key |
@@ -33,11 +33,15 @@ WorkPilot AI is provider-agnostic by design: agents run through the Claude Agent
 | **GitHub Copilot** | OAuth (subscription) or API key |
 | **Custom endpoints** | Any OpenAI-compatible API (e.g. z.ai for GLM models) |
 
-The recommended path is authenticating with a Claude Code subscription via OAuth (`claude` → `/login`), which stores the token securely in the OS keychain. Alternatively, any provider can be configured through API profiles, letting the same agent pipeline run against Anthropic's own API or a compatible third-party endpoint.
+Beyond these, CLI-based agents that speak the Agent Client Protocol (Gemini CLI first) and other CLIs such as Codex, OpenCode, Antigravity, and pi can also run tasks, each bringing its own tool rights.
 
-Providers, models, and reasoning effort are not locked in for the duration of a task. **Hot-swap LLM** lets you change any of these mid-task — the next turn resumes on the new engine with context replayed — and **declarative workflows** resolve each build's phases against the effort level chosen and the capabilities of the active provider (for example, gracefully degrading `subagent-per-task` phases to sequential execution when the provider has no subagent support).
+**Honest effort** — each provider receives the requested reasoning effort translated to its own scale; the picker and task log show what the model actually got, and a provider that rejects the setting simply continues the phase without it rather than failing.
 
-For reliability, WorkPilot AI supports **multi-account switching**: multiple profiles can be registered per provider, and the app automatically fails over to an available account when the active one hits a rate limit. **Arena Mode** complements this by letting you run the same task across different models side by side for direct comparison, while the **Formula Lab** and **Cost Estimator** help forecast cost and success rate per Provider × Model × Effort combination before a build starts.
+**Multi-account switching** — multiple profiles can be registered per provider, and WorkPilot automatically switches to another account when one hits a rate limit.
+
+**Credential handling** — keys and tokens never reach the renderer in plain form: once saved, they display masked everywhere, and connection tests run in Electron's main process. Changing a profile's base URL requires re-entering its key, since a saved key is only ever sent to the URL it was saved against.
+
+**Observability** — every provider's sessions can be exported as GenAI traces (OTLP) to tools like Jaeger, Langfuse, or Phoenix, showing agent spans, model calls, and token counts without ever including prompt or output content.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

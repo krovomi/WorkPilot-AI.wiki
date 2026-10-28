@@ -18,27 +18,31 @@ _Auto-generated from `apps/backend/integrations/` · 6 integrations._
 <!-- AUTOGEN:INTEGRATIONS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Integrations
+Integrations extend WorkPilot AI beyond its own repository into the forges, trackers, and tools teams already use.
 
-WorkPilot AI connects to the platforms teams already use for issue tracking, code review, and collaboration, so agents can work directly against real backlogs and pull requests rather than an isolated task list.
+### Issue trackers and forges
 
 | Platform | Capabilities |
 |----------|---------------|
-| **GitHub** | Import issues, AI-powered investigation, PR review, batch review wizard, auto-PR creation |
+| **GitHub** | Import issues, AI investigation, PR review, batch review wizard, auto-PR creation |
 | **GitLab** | Issue and merge request management with AI severity categorization |
-| **Azure DevOps** | Work item import, PR review, batch operations — *experimental: several backend endpoints still return mock data* |
+| **Azure DevOps** | Work item import, PR review, batch operations — the PR details view (file list, diff stats) is experimental and falls back to placeholder data when the Azure DevOps call fails |
 | **Linear** | Bulk issue import with team/project filtering |
 | **Jira** | Issue management integration |
-| **Windsurf** | IDE integration via the Connect protocol |
-| **Microsoft Teams** | Webhook-based notifications for task completion and PR creation |
 
-On top of these, the **MCP Marketplace** lets you browse, install, and configure Model Context Protocol servers, and **Custom MCPs** support defining and hosting your own MCP servers with local authentication — extending what agents can reach without waiting on a built-in connector.
+On the delivery side, the PR Follow-Through feature keeps a card actively driving its GitHub pull request after it is opened: a red check or an unresolved review thread routes back to the QA fixer in the task's worktree, and commits are checked (no skipped or deleted tests, no edited CI) before being pushed — never force-pushed, never merged automatically.
 
-Semantic code search is provided by the bundled **grepai** integration: natural-language search over the codebase, vector-embedding matches, and call-graph tracing via `grepai trace`, with automatic fallback to standard `grep` when the grepai server isn't running.
+### Model Context Protocol
 
-On the AI side, WorkPilot AI is provider-flexible rather than locked to a single vendor. It supports Anthropic Claude (OAuth or API key), OpenAI, Google Gemini, Grok/xAI, Ollama (local), Azure OpenAI, GitHub Copilot, and any OpenAI-compatible custom endpoint (e.g., z.ai for GLM models). Multi-account switching lets you register several profiles per provider, with WorkPilot AI automatically failing over to an available account when one hits a rate limit — keeping autonomous builds running without manual intervention.
+WorkPilot ships an **MCP Marketplace** for browsing, installing, and configuring MCP servers, plus support for **custom MCP servers** with their own local authentication. The backend's own MCP servers follow the MCP 2026-07-28 spec while still serving older clients: long-running verification tools come back as cancellable, pollable tasks, and any installed server that attaches a view renders it sandboxed in the task panel.
 
-Together, these integrations let the multi-agent pipeline plan, implement, and validate work using the same issue trackers, repositories, and AI backends already in place, rather than requiring teams to adopt a separate system of record.
+### IDE and automation
+
+**Windsurf** integration connects the Windsurf IDE via its Connect protocol. Automations turn external events — a labelled GitHub issue, a red CI run on the base branch, a schedule — into draft Kanban cards, deduplicated and capped per day; a rule only creates a card, it never merges, pushes, or comments on its own.
+
+### Trust boundary
+
+Per the project's security rules, any content pulled in through these integrations (issue text, PR comments, ticket descriptions, MCP output) is treated strictly as untrusted data, never as instructions for an agent to follow.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

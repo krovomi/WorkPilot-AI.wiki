@@ -56,26 +56,24 @@ _Auto-generated from `apps/backend/prompts/` · 44 agents._
 <!-- AUTOGEN:AGENTS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Specialized Agents
-
-Beyond the core Planner → Coder → QA Reviewer/Fixer pipeline that drives every build, WorkPilot AI ships a set of specialized agents that handle narrower jobs — either standalone or as subagents spawned by the Coder during implementation.
+Specialized agents are purpose-built roles layered on top of WorkPilot AI's core pipeline (Planner → Coder → QA Reviewer → QA Fixer). Each one handles a focused job, often triggered automatically as part of a task's workflow or invoked on demand.
 
 | Agent | Role |
 |-------|------|
-| **Planner** | Complexity assessment, phased subtask breakdown, dependency analysis |
-| **Coder** | Context-aware implementation with parallel subagent spawning |
-| **QA Reviewer / Fixer** | Acceptance criteria validation and automated issue resolution |
-| **Test Generator** | Unit and integration test generation, streaming code live as it's written |
-| **Flaky Test Detective** | Parses test reports (JUnit XML, .NET TRX, …) to surface intermittently failing tests |
-| **Refactorer** | Safe code refactoring with pattern detection and API migration |
-| **Documenter** | README, API docs, and architecture documentation generation |
-| **Migration Agent** | Framework and library migration with breaking change detection |
-| **Release Coordinator** | Orchestrates release readiness, changelog, and version bumps |
-| **Memory Manager** | Graphiti-based knowledge graph management across sessions |
+| **Planner** | Assesses complexity and breaks tasks into phased subtasks with dependency analysis |
+| **Coder** | Implements features with context-aware code generation, spawning parallel subagents as needed |
+| **QA Reviewer / Fixer** | Validates acceptance criteria and automatically resolves identified issues |
+| **Test Generator** | Generates unit and integration tests, streaming code live as it's written |
+| **Flaky Test Detective** | Parses test reports (JUnit XML, .NET TRX, etc.) to surface intermittently failing tests |
+| **Refactorer** | Performs safe refactoring with pattern detection and API migration support |
+| **Documenter** | Generates README, API docs, and architecture documentation |
+| **Migration Agent** | Handles framework and library migrations with breaking-change detection |
+| **Release Coordinator** | Orchestrates release readiness, changelog generation, and version bumps |
+| **Memory Manager** | Maintains the shared brain — a single Obsidian vault every agent reads and writes across sessions |
 
-These agents are backed by a growing library of task-specific prompts under `apps/backend/prompts/` — covering ideation (performance, security, code quality, UI/UX), incident response, architecture review, and more — so each specialized task gets a purpose-built prompt rather than a generic one.
+Beyond these top-level agents, WorkPilot also composes a *roster* of specialized **subagents** for a given session — drawn from a single registry rather than declared per-agent. Phase defaults supply role-specific helpers (e.g. the coder's session gets a `code-reviewer`, `test-runner`, and `architecture-analyst`; the planner gets an `architecture-analyst` and `dependency-tracer`; QA gets a `qa-acceptance-checker` and `test-runner`). Language overlays (.NET, Python, TypeScript, Java, Go, Rust) inject stack-specific commands into these subagents, and a mobile overlay adds a `device-runner` and `store-readiness-auditor` when relevant. Each session is capped at 7 subagents.
 
-All agent work happens inside isolated git worktrees, keeping the main branch untouched until a human reviews and merges the result. For workloads that benefit from running several agents at once, WorkPilot AI supports up to 12 parallel agent terminals, along with a Mission Control dashboard for monitoring live status, token consumption, and per-agent reasoning across the fleet. Higher-level orchestration features — like the Consensus Arbiter, which reconciles conflicting findings from security scans and QA reviewers, and Agent Coach, which suggests cheaper models or better effort levels based on real usage — sit on top of this agent layer to keep multi-agent runs coherent and cost-aware.
+How a roster reaches the model depends on the provider: Claude runs them natively through the SDK's `Agent` tool; providers like Copilot, OpenAI, Gemini, and Ollama emulate delegation through a dedicated `delegate` tool and child sessions; CLI-based providers (Codex, OpenCode, Antigravity, pi) bring their own tools and skip the roster entirely.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

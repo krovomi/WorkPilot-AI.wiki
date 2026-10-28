@@ -128,36 +128,33 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Architecture
 
-WorkPilot AI runs as a desktop application combining a Python backend with an Electron/React frontend, orchestrating an autonomous multi-agent pipeline: **Planner → Coder → QA Reviewer → QA Fixer**, followed by human review and merge. Every task executes inside an isolated git worktree, so the main branch is never touched directly; changes are reintegrated through an AI-powered semantic merge that resolves conflicts intent-aware rather than line-by-line.
+WorkPilot AI splits cleanly into three layers: an **Electron + React desktop shell**, a **Python backend** that runs the agent pipeline, and the **isolated worktrees** where agents actually write code.
 
-### Backend (`apps/backend/`)
+### The pipeline
 
-The backend is Python and owns all agent logic. It has grown into 90+ specialized modules, with the core ones being:
+Every task follows the same spine — **spec → planner → coder → QA reviewer → QA fixer → human review → merge** — with the coder free to spawn parallel subagents. A card's **task kind** (`feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, `spike`), decided without a model call, selects which declarative `workflow.yaml` actually runs: bugs reproduce before they fix, investigations produce a report with no code, and `run` tasks pause before anything irreversible.
 
-| Area | Responsibility |
-|---|---|
-| `core/` | LLM client factory (`client.py`, the only sanctioned entry point via the Claude Agent SDK), auth, worktree isolation, platform abstraction |
-| `agents/` | Planner and coder execution logic, session management |
-| `qa/` | Reviewer, fixer, and the QA validation loop |
-| `spec/` | Spec creation pipeline (complexity assessment → specification) |
-| `runners/` | ~66 standalone entry points (spec, GitHub, Azure DevOps, self-healing, etc.) |
-| `merge/` | Intent-aware semantic merge |
-| `integrations/` | Graphiti memory, GitHub/GitLab, Linear, Windsurf |
-| `prompts/` | 60+ system prompts, one per specialized agent |
+### Subagents
 
-A declarative **workflow engine** (`workflows/`) resolves a build's phases against the user's chosen effort level, the provider's capabilities, and the files touched, printing the resolved profile before the build starts.
+Rather than each agent declaring its own helpers, subagents live in one registry (`apps/backend/agents/subagents/`) and are composed per session from phase defaults, language overlays, and a mobile overlay, capped at seven. How that roster reaches the model depends on the provider:
 
-### Frontend (`apps/frontend/`)
+| Mode | Providers | Mechanism |
+|---|---|---|
+| `native` | Claude | SDK's own `agents=` and `Agent` tool |
+| `emulated` | Copilot, OpenAI, Gemini, Ollama, Mistral, DeepSeek, Grok, Windsurf | a `delegate` tool plus a child session of the same client |
+| `none` | Codex, OpenCode, Antigravity, pi | the CLI brings its own tools |
 
-An Electron application with a React 19 + TypeScript renderer. The **main process** manages agent queues, Claude profile credentials, PTY-based terminals, and 100+ domain-organized IPC handlers; the **renderer** holds the Kanban board, terminals, and settings UI backed by ~96 Zustand stores; a **preload** layer bridges the two via a safe `electronAPI`.
+### Backend structure
 
-### Execution Flow
+`apps/backend/` is organized around a `core/` composition root (the single LLM client factory, auth, worktrees) sitting above a dependency-free `foundation/` layer, with dedicated packages for QA, workflows, verification, merge, sandboxing, and provider integrations — 90+ specialized modules in total.
 
-Task creation → spec generation → planning → parallel-capable coding → QA validation → issue resolution → merge. State is tracked across dedicated stores (project, task/spec, terminal, agent, settings), giving real-time visibility into each phase.
+### Frontend structure
 
-### Security & Isolation
+The frontend keeps a strict three-process boundary: `main/` (disk, git, terminals, backend lifecycle), `preload/` (typed `contextBridge` API), and `renderer/` (React UI with **no** direct system access). Every IPC channel is a named constant with a typed handler that revalidates its arguments.
 
-A three-layer model governs agent actions: OS-level sandboxing of Bash commands, filesystem restrictions to the project directory, and a dynamic command allowlist derived from the detected project stack. Credentials use OS-native secure storage (Keychain / Credential Manager) with automatic OAuth token rotation.
+### Isolation
+
+Each task executes in its own git worktree, with agent processes additionally sandboxed by bubblewrap (Linux) or Seatbelt (macOS), filesystem writes confined to the project/spec/tmp, and commands gated by a dynamic allowlist — keeping the main branch and the host machine safe from anything an agent does.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

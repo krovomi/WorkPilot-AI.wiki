@@ -7,18 +7,20 @@ Upcoming features, in-flight work, and the long-term vision.
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Roadmap
 
-WorkPilot AI's Roadmap view brings AI-assisted feature planning into the same environment where tasks are built and shipped. Rather than treating roadmapping as a separate exercise from execution, it lets you generate, prioritize, and sequence features directly alongside the multi-agent pipeline that will eventually implement them.
+WorkPilot AI ships an AI-assisted Roadmap view for feature planning, combining competitor analysis, audience targeting, and prioritized, phased rollout planning. It sits alongside the other interface views (Kanban Board, Agent Terminals, Mission Control) as one of the application's core screens.
 
-Two prompt-driven capabilities power the view:
+Consistent with the project's working principle, roadmap prioritization is explicitly about **ordering by priority, never by time estimate** — WorkPilot does not produce duration forecasts for planned work. This keeps the Roadmap view aligned with how the rest of the pipeline operates: tasks and features are sequenced by what matters most, not by predicted effort or delivery dates.
 
-| Capability | What it does |
+| Aspect | Behavior |
 |---|---|
-| **Roadmap discovery & features** | Analyzes the project to surface candidate features and organizes them into a strategic, phased plan |
-| **Competitor analysis** | Incorporates competitive context into planning, helping prioritize features with audience targeting in mind |
+| Analysis | Competitor analysis and audience targeting inform feature suggestions |
+| Prioritization | Ranked by priority — no time/duration estimates |
+| Rollout | Phased planning, feeding into the Kanban pipeline for execution |
+| Downstream | Roadmap items become cards that flow through the Planner → Coder → QA Reviewer → QA Fixer pipeline |
 
-In practice, this means the Roadmap tab can propose what to build next, group related work into phases, and account for who the features are aimed at — all grounded in the actual codebase rather than generic suggestions. Because it lives inside WorkPilot AI, roadmap items aren't a dead end: a prioritized feature can flow straight into a new task, where the Planner → Coder → QA Reviewer → QA Fixer pipeline picks it up for implementation.
+The Roadmap view is part of WorkPilot's broader Developer Productivity toolset, which also includes the Changelog (auto-generated release notes from completed tasks) and Guided Onboarding. Like every view in the application, Roadmap's status is tracked against design documentation and automated coverage: a view without both is marked "Experimental" in the sidebar, and only verified views lose that badge — keeping the roadmap feature's maturity visible to users rather than assumed.
 
-The Roadmap view sits alongside the app's other planning and analysis surfaces — Insights for codebase exploration, Ideation for surfacing improvements and vulnerabilities, and the Architecture Visualizer for understanding structure — giving teams a consistent AI-assisted path from "what should we build" through "how is it structured" to "is it done." As with the rest of WorkPilot AI, roadmap planning respects the project's no-time-estimates rule: features are ordered by priority rather than promised delivery dates.
+For teams exploring what to build next, the Roadmap view is intended as the entry point that feeds directly into the autonomous pipeline: a planned feature can move from roadmap item to an executable Kanban card without leaving the app, keeping planning and execution in the same tool rather than split across a separate product-management system.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

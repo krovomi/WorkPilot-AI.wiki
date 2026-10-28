@@ -7,21 +7,28 @@ Themes, languages, command palette, keyboard shortcuts, and custom layouts.
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Customization
 
-WorkPilot AI's interface can be tailored to individual preferences, from visual theming to interaction workflow.
+WorkPilot AI's look and workflow can be adapted to personal taste without touching the agent pipeline itself.
 
-| Feature | Description |
-|---------|-------------|
-| **Color Themes** | 7 built-in themes — Default, Dusk, Lime, Ocean, Retro, Neo, and Forest — each shipping with distinct light and dark variants |
-| **Custom Theme Editor** | A color picker with live preview lets users design their own theme, with support for exporting and importing theme configurations |
-| **Bilingual UI** | The entire interface is available in French and English, powered by `react-i18next` translation keys throughout |
-| **Command Palette** | A keyboard-driven palette provides fuzzy-search access to all app features without leaving the keyboard |
-| **Plugin Marketplace** | Community-built plugins can be browsed and installed to extend the application |
+### Visual customization
 
-The theming system runs on CSS custom properties, so switching between themes and light/dark mode updates the entire UI consistently, including the Kanban board, terminals, and settings panels. Because every color is user-adjustable through the theme editor, teams can align WorkPilot AI's look with their own brand identity or personal preference, then share the exported configuration with collaborators.
+The app ships with **7 color themes** — Default, Dusk, Lime, Ocean, Retro, Neo, and Forest — each with light and dark variants. Users who want something beyond the presets can use the **Custom Theme Editor**, which offers a color picker with live preview, plus export and import of theme definitions for sharing or backup.
 
-The bilingual UI is not a cosmetic add-on — it is treated as a core requirement of the project, meaning new features are expected to ship with both French and English translations from the start rather than being localized later. This ensures the French and English experiences stay in sync as the application evolves.
+### Language
 
-Together, these customization options — visual theming, language, quick keyboard access via the command palette, and extensibility through plugins — let users and teams shape WorkPilot AI to fit their own workflows rather than working around a fixed default configuration.
+The interface is **fully bilingual** (French and English), driven end-to-end by `react-i18next`: every visible string resolves through a translation key rather than hard-coded text, so the two languages stay in lockstep as features are added.
+
+### Navigation and extensibility
+
+| Feature | What it does |
+|---|---|
+| **Command Palette** | Keyboard-driven, fuzzy-search access to all app features |
+| **Plugin Marketplace** | Browse and install community-built plugins |
+
+### Where this fits in the bigger picture
+
+Customization is deliberately scoped to presentation and ergonomics — it doesn't touch how agents plan, code, or validate. Deeper per-task configuration (which provider, model, and reasoning effort run each phase) lives in the task engine rather than the Customization surface, and is covered separately. Likewise, the **Skills System** lets you extend agent capabilities with provider-agnostic packs, but that's an agent-capability concern, not a UI customization one.
+
+In short, Customization covers *how the app looks and feels to you*, while the rest of WorkPilot AI's configurability — providers, workflows, effort levels — is handled through dedicated settings elsewhere in the product.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
