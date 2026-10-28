@@ -128,33 +128,26 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Architecture
 
-WorkPilot AI splits cleanly into three layers: an **Electron + React desktop shell**, a **Python backend** that runs the agent pipeline, and the **isolated worktrees** where agents actually write code.
+WorkPilot AI combines a Python backend with an Electron + React desktop frontend to run an autonomous, multi-agent development pipeline: **spec → planner → coder → QA reviewer → QA fixer → human review → merge**. Every task executes inside an isolated git worktree so the main branch is never touched directly, and a semantic merge step reconciles changes when a worktree is integrated back.
 
-### The pipeline
+### Backend (`apps/backend/`)
 
-Every task follows the same spine — **spec → planner → coder → QA reviewer → QA fixer → human review → merge** — with the coder free to spawn parallel subagents. A card's **task kind** (`feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, `spike`), decided without a model call, selects which declarative `workflow.yaml` actually runs: bugs reproduce before they fix, investigations produce a report with no code, and `run` tasks pause before anything irreversible.
+All LLM calls go through a single factory, `core/client.py` (Claude Agent SDK), which resolves model and thinking budget per phase from user settings. `foundation/` is the lowest layer (platform, path safety, git) and imports nothing else in the backend; `core/` is the composition root that wires agents, worktrees, and providers together. Specialized agents — Planner, Coder, QA Reviewer/Fixer, Test Generator, Refactorer, Documenter, Migration Agent, Release Coordinator, and a shared-memory Memory Manager — each declare the tools they're allowed to use, enforced identically across every provider (Claude, OpenAI, Gemini, Copilot, Ollama, pi, ACP agents, and CLI-based engines).
 
-### Subagents
+### Frontend (`apps/frontend/`)
 
-Rather than each agent declaring its own helpers, subagents live in one registry (`apps/backend/agents/subagents/`) and are composed per session from phase defaults, language overlays, and a mobile overlay, capped at seven. How that roster reaches the model depends on the provider:
+Electron's three processes keep a strict boundary: the **main** process owns disk, git, worktrees, and terminals; **preload** exposes a typed IPC bridge; the **renderer** (React + Zustand) has no direct system access. Every IPC channel is a typed constant with a revalidating handler on the main side.
 
-| Mode | Providers | Mechanism |
-|---|---|---|
-| `native` | Claude | SDK's own `agents=` and `Agent` tool |
-| `emulated` | Copilot, OpenAI, Gemini, Ollama, Mistral, DeepSeek, Grok, Windsurf | a `delegate` tool plus a child session of the same client |
-| `none` | Codex, OpenCode, Antigravity, pi | the CLI brings its own tools |
+### Task routing and security model
 
-### Backend structure
+| Layer | Mechanism |
+|---|---|
+| Task type | Decided without a model call, selects a declarative `workflow.yaml` per kind (feature, bug fix, hotfix, investigation, run, etc.) |
+| Sub-agents | One registry (`agents/subagents/`) composes a per-session roster by phase and detected language/stack |
+| Sandbox | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS); writes stay in the task worktree |
+| Server mode | Every route carries a permission; clients pass a `project_id`, never a filesystem path |
 
-`apps/backend/` is organized around a `core/` composition root (the single LLM client factory, auth, worktrees) sitting above a dependency-free `foundation/` layer, with dedicated packages for QA, workflows, verification, merge, sandboxing, and provider integrations — 90+ specialized modules in total.
-
-### Frontend structure
-
-The frontend keeps a strict three-process boundary: `main/` (disk, git, terminals, backend lifecycle), `preload/` (typed `contextBridge` API), and `renderer/` (React UI with **no** direct system access). Every IPC channel is a named constant with a typed handler that revalidates its arguments.
-
-### Isolation
-
-Each task executes in its own git worktree, with agent processes additionally sandboxed by bubblewrap (Linux) or Seatbelt (macOS), filesystem writes confined to the project/spec/tmp, and commands gated by a dynamic allowlist — keeping the main branch and the host machine safe from anything an agent does.
+Trust boundaries are revalidated on the receiving side at each hop — renderer → main → backend → LLM → tools — and external content (issues, tickets, web pages, MCP output) is always treated as data, never as instructions.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

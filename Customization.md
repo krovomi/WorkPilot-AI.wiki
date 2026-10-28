@@ -5,30 +5,31 @@
 Themes, languages, command palette, keyboard shortcuts, and custom layouts.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Customization
+Customization lets you shape both the workspace itself and how the agent pipeline runs on your behalf.
 
-WorkPilot AI's look and workflow can be adapted to personal taste without touching the agent pipeline itself.
+## Appearance and workflow
 
-### Visual customization
-
-The app ships with **7 color themes** — Default, Dusk, Lime, Ocean, Retro, Neo, and Forest — each with light and dark variants. Users who want something beyond the presets can use the **Custom Theme Editor**, which offers a color picker with live preview, plus export and import of theme definitions for sharing or backup.
-
-### Language
-
-The interface is **fully bilingual** (French and English), driven end-to-end by `react-i18next`: every visible string resolves through a translation key rather than hard-coded text, so the two languages stay in lockstep as features are added.
-
-### Navigation and extensibility
-
-| Feature | What it does |
+| Area | What you can change |
 |---|---|
-| **Command Palette** | Keyboard-driven, fuzzy-search access to all app features |
-| **Plugin Marketplace** | Browse and install community-built plugins |
+| **Color themes** | 7 built-in themes — Default, Dusk, Lime, Ocean, Retro, Neo, Forest — each with light and dark variants |
+| **Custom Theme Editor** | Build your own theme with a live-preview color picker, then export or import it |
+| **Language** | Full bilingual interface (English and French), switchable in settings |
+| **Command Palette** | Keyboard-driven, fuzzy-searchable access to every feature |
+| **Plugin Marketplace** | Browse and install community plugins to extend the app |
 
-### Where this fits in the bigger picture
+## Per-task engine control
 
-Customization is deliberately scoped to presentation and ergonomics — it doesn't touch how agents plan, code, or validate. Deeper per-task configuration (which provider, model, and reasoning effort run each phase) lives in the task engine rather than the Customization surface, and is covered separately. Likewise, the **Skills System** lets you extend agent capabilities with provider-agnostic packs, but that's an agent-capability concern, not a UI customization one.
+Beyond visuals, WorkPilot lets you tune *how* a task is executed:
 
-In short, Customization covers *how the app looks and feels to you*, while the rest of WorkPilot AI's configurability — providers, workflows, effort levels — is handled through dedicated settings elsewhere in the product.
+- **Hot-Swap LLM** — change provider, model, or reasoning effort mid-task; the next turn resumes on the new engine with context replayed.
+- **Honest Effort** — each provider (Claude, OpenAI/Codex, Gemini, Grok, DeepSeek, Mistral, Copilot, Ollama, pi, Antigravity) receives the effort level mapped to its own scale; the picker and task log show what the model actually got, and a model that refuses the setting simply continues without it.
+- **Resolved Profile Preview** — before a build starts, the task detail modal shows exactly which phases your current effort setting bought, and what the next level up would add.
+- **Declarative Workflows** — builds are described as phases in `workflows/<name>/workflow.yaml`, resolved against your effort level, the provider's capabilities, and the files the task touches.
+- **Per-Phase Re-run** — redo planning, coding, or validation on demand without restarting the whole task.
+
+## Provider and account setup
+
+Multiple AI providers can be configured side by side, with multi-account switching so WorkPilot automatically moves to a backup profile when one hits a rate limit. Saved keys and tokens never appear in the interface in full — only masked — and a key is only ever sent to the base URL it was registered for.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

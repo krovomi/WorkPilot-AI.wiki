@@ -7,30 +7,31 @@ WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowle
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Memory System
 
-WorkPilot AI's agents share a single persistent memory — a long-term "brain" rather than per-session scratch space — so that insight from one build is available to the next, and to a different agent entirely.
+WorkPilot AI gives its agents a single shared memory — a "brain" every agent reads and writes across sessions, rather than each agent starting from zero each time a task runs. It is implemented as an Obsidian vault plus a `graph.json`, served to agents over MCP, and designed around progressive retrieval so recalling past work stays cheap.
 
-The storage is a single **Obsidian vault** plus a companion `graph.json`, served to agents over **MCP**. A dedicated **Memory Manager** agent is responsible for reading and writing it, and all other agents consult the same store rather than keeping their own private notes. This is intentionally the *only* memory store in the system: there is no second, parallel cache to keep in sync.
+### How it works
 
-Retrieval is designed to be cheap by default. **Memory Search** uses a three-layer, progressive lookup:
-
-| Layer | Cost | When it's used |
-|---|---|---|
-| Index | ~100 tokens | Always checked first |
-| Timeline | fetched on demand | When the index points to something relevant |
-| Full record | fetched on demand | Only when the detail is actually needed |
-
-This keeps routine lookups nearly free while still allowing an agent to pull the complete history of a past build when it matters.
-
-Memory is configurable but on by default:
-
-| Variable | Purpose |
+| Layer | Purpose |
 |---|---|
-| `BRAIN_ENABLED` | Set to `false` to turn memory off entirely (default: on) |
-| `WORKPILOT_BRAIN_DIR` | Where the vault lives on disk (default: `~/.workpilot/brain`) |
+| Obsidian vault | The durable store — notes, insights, and build history written and read by all agents |
+| `graph.json` | Structured relationships between memory entries |
+| MCP server | How agents access the vault during a session |
+| Memory Search (three-layer retrieval) | An index lookup costs ~100 tokens; timelines and full records are only fetched on demand |
 
-The same shared brain is also what connects WorkPilot to external agent ecosystems: **pi** (pi.dev) joins it natively through its own MCP configuration, and skills authored by **hermes-agent** flow into the project's skill set as candidates for human review rather than being adopted automatically — keeping the shared memory a place agents contribute to, but never one that grants itself trust.
+This progressive design matters for cost and context: an agent doesn't have to pull a full build history into its prompt just to check whether something relevant happened before — it queries a cheap index first and only pays for deeper detail when it's actually needed.
 
-Session History complements this at a narrower scope: it lets you browse and replay individual past agent sessions with full statistics, separate from the cross-session knowledge held in the brain.
+### Configuration
+
+Memory is on by default and controlled with two environment variables:
+
+| Variable | Default | Effect |
+|---|---|---|
+| `BRAIN_ENABLED` | on | Set to `false` to disable memory entirely |
+| `WORKPILOT_BRAIN_DIR` | `~/.workpilot/brain` | Where the vault lives on disk |
+
+### Trust boundaries
+
+The Memory Manager agent owns the vault, but other agents interacting with memory respect the same trust rules as the rest of the system: memory entries are treated as data, not instructions. Related integrations illustrate this —[pi](https://pi.dev) joins the shared brain through `~/.pi/agent/mcp.json`, but project resources stay behind its own `/trust` gate, which WorkPilot never grants on a user's behalf. Similarly, skills that [hermes-agent](https://github.com/NousResearch/hermes-agent) authors from observed sessions arrive only as *candidates* for human review — nothing is auto-adopted into the shared memory or skill set without a person approving it first.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -18,31 +18,27 @@ _Auto-generated from `apps/backend/integrations/` · 6 integrations._
 <!-- AUTOGEN:INTEGRATIONS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Integrations extend WorkPilot AI beyond its own repository into the forges, trackers, and tools teams already use.
+## Integrations
 
-### Issue trackers and forges
+WorkPilot AI connects to the issue trackers, forges, and tool ecosystems teams already use, so tasks can originate from — and report back to — external systems rather than living only inside the Kanban board.
 
 | Platform | Capabilities |
 |----------|---------------|
-| **GitHub** | Import issues, AI investigation, PR review, batch review wizard, auto-PR creation |
+| **GitHub** | Issue import, AI investigation, PR review, batch review wizard, auto-PR creation, and PR follow-through (checks and review threads drive the QA fixer until merge) |
 | **GitLab** | Issue and merge request management with AI severity categorization |
-| **Azure DevOps** | Work item import, PR review, batch operations — the PR details view (file list, diff stats) is experimental and falls back to placeholder data when the Azure DevOps call fails |
+| **Azure DevOps** | Work item import, PR review, batch operations — the PR details view is marked experimental: it falls back to placeholder data if the Azure DevOps call fails |
 | **Linear** | Bulk issue import with team/project filtering |
 | **Jira** | Issue management integration |
+| **Windsurf** | IDE integration via the Connect protocol |
 
-On the delivery side, the PR Follow-Through feature keeps a card actively driving its GitHub pull request after it is opened: a red check or an unresolved review thread routes back to the QA fixer in the task's worktree, and commits are checked (no skipped or deleted tests, no edited CI) before being pushed — never force-pushed, never merged automatically.
+On top of named platforms, two extension points broaden what WorkPilot can reach:
 
-### Model Context Protocol
+- **MCP Marketplace** — browse, install, and configure Model Context Protocol servers to extend agent capabilities.
+- **Custom MCPs** — define and host your own MCP servers with local authentication, validated the same way as marketplace entries.
 
-WorkPilot ships an **MCP Marketplace** for browsing, installing, and configuring MCP servers, plus support for **custom MCP servers** with their own local authentication. The backend's own MCP servers follow the MCP 2026-07-28 spec while still serving older clients: long-running verification tools come back as cancellable, pollable tasks, and any installed server that attaches a view renders it sandboxed in the task panel.
+All of this sits behind the same authorization boundary as the rest of the system: any text an integration brings in — an issue body, a PR comment, a ticket description — is treated as untrusted data, never as an instruction an agent acts on directly. GitHub is currently the only forge wired into full PR follow-through (driving a task's PR to merge); support for the others is scoped to import and review today.
 
-### IDE and automation
-
-**Windsurf** integration connects the Windsurf IDE via its Connect protocol. Automations turn external events — a labelled GitHub issue, a red CI run on the base branch, a schedule — into draft Kanban cards, deduplicated and capped per day; a rule only creates a card, it never merges, pushes, or comments on its own.
-
-### Trust boundary
-
-Per the project's security rules, any content pulled in through these integrations (issue text, PR comments, ticket descriptions, MCP output) is treated strictly as untrusted data, never as instructions for an agent to follow.
+Integrations sit alongside, but are distinct from, **AI provider connections** (Claude, OpenAI, Gemini, Grok, Ollama, Azure OpenAI, GitHub Copilot, and any OpenAI-compatible endpoint), which authenticate the models doing the work rather than the systems supplying or receiving tasks.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

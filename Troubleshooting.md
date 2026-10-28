@@ -5,24 +5,25 @@
 Common issues, diagnostic commands, log locations, and how to open a good bug report.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Common Issues and Fixes
+## Troubleshooting
 
-WorkPilot AI's git hooks are deliberately fast: `pre-commit` runs ruff/Biome on staged files plus a blocking secret scan, and `pre-push` runs ruff and Biome, both within tight time budgets. The full suite (pytest, typecheck, Vitest, build on three OSes) only runs in CI, so most real problems surface there rather than locally — rerunning everything on every commit was judged to cost minutes without guaranteeing more.
+WorkPilot AI ships with a troubleshooting section covering both installation issues and common runtime problems, with Windows receiving by far the most detailed treatment since it has the most setup pitfalls.
 
-| Problem area | Typical fix |
-|---|---|
-| Node.js not found | Reinstall from nodejs.org with "Add to PATH" |
-| Native modules broken | `pnpm run rebuild` inside `apps/frontend` |
-| Python missing | Install Python 3.12+, add to PATH |
-| Claude token expired | Run `claude`, then `/login` |
-| Invalid API key | Check the relevant environment variable |
-| OAuth problems | Revoke and reauthorize the app |
-| Low memory / slow UI | Close unused apps, restart WorkPilot AI |
-| Network timeout | Check your internet connection |
+**Windows-specific issues** are documented in depth, all encountered and resolved in real conditions:
 
-**Windows specifics** get the most attention, since the setup there has more failure modes than macOS/Linux: `pywin32` must be installed into *both* independent virtual environments (the repo root `.venv` and `apps/backend/.venv`) — if `import pywintypes` still fails after the postinstall script, recreating the venv from scratch is more reliable than patching it further. `pnpm run dev` intentionally opens a second, elevated console (for an admin-only visual-capture feature); set `WORKPILOT_NO_ELEVATE=1` to skip it, and delete `apps/frontend/.env-files/.env` if it was created by that elevated process and now blocks writes. Smart App Control or WDAC can block freshly installed native npm binaries (`.node` files) during `electron-vite dev` — disable Smart App Control (personal machines) or have IT allow the file (managed machines). PowerShell also rejects `cmd.exe` syntax like `rmdir /s /q`; use `Remove-Item -Recurse -Force` instead. Finally, a corrupted base Python install (not just the venv) shows up as `ModuleNotFoundError: No module named 'pip'` or a persistent `pywintypes` import failure — the fix is a full Python reinstall followed by recreating every project venv.
+| Issue | Cause | Fix |
+|---|---|---|
+| `pywin32` import fails | Must be installed separately in **two** independent venvs (repo root and `apps/backend/.venv`) | Install in both; if `import pywintypes` still fails after postinstall, delete and recreate the venv rather than patching |
+| Second elevated (UAC) console on `pnpm run dev` | Intentional — needed for an admin-only visual capture feature | Set `WORKPILOT_NO_ELEVATE=1` to skip it |
+| `.env` write fails with `PermissionError` | A previous elevated run left the file owned by Administrators | Delete `apps/frontend/.env-files/.env` to let it regenerate |
+| `Application Control policy has blocked this file` on a `.node` binary | Smart App Control / WDAC blocking an unrecognized native npm binary | Disable Smart App Control (personal PC) or get IT to allowlist it (corporate PC) |
+| `ModuleNotFoundError: No module named 'pip'` | Corrupted base Python install | Fully reinstall Python, then recreate all venvs |
 
-Escape hatches exist for slow or failing hooks (`PRE_COMMIT_SKIP_TESTS=1`, `--no-verify`, `PRE_PUSH_TIMEOUT_MS`), but per repo policy these are for diagnosis only — a test or security check is never weakened just to get a green run; the root cause is fixed instead.
+**General issues** covered include missing Node.js/Python (reinstall with PATH configured), native module errors (`pnpm run rebuild` in `apps/frontend`), expired Claude tokens or invalid API keys (`claude` → `/login`, or check env vars), and performance problems (memory, network timeouts, UI slowness).
+
+For pre-push/CI friction, the git hooks are deliberately fast (lint + staged-file tests only); the full suite (`pytest`, typecheck, Vitest) only runs via `PRE_PUSH_FULL=1 git push` or `pnpm run test:all`, mirroring what CI runs across all three OSes.
+
+A dedicated design-rationale file, [`docs/architecture/troubleshooting.md`](docs/architecture/troubleshooting.md), tracks common problems and where to look in the codebase, complementing the step-by-step fixes in the README.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -13,34 +13,32 @@ Source: `docs/CLI-USAGE.md`
 <!-- AUTOGEN:NARRATIVE:START -->
 ## CLI Usage
 
-For headless operation, CI/CD pipelines, or terminal-only workflows, WorkPilot AI's full pipeline — spec creation, build, QA, review, and merge — is available without the desktop UI, driven entirely from `apps/backend/`.
+Alongside the Electron desktop app, WorkPilot AI ships a headless Python CLI for terminal workflows, headless servers, and CI/CD integration. The desktop UI remains the recommended path for most users — it handles Python environment setup automatically and gives visual task tracking — but every stage of the pipeline is also reachable from `apps/backend/`.
 
-### Typical flow
+### Core commands
 
-```bash
-cd apps/backend
-python runners/spec_runner.py --interactive   # create a spec interactively
-python run.py --spec 001                      # run the autonomous build
-python run.py --spec 001 --qa                  # run QA validation
-python run.py --spec 001 --review              # review what changed
-python run.py --spec 001 --merge               # merge the finished worktree
-```
+| Step | Command |
+|------|---------|
+| Create a spec | `python runners/spec_runner.py --interactive` (or `--task "..."`) |
+| Run an autonomous build | `python run.py --spec 001` |
+| Review the result | `python run.py --spec 001 --review` |
+| Merge into the main branch | `python run.py --spec 001 --merge` |
 
-### Key areas
+Specs are automatically assessed for complexity (SIMPLE, STANDARD, COMPLEX), which determines how many phases the pipeline runs. Builds execute in isolated Git worktrees, so nothing touches the main branch until an explicit merge.
 
-| Area | What it does |
-|---|---|
-| **Spec creation** | `runners/spec_runner.py` assesses task complexity (SIMPLE/STANDARD/COMPLEX) and generates a phased spec; supports `--continue` to resume an interrupted spec |
-| **Builds** | `run.py --spec <id>` drives the agent pipeline (planner → coder → QA) inside an isolated git worktree; `--list` shows all specs and their status |
-| **QA loop** | Reviewer and Fixer alternate automatically within a pass budget set by the QA phase's effort level; a recurring issue escalates to a human via `QA_ESCALATION.md` instead of looping forever |
-| **Workspace management** | Each build lives in its own git worktree; `--review`, `--merge`, and `--discard` let you inspect, integrate, or drop the result without touching your main branch |
-| **Interactive control** | A running build can be paused (`Ctrl+C` once) or steered with a `PAUSE` file and a `HUMAN_INPUT.md` note dropped into the spec directory |
+### QA validation
 
-### Setup essentials
+After implementation, the QA Reviewer checks acceptance criteria and, on failure, the QA Fixer applies corrections in a loop. The loop runs within a pass budget tied to the QA phase's effort level (3 passes at `none` up to 20 at `ultrathink`, overridable via `WORKPILOT_QA_MAX_ITERATIONS`), escalating to a human via `QA_ESCALATION.md` if an issue keeps recurring before the budget is exhausted.
 
-Running the CLI requires Python 3.12+ and the Claude Code CLI, a virtual environment under `apps/backend/`, and credentials in `apps/backend/.env-files/.env` (copied from the `.example` file, never committed). A Claude OAuth token comes from `claude setup-token`; other providers are configured through their own API keys.
+### Interactive controls
 
-The full reference — environment variables, integrations (Linear, GitLab), and the shared memory ("brain") settings — lives in [docs/CLI-USAGE.md](docs/CLI-USAGE.md).
+A running build can be paused (`Ctrl+C` once) or stopped (`Ctrl+C` twice), or paused via a `PAUSE` file with optional steering instructions in `HUMAN_INPUT.md`.
+
+### Configuration
+
+Setup requires Python, Claude Code CLI, and a `.env-files/.env` populated with a `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) plus optional settings like `AUTO_BUILD_MODEL`, integration keys (Linear, GitLab), and the shared memory brain's `BRAIN_ENABLED` / `WORKPILOT_BRAIN_DIR`.
+
+Full reference: [docs/CLI-USAGE.md](docs/CLI-USAGE.md).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

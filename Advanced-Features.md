@@ -7,27 +7,22 @@ Mission Control, Arena Mode, Self-Healing, Voice Control, Batch Review Wizard, M
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Advanced Features
 
-WorkPilot AI goes beyond a single plan-build-validate cycle with a set of advanced capabilities for orchestration, verification, and reliability.
+Beyond the core Planner → Coder → QA Reviewer → QA Fixer pipeline, WorkPilot AI includes a set of advanced capabilities for multi-agent orchestration, build verification, and risk reduction.
 
-**Build confidence and verification.** Rather than trusting QA opinions alone, **Goal Mode** lets a task be marked done only when a specified command exits 0, with protected test files and capped fix passes. The **Runtime Verification** phase launches the changed app itself (web, Electron, mobile, API, or Windows UI Automation), reads errors, fixes them, and keeps proof the app reaches the state the task describes. **Best-of-N** builds a task 2–4 times across different providers/models/efforts in separate worktrees, ranking results on finished build, QA, cost, and diff size — you choose which to keep.
+**Orchestration and observability.** Mission Control provides a NASA-style dashboard for running multiple agents in parallel (up to 12 terminals), with live token consumption, file changes, and per-agent reasoning. Agent Replay & Debug lets you step through any past session with timeline navigation, diffs, breakpoints, and token heatmaps, while the Decision Logger visualizes agent decision trees in real time.
 
-**Orchestration and resilience.** **Declarative Workflows** describe a build as YAML phases resolved against effort level, provider capability, and task kind; each Kanban task kind (`bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, etc.) picks its own workflow automatically. **Pause & Resume** and **Hot-Swap LLM** let a task be suspended and continued later, optionally on a different provider, with context replayed.
+**Build confidence features.**
 
-**Multi-agent orchestration views:**
-
-| Feature | Purpose |
+| Feature | What it does |
 |---|---|
-| Mission Control | Live multi-agent dashboard: status, tokens, file changes |
-| Agent Replay & Debug | Step-by-step session replay with diffs and breakpoints |
-| Decision Logger | Visualizes agent decision trees and trade-offs |
-| Consensus Arbiter | Reconciles conflicting security/QA verdicts |
-| Agent Coach | Suggests cheaper models/efforts from real usage |
+| Runtime Verification | Launches the changed app, reads errors, fixes and relaunches, and keeps a proof of the task's acceptance state — across web, Electron, mobile, API, and Windows UI Automation targets |
+| Goal Mode | Declares a task done only when a command (e.g. `dotnet test`) exits 0, with protected test files and a capped fix/spend budget |
+| Best-of-N | Builds a task 2–4 times, each in its own worktree with a different provider/model/effort, ranked on objective metrics; nothing merges automatically |
+| PR Follow-Through | Keeps driving an opened PR to merge: red checks or unresolved review threads route to the QA Fixer, commits are checked (no skipped tests, no CI edits), and pushes are never forced |
 
-**Follow-through and automation.** **PR Follow-Through** keeps driving an open PR until merge: red checks or unresolved review threads route to the QA fixer, with verified commits and no forced pushes. **Automations** turn events (a labeled issue, red CI, a schedule) into draft Kanban cards under a daily cap. **Needs You** surfaces moments a task is waiting on a human, via desktop, ntfy, or Telegram — including one-shot plan approval from Telegram.
+**Safety and transparency.** An OS Sandbox (bubblewrap on Linux, Seatbelt on macOS) confines agent commands to the task's worktree and filters network access; if no sandbox is available the card says so, and `WORKPILOT_SANDBOX=required` refuses to start. GenAI Traces emit OpenTelemetry spans (agent calls, token counts, tool calls) to any OTLP backend without ever including prompt content. Consensus Arbiter reconciles conflicting security/QA verdicts into one decision.
 
-**Observability.** **GenAI Traces** emit OpenTelemetry spans for every provider's agent and tool calls (no prompt content), and **Repo Bench** replays finished cards against prior commits to calibrate which provider/model/effort combination actually resolves your project's work.
-
-**Isolation.** All of this runs under an **OS Sandbox** (bubblewrap on Linux, Seatbelt on macOS) confining writes to the task's worktree and filtering network access to approved hosts.
+**Workflow flexibility.** Declarative Workflows (`workflow.yaml`) resolve build phases by effort level, provider capability, and task kind — a bug fix, investigation, or hotfix each follow a different path. Hot-Swap LLM allows switching provider, model, or effort mid-task, replaying context on the new engine. Pause & Resume preserves full context across suspended tasks, and Needs You surfaces blocking moments (plan approval, QA hand-off) via desktop, ntfy, or Telegram notifications.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

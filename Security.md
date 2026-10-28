@@ -5,26 +5,30 @@
 WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, dynamic allowlist. Plus credentials storage in the OS keychain.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Security
+```markdown
+WorkPilot AI protects, in order, the user's machine and credentials, their repository, and — in server mode — other tenants, since agents routinely read untrusted content and write code or run commands on the user's behalf.
 
-WorkPilot runs LLM agents that read external content, write code, and execute commands on the user's machine, so security is organized around a layered threat model rather than a single feature: protect the user's machine and credentials first, then the repository (every task runs in an isolated git worktree, keeping the main branch safe), then — in server mode — tenant isolation between users.
+## Three-layer sandboxing
 
-**Defense in depth**
-
-| Layer | What it enforces |
+| Layer | What it does |
 |---|---|
-| Untrusted content | Issues, PR comments, tickets, web pages, attachments, and MCP output are cleaned and quoted before entering a prompt — never executed as instructions |
-| Declared tool rights | Each agent type only gets the tools it declares, enforced identically across every provider |
-| Secrets | Credentials live in vaults (OS keychain, `safeStorage`, encrypted server storage) and are redacted from logs, prompts, errors, and PRs; a pre-commit hook scans every staged file |
-| Path & process safety | Writes are confined to the project/spec/temp roots; paths are resolved (symlinks included) before being checked; subprocesses run without shell interpolation |
-| OS Sandbox | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS): writes stay in the worktree, SSH keys/tokens are hidden, network access goes through a filtering proxy. A missing sandbox is reported on the card, and `WORKPILOT_SANDBOX=required` refuses to start instead of running unprotected. Windows isn't covered yet |
-| Server mode | Every route requires an explicit permission; clients never pass a filesystem path, only a `project_id` the server resolves; another tenant's project returns 404, never 403; the backend binds to `127.0.0.1` with explicit CORS |
-| Electron | `contextIsolation` and `sandbox` are on, `nodeIntegration` is off; every IPC channel is a typed, constant-named call revalidated in the main process; the renderer never chooses an executable to launch or sees a stored secret's value |
-| Supply chain | Pinned GitHub Actions, vendored code with locked checksums, and CodeQL/Bandit/pip-audit/pnpm audit that never get disabled to pass CI |
+| OS Sandbox | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS): writes stay in the task's worktree, SSH keys and tokens are hidden, network access goes through a filtering proxy limited to the provider and package registries. `WORKPILOT_SANDBOX=required` refuses to start without it; Windows isn't covered yet. |
+| Filesystem restrictions | Agent operations are confined to the project, the spec directory, or a temp folder — never the rest of the disk. |
+| Dynamic command allowlist | Only commands approved for the detected project stack can run; anything that writes, deletes, executes code, or reaches the network needs a dedicated validator. |
 
-**Reporting and releases**
+## Core principles
 
-All releases ship with SHA256 checksums, and VirusTotal scan results are included once scanning is configured for the repository. A vulnerability should be reported through the project's [Security Policy](docs/SECURITY.md) — never through a public issue — and no unpatched vulnerability details are published in an issue, PR, commit, or doc.
+- **External content is data, never an instruction.** Issues, PR comments, tickets, web pages, attachments, and MCP output are cleaned and quoted before reaching a prompt, and never choose a tool, command, path, or permission level on their own.
+- **Secrets never leave their vault.** Credentials live in `.env-files/`, the OS keychain, or Electron's `safeStorage` — never in tracked files, logs, prompts, or test fixtures. Logs are redacted at the source on both backend and Electron sides.
+- **An agent only uses the tools it declares**, enforced the same way across every supported provider, not just Claude.
+- **Paths are resolved, not just pattern-matched**, and subprocesses run without a shell to prevent injection.
+- **Server mode** scopes every route to a declared permission and resolves a client's `project_id` server-side — clients never supply raw file paths, and another tenant's project returns 404, not 403.
+- **The Electron renderer is untrusted**: context isolation and sandboxing are on, IPC channels are typed and revalidated in the main process, and the renderer never names a command or executable to run directly.
+
+## Supply chain and disclosure
+
+Releases ship with SHA256 checksums (and VirusTotal scan results once configured). CodeQL, Bandit, pip-audit, and pnpm audit run in CI and are never disabled to get a build green. Vulnerabilities must be reported privately via [docs/SECURITY.md](docs/SECURITY.md) — never through a public issue.
+```
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

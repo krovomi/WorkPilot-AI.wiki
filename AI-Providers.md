@@ -20,28 +20,26 @@ WorkPilot AI is multi-provider by design. The table below is regenerated automat
 <!-- AUTOGEN:NARRATIVE:START -->
 ## AI Providers
 
-WorkPilot AI is provider-agnostic: a task's provider, model, and effort level can be set per phase and hot-swapped mid-task, with context replayed on the new engine for the next turn. Authentication is handled per provider rather than globally — only a Claude build requires the Claude OAuth token, so a task configured for another provider is never blocked by it.
+WorkPilot AI treats the LLM as a swappable engine rather than a fixed dependency. Every agent call runs through a single factory (`create_client()` / `create_agent_client()` in `core/client.py`), and the provider used for any given phase can be changed mid-task — the next turn resumes on the new engine with context replayed. Authentication is scoped to the provider that actually needs it: a Claude OAuth token, for instance, only gates Claude builds, never the others.
 
 | Provider | Auth Method |
 |----------|-------------|
-| **Anthropic Claude** | OAuth (subscription) or API key |
-| **OpenAI** | OAuth (subscription) or API key |
-| **Google Gemini** | API key |
-| **Grok / xAI** | API key |
-| **Ollama** | Local endpoint |
-| **Azure OpenAI** | API key + endpoint |
-| **GitHub Copilot** | OAuth (subscription) or API key |
-| **Custom endpoints** | Any OpenAI-compatible API (e.g. z.ai for GLM models) |
+| Anthropic Claude | OAuth (subscription) or API key |
+| OpenAI | OAuth (subscription) or API key |
+| Google Gemini | API key |
+| Grok / xAI | API key |
+| Ollama | Local endpoint |
+| Azure OpenAI | API key + endpoint |
+| GitHub Copilot | OAuth (subscription) or API key |
+| Custom endpoints | Any OpenAI-compatible API (e.g. z.ai for GLM models) |
 
-Beyond these, CLI-based agents that speak the Agent Client Protocol (Gemini CLI first) and other CLIs such as Codex, OpenCode, Antigravity, and pi can also run tasks, each bringing its own tool rights.
+A few things shape how providers are actually used:
 
-**Honest effort** — each provider receives the requested reasoning effort translated to its own scale; the picker and task log show what the model actually got, and a provider that rejects the setting simply continues the phase without it rather than failing.
-
-**Multi-account switching** — multiple profiles can be registered per provider, and WorkPilot automatically switches to another account when one hits a rate limit.
-
-**Credential handling** — keys and tokens never reach the renderer in plain form: once saved, they display masked everywhere, and connection tests run in Electron's main process. Changing a profile's base URL requires re-entering its key, since a saved key is only ever sent to the URL it was saved against.
-
-**Observability** — every provider's sessions can be exported as GenAI traces (OTLP) to tools like Jaeger, Langfuse, or Phoenix, showing agent spans, model calls, and token counts without ever including prompt or output content.
+- **Honest Effort** — each provider receives its reasoning-effort setting on its own scale; the picker and task log report what the model actually gets, and a model that rejects the setting keeps running without it instead of failing the phase.
+- **Multi-account switching** — multiple profiles can be registered per provider, and WorkPilot automatically moves to another account when one hits a rate limit.
+- **Keys never surface in the UI** — once saved, a key or token is always shown masked, connection tests run in the app's main process, and changing a profile's base URL requires re-entering its key, since a saved key is only ever sent to the URL it was registered for.
+- **Observability** — a single OTLP endpoint surfaces every provider's sessions identically in Jaeger, Langfuse, or Phoenix (agent spans, model calls, token counts), without ever exporting prompt or output content; unreported usage is marked "estimated," never shown as zero.
+- **Comparison tools** — Arena Mode and Best-of-N let the same task run against different provider/model/effort combinations side by side, with results ranked on measured criteria rather than chosen automatically.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
