@@ -19,6 +19,8 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/architecture_drift` | [apps/backend/architecture_drift](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/architecture_drift) |
 | `backend/architecture_visualizer` | [apps/backend/architecture_visualizer](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/architecture_visualizer) |
 | `backend/audit_trail` | [apps/backend/audit_trail](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/audit_trail) |
+| `backend/bench` | [apps/backend/bench](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/bench) |
+| `backend/best_of_n` | [apps/backend/best_of_n](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/best_of_n) |
 | `backend/bounty_board` | [apps/backend/bounty_board](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/bounty_board) |
 | `backend/brain` | [apps/backend/brain](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/brain) |
 | `backend/browser_agent` | [apps/backend/browser_agent](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/browser_agent) |
@@ -32,7 +34,6 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/context` | [apps/backend/context](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/context) |
 | `backend/context_mesh` | [apps/backend/context_mesh](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/context_mesh) |
 | `backend/context_mgmt` | [apps/backend/context_mgmt](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/context_mgmt) |
-| `backend/continuous_ai` | [apps/backend/continuous_ai](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/continuous_ai) |
 | `backend/core` | [apps/backend/core](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/core) |
 | `backend/cost_intelligence` | [apps/backend/cost_intelligence](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/cost_intelligence) |
 | `backend/dashboard` | [apps/backend/dashboard](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/dashboard) |
@@ -44,8 +45,10 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/event_hooks` | [apps/backend/event_hooks](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/event_hooks) |
 | `backend/flaky_test_detective` | [apps/backend/flaky_test_detective](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/flaky_test_detective) |
 | `backend/foundation` | [apps/backend/foundation](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/foundation) |
+| `backend/genai_trace` | [apps/backend/genai_trace](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/genai_trace) |
 | `backend/generational_tests` | [apps/backend/generational_tests](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/generational_tests) |
 | `backend/git_surgeon` | [apps/backend/git_surgeon](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/git_surgeon) |
+| `backend/goal` | [apps/backend/goal](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/goal) |
 | `backend/harness` | [apps/backend/harness](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/harness) |
 | `backend/hermes` | [apps/backend/hermes](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/hermes) |
 | `backend/hooks` | [apps/backend/hooks](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/hooks) |
@@ -61,6 +64,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/license_governance` | [apps/backend/license_governance](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/license_governance) |
 | `backend/live_companion` | [apps/backend/live_companion](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/live_companion) |
 | `backend/longevity` | [apps/backend/longevity](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/longevity) |
+| `backend/mcp_tasks` | [apps/backend/mcp_tasks](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/mcp_tasks) |
 | `backend/mem_search` | [apps/backend/mem_search](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/mem_search) |
 | `backend/memory` | [apps/backend/memory](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/memory) |
 | `backend/merge` | [apps/backend/merge](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/merge) |
@@ -72,9 +76,11 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/offline_policy` | [apps/backend/offline_policy](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/offline_policy) |
 | `backend/onboarding_agent` | [apps/backend/onboarding_agent](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/onboarding_agent) |
 | `backend/orchestration` | [apps/backend/orchestration](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/orchestration) |
+| `backend/os_sandbox` | [apps/backend/os_sandbox](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/os_sandbox) |
 | `backend/pair_realtime` | [apps/backend/pair_realtime](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/pair_realtime) |
 | `backend/parallel_variations` | [apps/backend/parallel_variations](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/parallel_variations) |
 | `backend/performance` | [apps/backend/performance](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/performance) |
+| `backend/pr_followup` | [apps/backend/pr_followup](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/pr_followup) |
 | `backend/progress_indicator` | [apps/backend/progress_indicator](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/progress_indicator) |
 | `backend/project` | [apps/backend/project](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/project) |
 | `backend/prompts` | [apps/backend/prompts](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts) |
