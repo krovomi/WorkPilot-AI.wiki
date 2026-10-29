@@ -20,10 +20,10 @@ WorkPilot AI is multi-provider by design. The table below is regenerated automat
 <!-- AUTOGEN:NARRATIVE:START -->
 ## AI Providers
 
-WorkPilot AI treats the LLM as a swappable engine rather than a fixed dependency. Every agent call runs through a single factory (`create_client()` / `create_agent_client()` in `core/client.py`), and the provider used for any given phase can be changed mid-task — the next turn resumes on the new engine with context replayed. Authentication is scoped to the provider that actually needs it: a Claude OAuth token, for instance, only gates Claude builds, never the others.
+WorkPilot AI is provider-agnostic: a task's provider, model, and reasoning effort can be set per phase, and switched mid-task — the next turn resumes on the new engine with context replayed. Every LLM call inside the backend goes through a single client factory (`core.client.create_client()` / `create_agent_client()`), so hooks, tool rights, and effort resolution are consistent no matter which provider is behind a build.
 
 | Provider | Auth Method |
-|----------|-------------|
+|---|---|
 | Anthropic Claude | OAuth (subscription) or API key |
 | OpenAI | OAuth (subscription) or API key |
 | Google Gemini | API key |
@@ -33,13 +33,13 @@ WorkPilot AI treats the LLM as a swappable engine rather than a fixed dependency
 | GitHub Copilot | OAuth (subscription) or API key |
 | Custom endpoints | Any OpenAI-compatible API (e.g. z.ai for GLM models) |
 
-A few things shape how providers are actually used:
+**Honest effort.** Each provider receives the requested reasoning effort on its own scale (Claude, OpenAI/Codex, Gemini, Grok, DeepSeek, Mistral, Copilot, Ollama, pi, Antigravity); the picker and task log show what the model actually received, and a model that refuses the setting continues the phase without it rather than failing.
 
-- **Honest Effort** — each provider receives its reasoning-effort setting on its own scale; the picker and task log report what the model actually gets, and a model that rejects the setting keeps running without it instead of failing the phase.
-- **Multi-account switching** — multiple profiles can be registered per provider, and WorkPilot automatically moves to another account when one hits a rate limit.
-- **Keys never surface in the UI** — once saved, a key or token is always shown masked, connection tests run in the app's main process, and changing a profile's base URL requires re-entering its key, since a saved key is only ever sent to the URL it was registered for.
-- **Observability** — a single OTLP endpoint surfaces every provider's sessions identically in Jaeger, Langfuse, or Phoenix (agent spans, model calls, token counts), without ever exporting prompt or output content; unreported usage is marked "estimated," never shown as zero.
-- **Comparison tools** — Arena Mode and Best-of-N let the same task run against different provider/model/effort combinations side by side, with results ranked on measured criteria rather than chosen automatically.
+**Multi-account switching.** Multiple profiles can be registered per provider, and WorkPilot automatically switches to an available account when one hits a rate limit.
+
+**Keys stay out of the interface.** Once saved, a key or token is shown masked everywhere in the UI; connection tests run in the app's main process, never the renderer. Changing a profile's base URL requires re-entering its key, since a saved key is only ever sent to the URL it was saved for.
+
+**Observability.** With a single OTLP endpoint configured, every provider's sessions appear uniformly in Jaeger, Langfuse, or Phoenix as agent spans, model calls with token counts, and tool calls — never prompt or output content. A provider that doesn't report usage is marked "estimated," never silently counted as zero.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

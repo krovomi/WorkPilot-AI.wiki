@@ -5,33 +5,27 @@
 WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowledge across sessions. Agents no longer need to re-discover your project on each task.
 
 <!-- AUTOGEN:NARRATIVE:START -->
+Based solely on the README's Memory & Context section and the related architecture references, here's the wiki section:
+
 ## Memory System
 
-WorkPilot AI gives its agents a single shared memory — a "brain" every agent reads and writes across sessions, rather than each agent starting from zero each time a task runs. It is implemented as an Obsidian vault plus a `graph.json`, served to agents over MCP, and designed around progressive retrieval so recalling past work stays cheap.
+WorkPilot AI gives every agent access to a single shared "brain" rather than per-session scratch memory. The brain is an Obsidian vault plus a `graph.json`, served to agents over MCP (`apps/backend/brain/project_memory.py` is the only module that touches this store — no second memory store is allowed). Insights accumulate across builds and across sessions, so a later task can draw on what an earlier one learned about the same codebase.
 
-### How it works
+A dedicated **Memory Manager** agent owns reads and writes to the vault, keeping it the authoritative source for cross-session knowledge rather than something each agent manages independently.
 
-| Layer | Purpose |
+| Component | Role |
 |---|---|
-| Obsidian vault | The durable store — notes, insights, and build history written and read by all agents |
-| `graph.json` | Structured relationships between memory entries |
-| MCP server | How agents access the vault during a session |
-| Memory Search (three-layer retrieval) | An index lookup costs ~100 tokens; timelines and full records are only fetched on demand |
+| Obsidian vault + `graph.json` | The shared brain — one store, read and written by all agents |
+| MCP server | Exposes the brain to agents without a bespoke protocol |
+| Memory Manager agent | Curates and maintains the vault |
+| Memory Search | Three-layer progressive retrieval over past builds |
+| Session History | Browse and replay past agent sessions with full statistics |
 
-This progressive design matters for cost and context: an agent doesn't have to pull a full build history into its prompt just to check whether something relevant happened before — it queries a cheap index first and only pays for deeper detail when it's actually needed.
+Memory Search is built for token economy: a top-level index costs roughly 100 tokens to query, and WorkPilot only fetches timelines or full build records on demand when the index points to something relevant — avoiding the cost of loading full history into every prompt.
 
-### Configuration
+Memory is enabled by default and configurable through environment variables: `BRAIN_ENABLED` turns it off, and `WORKPILOT_BRAIN_DIR` controls where the vault lives on disk (default `~/.workpilot/brain`).
 
-Memory is on by default and controlled with two environment variables:
-
-| Variable | Default | Effect |
-|---|---|---|
-| `BRAIN_ENABLED` | on | Set to `false` to disable memory entirely |
-| `WORKPILOT_BRAIN_DIR` | `~/.workpilot/brain` | Where the vault lives on disk |
-
-### Trust boundaries
-
-The Memory Manager agent owns the vault, but other agents interacting with memory respect the same trust rules as the rest of the system: memory entries are treated as data, not instructions. Related integrations illustrate this —[pi](https://pi.dev) joins the shared brain through `~/.pi/agent/mcp.json`, but project resources stay behind its own `/trust` gate, which WorkPilot never grants on a user's behalf. Similarly, skills that [hermes-agent](https://github.com/NousResearch/hermes-agent) authors from observed sessions arrive only as *candidates* for human review — nothing is auto-adopted into the shared memory or skill set without a person approving it first.
+The brain also extends beyond WorkPilot's own agents. **pi** (pi.dev) joins the same shared brain via its own MCP configuration (`~/.pi/agent/mcp.json`), while keeping its project-level trust decisions (`/trust`) separate — WorkPilot never grants that trust on a user's behalf. **hermes-agent** skills are read from the same skills directory used across the product, but any skill hermes authors arrives only as a candidate for human review, never auto-adopted into the shared brain or the pipeline.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

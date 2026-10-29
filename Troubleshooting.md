@@ -7,23 +7,37 @@ Common issues, diagnostic commands, log locations, and how to open a good bug re
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Troubleshooting
 
-WorkPilot AI ships with a troubleshooting section covering both installation issues and common runtime problems, with Windows receiving by far the most detailed treatment since it has the most setup pitfalls.
+WorkPilot ships one official place for diagnosing problems: [`docs/architecture/troubleshooting.md`](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/architecture/troubleshooting.md), which documents common issues and points to the exact module or config responsible. Beyond that reference, the README's **Dépannage Courant** section covers the problems people actually hit when installing and running the app.
 
-**Windows-specific issues** are documented in depth, all encountered and resolved in real conditions:
+### Installation and environment
 
-| Issue | Cause | Fix |
-|---|---|---|
-| `pywin32` import fails | Must be installed separately in **two** independent venvs (repo root and `apps/backend/.venv`) | Install in both; if `import pywintypes` still fails after postinstall, delete and recreate the venv rather than patching |
-| Second elevated (UAC) console on `pnpm run dev` | Intentional — needed for an admin-only visual capture feature | Set `WORKPILOT_NO_ELEVATE=1` to skip it |
-| `.env` write fails with `PermissionError` | A previous elevated run left the file owned by Administrators | Delete `apps/frontend/.env-files/.env` to let it regenerate |
-| `Application Control policy has blocked this file` on a `.node` binary | Smart App Control / WDAC blocking an unrecognized native npm binary | Disable Smart App Control (personal PC) or get IT to allowlist it (corporate PC) |
-| `ModuleNotFoundError: No module named 'pip'` | Corrupted base Python install | Fully reinstall Python, then recreate all venvs |
+| Symptom | Where to look |
+|---|---|
+| Node.js not found | Reinstall from nodejs.org with "Add to PATH" |
+| Native modules broken | `pnpm run rebuild` inside `apps/frontend` |
+| Python missing | Install Python 3.12+ and add it to PATH |
+| `pywin32` import errors, broken venv | Windows-specific notes in the README — the project uses **two independent Python venvs** (repo root and `apps/backend`), and both need `pywin32` installed against the venv's own interpreter |
+| Corrupted base Python install (`ModuleNotFoundError: No module named 'pip'`) | Full Python reinstall, then recreate both venvs |
 
-**General issues** covered include missing Node.js/Python (reinstall with PATH configured), native module errors (`pnpm run rebuild` in `apps/frontend`), expired Claude tokens or invalid API keys (`claude` → `/login`, or check env vars), and performance problems (memory, network timeouts, UI slowness).
+### Windows-specific friction
 
-For pre-push/CI friction, the git hooks are deliberately fast (lint + staged-file tests only); the full suite (`pytest`, typecheck, Vitest) only runs via `PRE_PUSH_FULL=1 git push` or `pnpm run test:all`, mirroring what CI runs across all three OSes.
+Windows surfaces more pitfalls than macOS/Linux: a UAC-elevated second console on `pnpm run dev` (for an admin-only visual capture feature, can be disabled with `WORKPILOT_NO_ELEVATE=1`), Smart App Control / WDAC blocking freshly-installed native npm binaries (`.node` files), and PowerShell syntax differing from `cmd.exe` (`Remove-Item -Recurse -Force` instead of `rmdir /s /q`).
 
-A dedicated design-rationale file, [`docs/architecture/troubleshooting.md`](docs/architecture/troubleshooting.md), tracks common problems and where to look in the codebase, complementing the step-by-step fixes in the README.
+### Authentication
+
+| Symptom | Fix |
+|---|---|
+| Expired Claude token | `claude` then `/login` |
+| Invalid API key | Check environment variables |
+| OAuth issues | Revoke and reauthorize the app |
+
+### Performance
+
+Memory pressure, network timeouts, and UI slowness are addressed with the obvious first steps — close unused apps, check connectivity, restart the app — since WorkPilot does not ship built-in auto-recovery for these.
+
+### Hooks and CI
+
+Git hooks are deliberately fast (seconds, not minutes); the full suite (pytest, typecheck, Vitest) only runs in CI across Linux, Windows, and macOS, or locally via `PRE_PUSH_FULL=1 git push` / `pnpm run test:all`. Skipping checks (`--no-verify`) is never the fix for a red hook or red CI — the underlying issue is meant to be repaired at its source.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

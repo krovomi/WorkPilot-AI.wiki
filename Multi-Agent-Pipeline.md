@@ -5,29 +5,28 @@
 The pipeline chains specialized agents: **Spec Creator → Planner → Coder → QA Reviewer → QA Fixer**. This page details each phase, the data they exchange, and tier-based phase counts.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-The Multi-Agent Pipeline is the engine of WorkPilot AI's autonomous development: a task moves through **spec → planner → coder → QA reviewer → QA fixer → human review → merge**, running end-to-end without manual intervention beyond approvals, inside an isolated git worktree so the main branch is never at risk.
+## Multi-Agent Pipeline
 
-## Pipeline Stages
+WorkPilot AI runs every task through a specialized chain of agents rather than a single monolithic model call. For a standard feature, the sequence is:
 
-| Stage | Agent | Role |
-|---|---|---|
-| Planning | **Planner** | Assesses complexity, breaks the task into phased subtasks, traces dependencies |
-| Implementation | **Coder** | Implements features, can spawn parallel SDK subagents for context-aware work |
-| Validation | **QA Reviewer** | Checks the implementation against acceptance criteria |
-| Resolution | **QA Fixer** | Automatically detects and fixes issues the reviewer flags, looping until approved or a budget is hit |
-| Integration | — | Semantic (AI-powered) merge resolves conflicts when the worktree returns to main |
+**Planner → Coder → QA Reviewer → QA Fixer → human review → merge**
 
-## Task Kind Drives the Workflow
+The Planner assesses complexity and breaks work into phased subtasks with dependency analysis. The Coder implements the change with context-aware prompting and can spawn its own parallel subagents for focused work. The QA Reviewer validates the implementation against acceptance criteria, and the QA Fixer automatically resolves issues it finds — looping until the build is approved or a budget of passes is exhausted, at which point a persistent problem escalates to a human rather than looping forever.
 
-A card's **type** (`feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, `spike`) is classified without a model call, shown on the card, and selects which declarative workflow (`workflows/<name>/workflow.yaml`) actually runs. For example: a `bug_fix` reproduces the failure before fixing it, an `investigation` only produces a report with no code written, and a `run` requires a human-reviewed procedure before Python executes it behind the command allowlist, pausing before anything irreversible.
+Every task runs in its own isolated git worktree, so the main branch is never touched until a human-reviewed, AI-assisted semantic merge brings the work back in.
 
-## Specialized Subagents
+The pipeline isn't fixed: a card's task kind (`feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, `spike`) selects a declarative workflow that changes which phases actually run:
 
-Beyond the core pipeline, a **single registry** (`apps/backend/agents/subagents/`) composes a per-session roster — phase defaults (e.g. `code-reviewer`, `test-runner` for the coder), language overlays, and caller-supplied reviewers — capped at 7 per session. On Claude this uses the SDK's native subagent support; other providers emulate it via a `delegate` tool with a scoped child session; CLI-based providers bring their own tools instead.
+| Kind | What's different |
+|---|---|
+| `bug_fix` / `hotfix` | Starts with reproducing the failure before any fix |
+| `investigation` | Produces a report only — no code is written |
+| `run` | A human-reviewed procedure, then executed by Python behind the command allowlist, pausing before irreversible steps |
+| `refactoring` | Gated so the diff never touches test files |
+| `docs` | A proofread pass against the code, no QA loop |
+| `spike` | Compares approaches and produces a disposable prototype plus a verdict |
 
-## Isolation and Safety
-
-Every task executes in a dedicated git worktree, with agent actions constrained to the OS sandbox, filesystem restrictions scoped to the project, and a dynamic command allowlist — so the pipeline can act autonomously without touching the user's main branch or exceeding its declared tool rights.
+Beyond the core four agents, WorkPilot ships specialized agents for test generation, refactoring, documentation, framework migration, and release coordination, plus a Memory Manager that gives every agent a shared, persistent brain across sessions. Subagents spawned mid-pipeline (code reviewers, test runners, security auditors, etc.) are drawn from a capped roster and run natively on Claude, emulated via delegation on other providers, or supplied directly by CLI-based agents — keeping each agent limited to the tools its type declares, on every provider.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -7,16 +7,16 @@ A **spec** is the self-contained contract that tells agents what to build. This 
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Creating a Spec
 
-Before any agent writes code, WorkPilot AI generates a **spec**: a structured specification of the work, derived from your task description and refined through planning. Specs are created either from the desktop Kanban board (describe a task, then review the AI-generated spec before implementation begins) or from the CLI, run from `apps/backend/`:
+Every task in WorkPilot AI starts with a spec — a specification the AI drafts and you approve before any code is written. You can create one from the desktop UI (describe a goal when creating a task) or headlessly from the CLI:
 
 ```bash
-python runners/spec_runner.py --interactive   # create a spec interactively
-python runners/spec_runner.py --task "Add user authentication with OAuth"
+cd apps/backend
+python runners/spec_runner.py --interactive        # guided creation
+python runners/spec_runner.py --task "..."          # from a one-line description
+python runners/spec_runner.py --continue 001-feature # resume an interrupted spec
 ```
 
-### Complexity tiers
-
-The spec runner automatically assesses task complexity and selects a phase count accordingly (overridable with `--complexity`):
+The spec runner assesses task complexity automatically and scales the pipeline to match — a simple UI tweak doesn't get the same treatment as a multi-service feature:
 
 | Tier | Phases | When used |
 |------|--------|-----------|
@@ -24,19 +24,11 @@ The spec runner automatically assesses task complexity and selects a phase count
 | **STANDARD** | 6 | 3–10 files, 1–2 services, minimal integrations |
 | **COMPLEX** | 8 | 10+ files, multiple services, external integrations |
 
-### Task kind and workflow
+You can force a tier explicitly with `--complexity simple` when the automatic assessment doesn't match your judgment.
 
-A spec's **kind** — `feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, or `spike` — is decided without a model call, from category, imported item type, or wording, and is shown and editable on the card. The kind selects which declarative workflow actually runs: a bug fix reproduces the failure first, an investigation produces a read-only report with no code, a RUN writes a procedure for human review before it is played back.
+Behind the scenes, the card's **kind** — `feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, or `spike` — is decided without a model call, from the task's category, imported item type, or wording. This kind is shown and editable on the card, and it selects which declarative workflow actually runs: a bug fix reproduces the failure before touching code, an investigation produces a report with no code at all, and a RUN writes a human-reviewable procedure before anything executes.
 
-### Approval and continuation
-
-Each spec lives in its own directory (`.workpilot/specs/XXX-name/`, untracked), holding `spec.md`, `requirements.json`, `context.json`, and later `implementation_plan.json` and QA artifacts. The **Spec Approval Workflow** lets you review and approve the AI-generated specification before implementation starts. An interrupted spec resumes without redoing completed work:
-
-```bash
-python runners/spec_runner.py --continue 001-feature
-```
-
-Once approved, the spec drives the rest of the pipeline — planning, coding in an isolated git worktree, QA review, and fix — through to merge.
+Once drafted, the spec is held for **human review** — nothing moves to planning or implementation until you approve it. From there, the pipeline continues: planner → coder → QA reviewer → QA fixer → human review → merge, with each task running inside its own isolated git worktree.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
