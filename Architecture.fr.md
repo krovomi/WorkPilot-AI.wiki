@@ -79,7 +79,6 @@ Vue d'ensemble de l'architecture de WorkPilot AI pour les développeurs curieux 
 | `backend/orchestration` | [apps/backend/orchestration](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/orchestration) |
 | `backend/os_sandbox` | [apps/backend/os_sandbox](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/os_sandbox) |
 | `backend/pair_realtime` | [apps/backend/pair_realtime](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/pair_realtime) |
-| `backend/parallel_variations` | [apps/backend/parallel_variations](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/parallel_variations) |
 | `backend/performance` | [apps/backend/performance](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/performance) |
 | `backend/pr_followup` | [apps/backend/pr_followup](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/pr_followup) |
 | `backend/progress_indicator` | [apps/backend/progress_indicator](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/progress_indicator) |
@@ -101,12 +100,14 @@ Vue d'ensemble de l'architecture de WorkPilot AI pour les développeurs curieux 
 | `backend/self_healing` | [apps/backend/self_healing](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/self_healing) |
 | `backend/server` | [apps/backend/server](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/server) |
 | `backend/services` | [apps/backend/services](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/services) |
+| `backend/shared_board` | [apps/backend/shared_board](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/shared_board) |
 | `backend/skills` | [apps/backend/skills](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/skills) |
 | `backend/skills_registry` | [apps/backend/skills_registry](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/skills_registry) |
 | `backend/slash_commands` | [apps/backend/slash_commands](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/slash_commands) |
 | `backend/spec` | [apps/backend/spec](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/spec) |
 | `backend/spec_refinement` | [apps/backend/spec_refinement](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/spec_refinement) |
 | `backend/streaming` | [apps/backend/streaming](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/streaming) |
+| `backend/subagents` | [apps/backend/subagents](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/subagents) |
 | `backend/system_status` | [apps/backend/system_status](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/system_status) |
 | `backend/task_logger` | [apps/backend/task_logger](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/task_logger) |
 | `backend/tasks` | [apps/backend/tasks](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/tasks) |
