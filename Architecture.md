@@ -103,6 +103,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/server` | [apps/backend/server](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/server) |
 | `backend/services` | [apps/backend/services](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/services) |
 | `backend/shared_board` | [apps/backend/shared_board](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/shared_board) |
+| `backend/shared_features` | [apps/backend/shared_features](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/shared_features) |
 | `backend/skills` | [apps/backend/skills](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/skills) |
 | `backend/skills_registry` | [apps/backend/skills_registry](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/skills_registry) |
 | `backend/slash_commands` | [apps/backend/slash_commands](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/slash_commands) |
