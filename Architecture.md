@@ -128,6 +128,9 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `frontend/resources` | [apps/frontend/resources](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/frontend/resources) |
 | `frontend/scripts` | [apps/frontend/scripts](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/frontend/scripts) |
 | `frontend/src` | [apps/frontend/src](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/frontend/src) |
+| `mobile/assets` | [apps/mobile/assets](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/mobile/assets) |
+| `mobile/e2e` | [apps/mobile/e2e](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/mobile/e2e) |
+| `mobile/src` | [apps/mobile/src](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/mobile/src) |
 <!-- AUTOGEN:MODULES:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
