@@ -25,6 +25,13 @@ Le menu latéral donne accès à toutes les fonctionnalités. Voici les plus imp
 | **Agent Debugger / Replay** | Points d'arrêt live + rejeu pas-à-pas des sessions |
 | **Settings** | Fournisseurs IA, intégrations, préférences |
 
+Depuis la 1.3.4, les vues qui se recoupent sont regroupées en **hubs à onglets** (historique des
+agents, coûts et estimation, outils MCP, contexte du projet, impact et historique Git, docs et
+dérive, dette et refactoring, arène) : aucune vue n'est retirée, une vue ouverte par la palette de
+commandes ou une notification s'ouvre dans son hub, sur son onglet. Sur un serveur d'équipe,
+l'[app mobile](Advanced-Features.fr#-app-mobile-ios-et-android) suit le même Kanban depuis
+iPhone et Android.
+
 ---
 
 ## 📋 Kanban Board

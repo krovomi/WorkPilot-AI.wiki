@@ -286,12 +286,15 @@ Permet de **comparer plusieurs modèles IA** côte à côte sur la même tâche.
 
 ---
 
-## 🎙 Voice Control
+## 🎙 Assistant vocal
 
-Contrôle **mains libres** de l'application via speech-to-text :
-- « Crée une tâche pour ajouter l'authentification »
-- « Ouvre un terminal »
-- « Mets en pause la tâche 003 »
+**Ctrl+Shift+Espace** ouvre un panneau qui écoute, de partout dans l'app (1.3.4) :
+- « Crée-moi une tâche pour ajouter un export CSV » (créée après confirmation)
+- « Ouvre la fonctionnalité qui me permet de dessiner une architecture »
+- « Ouvre les paramètres »
+
+Transcription locale (Whisper) ; commandes simples sans modèle, les autres par le modèle choisi
+dans Paramètres → Agent. Détail dans [Personnalisation](Customization.fr).
 
 ---
 

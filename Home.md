@@ -6,9 +6,9 @@
 
 ---
 
-## 🆕 What's new in 1.3.1 / Nouveautés de la 1.3.1
+## 🆕 What's new in 1.3.4 / Nouveautés de la 1.3.4
 
-PR follow-through to merge, goal mode, "needs you" notifications (ntfy, Telegram), OpenTelemetry GenAI traces, Best-of-N, automations (replacing the Continuous AI daemon), ACP agents (Gemini CLI), OS sandbox, MCP 2026 tasks and MCP Apps, repo bench, Windows apps verified through UI Automation, and honest reasoning effort on every provider. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
+A team server where every feature is shared, an iOS and Android app, and the agent you can steer: guide a running task, point an element of its preview, review its diff subtask by subtask, stack a task on its prerequisite. New hard gates after QA (invented packages, tests that do not bite, formal proofs), a per-stack worktree recipe, Agent Trace attribution, a proof video and a comparison with the base branch, MCP tool pinning, the Kanban reachable from other AI apps over MCP, and a global voice assistant. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
 
 ---
 

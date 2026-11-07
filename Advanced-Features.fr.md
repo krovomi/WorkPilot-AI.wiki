@@ -215,6 +215,19 @@ Parfait pour démarrer depuis un design Figma ou un mockup papier.
 
 ---
 
+## 🧩 Visuel vers Code (1.3.4)
+
+Dessinez une **architecture** en graphe de nœuds, puis faites-la construire :
+- Chaque bloc est une carte (rôle, nom, technologie), reliée aux autres par des connecteurs qui
+  portent leur relation et une phrase écrite d'après les deux blocs, modifiable
+- **Mes briques** : vos propres blocs (nom, rôle, couleur, icône, technologie, description),
+  réutilisables dans toutes les architectures ; leur description part dans la spec de build
+- Huit thèmes de canvas, et chaque couleur réglable à la main
+- Toutes les stacks, dont un bloc « Application mobile » (Flutter, React Native, Swift, Kotlin,
+  .NET MAUI, Ionic), Nuxt, Tauri, FastAPI, Quarkus, Ktor, Laravel, Symfony, Ruby on Rails
+
+---
+
 ## 🏆 Prompt Optimizer
 
 **Analyse et améliore vos prompts** pour obtenir de meilleurs résultats IA.
@@ -264,6 +277,8 @@ Système d'**apprentissage analytique** continu :
 - Identifie les patterns de réussite/échec
 - Ajuste les prompts et les choix de modèles
 - Produit des rapports périodiques (« votre QA échoue 3× plus sur les features touchant la DB — pensez à enrichir le contexte »)
+- **Règles apprises des revues** (1.3.4) : un commentaire de revue que le suivi de PR a corrigé, ou le retour donné en rejetant un plan, devient une règle candidate ; une fois adoptée dans votre formulation, chaque phase des builds suivants la reçoit
+- Une règle candidate se **mesure sur le banc de rejeu** avant d'être adoptée : chaque moteur rejoue vos cartes sans elle puis avec elle, et une seule régression suffit à la déconseiller
 
 ---
 
@@ -315,11 +330,12 @@ Estime l'**énergie consommée (kWh)** et l'**empreinte carbone** de vos exécut
 
 ## 🩺 Flaky Test Detective
 
-Analyse les **rapports de tests** pour repérer les tests **instables** (qui passent puis échouent sans changement de code).
+Exécute la suite de tests du projet plusieurs fois et repère les tests **instables** (qui passent puis échouent sans changement de code).
 
-- Parseurs multi-formats : **JUnit XML** et **.NET TRX** (dispatch selon la racine du rapport)
-- Détecte le langage du projet et propose la **bonne commande** de test quand aucun rapport n'est trouvé
-- Ignore les tests non exécutés, normalise les durées
+- Détecte la commande de test (.NET, pytest, Vitest, Jest avec jest-junit, Maven, Gradle, Go) et l'exécute le nombre de fois choisi, avec la sortie TRX ou JUnit (1.3.4)
+- Montre chaque exécution pendant qu'elle tourne et garde les rapports dans `.workpilot/flaky-tests/`
+- Lit aussi les rapports **JUnit XML** et **.NET TRX** déjà présents ; liste à part les tests qui échouent à chaque exécution
+- Un projet du serveur exécute ses tests sur le serveur
 
 ---
 
@@ -337,7 +353,105 @@ Déployez WorkPilot AI de façon **centralisée** pour une équipe :
 - **Inscription sur invitation** : modèle d'invitation, envoi SMTP, acceptation publique rate-limitée
 - Portail d'administration des invitations
 
-Activé via `WORKPILOT_SERVER_MODE`.
+Depuis la 1.3.4, **toutes les features sont partagées** sur un projet du serveur, et ce qu'une
+personne ajoute, modifie ou supprime est visible des autres en direct : tableau, Roadmap,
+Idéation, Insights, contexte du projet, changelog, analyses, issues et pull requests GitHub,
+issues et merge requests GitLab, revues IA, automatisations. Les organisations sont isolées ;
+rôles et permissions, groupes d'utilisateurs et administrateurs règlent qui fait quoi. Chacun
+pose ses propres jetons. Les runs tournent sur le serveur, chacun confiné à son projet.
+
+**Collaboration d'équipe** : la barre du tableau montre qui est sur le projet et ouvre un chat
+d'équipe (réponses, recherche, mentions `@nom`) ; une carte prise porte le nom de la personne, et
+une modification qui croise celle d'un coéquipier propose les deux versions au lieu d'écraser.
+
+**Le Kanban dans vos autres apps d'IA** : le serveur MCP `workpilot-board` répond aussi en HTTP
+(`<serveur>/mcp`) avec un jeton d'accès personnel créé dans Réglages → Accès MCP au serveur.
+
+Activé via `WORKPILOT_SERVER_MODE`. Guide d'exploitation (déploiement, TLS, sauvegarde, mise à
+jour, quotas, audit) : [`docs/server-operations.md`](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/server-operations.md).
+
+---
+
+## 📱 App mobile (iOS et Android)
+
+Une app Expo (`apps/mobile`) qui se connecte au serveur d'équipe : on choisit son organisation,
+on ouvre un projet et on suit son Kanban en direct. Depuis le téléphone : créer une carte (moteur,
+images, dictée), lire sa spec et ce que le build a changé, démarrer, approuver ou arrêter une
+phase, approuver un plan depuis sa notification, ouvrir la PR ; tableau de bord, sessions,
+Insights, Roadmap, idées, GitHub et GitLab, contexte, jetons personnels, administration et
+invitations. Le jeton reste dans le Keychain ou le Keystore, l'app peut se verrouiller, et le
+serveur vérifie chaque droit comme pour l'app de bureau.
+
+---
+
+## 🧭 Piloter l'agent pendant qu'il travaille (1.3.4)
+
+- **Guidage** — sans mettre la tâche en pause, un message écrit dans l'onglet Sous-tâches, l'app
+  mobile ou la CLI (`python run.py --spec 001 --steer "…"`, `--steer-subtask` pour viser une
+  sous-tâche) entre dans le prompt de la prochaine session du coder ou du QA fixer ; la tâche dit
+  quelle session l'a reçu.
+- **Pointer un élément** — dans l'onglet Émulateur, « Pointer » active le sélecteur d'éléments des
+  DevTools : cliquez sur un bouton, un titre ou une carte, écrivez quoi changer. La session suivante
+  reçoit l'élément, son image, son chemin dans la page, son style et les fichiers qui le rendent
+  probablement (React, Angular, Vue, Svelte, Blazor, Razor Pages, Twig, Blade, ERB…).
+- **Revue guidée** — le diff sous-tâche par sous-tâche, avec la description du planner comme
+  explication, puis les commits qu'aucune sous-tâche n'a enregistrés et ce qui n'est pas encore
+  commité ; fichiers hors plan, code déplacé et remarques QA signalés. Aucun modèle n'est appelé.
+  Chaque ligne se **commente** : les commentaires ouverts partent au fixer avec « Demander des
+  corrections », et un commentaire est marqué traité quand le diff a changé ses lignes, pas quand
+  le modèle le dit ; vous seul le résolvez.
+- **Tâches empilées** — une tâche qui attend un prérequis part de sa branche ; sa PR ne montre que
+  son propre diff, « Mettre à jour » la rebase, et « Passer sur <base> » la remet sur la base une
+  fois le prérequis fusionné. Avec `gh stack`, les deux PR sont liées en pile.
+- **Point périodique** — avec `WORKPILOT_TASK_DIGEST_HOURS`, un build long envoie un point régulier
+  (sous-tâches terminées, ce qui tourne, ce qui est bloqué et pourquoi) sur les canaux de
+  notification configurés.
+- **Tâches multi-dépôts** — le bouton « Multi-dépôts » du Kanban ordonne les dépôts (bibliothèques
+  et API d'abord), ouvre une carte par dépôt et la lance quand la précédente a passé la QA.
+
+---
+
+## ✅ Prouver avant la PR (1.3.4)
+
+- **`tests-bite`** — une fois la QA approuvée, WorkPilot plante quelques fautes simples dans les
+  seules lignes que la tâche a écrites et lance les tests du fichier muté, sur toutes les stacks
+  (StrykerJS et cargo-mutants quand le projet les a). Une faute que les tests ne voient pas renvoie
+  au QA fixer, qui ne peut alors modifier que des tests.
+- **`deps-exist`** — les paquets ajoutés existent sur leur registre public (voir
+  [Sécurité](Security.fr)).
+- **`proof-checks`** — les vérificateurs déclarés dans `[proofs]` de `.workpilot/worktree.toml`
+  (Dafny, Lean, Verus, F*…) tournent dans le worktree ; une preuve refusée renvoie le fixer.
+- **Recette de worktree** — chaque worktree est préparé pour sa stack avant la première session
+  (`npm ci`, `dotnet restore`, `uv sync`, `go mod download`, `cargo fetch`, composer, bundler,
+  `flutter pub get`, Gradle, Maven…) ; `.workpilot/worktree.toml` ajoute vos étapes, les fichiers
+  ignorés à copier (`.env.local`), un bloc de ports par tâche et un nettoyage.
+- **Revue croisée** — après la QA, un second moteur relit le diff contre la spec ; s'il nomme un
+  problème bloquant, la PR vous attend.
+- **Agent Trace** — quelles lignes l'agent a écrites et avec quel modèle, au format ouvert Agent
+  Trace, quel que soit le fournisseur ; la part de l'IA par fichier et dans le corps de la PR.
+- **Traçabilité des exigences** — à la fin d'un build, chaque exigence `FR-###` de la spec est reliée
+  aux fichiers que ses sous-tâches ont écrits et aux tests qui les couvrent ; le lien reste dans le
+  projet après la fusion, et la carte signale les exigences sans test.
+- **Dossier de provenance** — à la création de la PR, le dossier de la tâche rassemble qui a écrit
+  le code et avec quel modèle, les dépendances ajoutées et leur vérification, un SBOM CycloneDX des
+  paquets ajoutés par le diff, les portes passées et le verdict de vérification ; le corps de la PR
+  en donne le résumé.
+- **Vidéo du scénario et comparaison** — le scénario de vérification est filmé (WebM) et résumé en
+  GIF à joindre à la PR ; l'onglet Vérification rejoue aussi le scénario sur la branche de base
+  puis sur la tâche et liste ce qui se comporte autrement.
+
+---
+
+## 🟣 Migrations .NET, une version à la fois (1.3.4)
+
+Une tâche Kanban qui nomme .NET 9, 10 ou 11 (ou C# 13, 14, 15) reçoit les procédures de migration
+de l'équipe .NET, revues et complétées jusqu'à la RC2 de .NET 11, pour chaque étape entre la
+version du projet et celle demandée, dans l'ordre : le planificateur prévoit une étape par
+version, la QA vérifie la cible. .NET 8 et 9 ne sont plus supportés après le 10 novembre 2026 :
+les procédures le rappellent et visent .NET 10 (LTS) par défaut. Les commandes
+`/migrate-dotnet8-to-dotnet9`, `/migrate-dotnet9-to-dotnet10` et `/migrate-dotnet10-to-dotnet11`
+n'apparaissent que dans les projets concernés ; les projets WPF, WinUI, MAUI et à
+`Directory.Build.props` sont reconnus.
 
 ---
 

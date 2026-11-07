@@ -20,7 +20,54 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.3.1 — Stable actuelle (28 octobre 2026)
+### v1.3.4 — Stable actuelle (7 novembre 2026)
+
+*L'équipe partage tout, et l'agent se guide pendant qu'il travaille.* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+**Mode serveur complet**
+- Toutes les features partagées sur un projet du serveur : tableau, roadmap, idéation, insights,
+  contexte, changelog, analyses, vues GitHub et GitLab, revues IA, automatisations, à jour en direct
+- Organisations isolées, rôles et permissions, groupes d'utilisateurs, administrateurs ; chaque run
+  ne voit que son projet sur le disque (Landlock) ; jetons de tâche limités à une carte
+- Collaboration d'équipe : présence, chat d'équipe, cartes prises, modifications croisées sans écrasement
+
+**App mobile** (iOS et Android) — le Kanban du serveur, la création et le détail des cartes, les
+runs, l'approbation d'un plan depuis sa notification, le tableau de bord, Insights, roadmap,
+GitHub et GitLab, l'administration et les invitations.
+
+**Piloter l'agent**
+- **Guidage** : un message à l'agent en cours de route, depuis la tâche, le téléphone ou la CLI
+- **Pointer un élément** de l'aperçu de la tâche et dire quoi changer
+- **Revue guidée** : le diff dans l'ordre du plan, sous-tâche par sous-tâche, avec des commentaires
+  de ligne envoyés au fixer
+- **Tâches empilées** sur la branche d'un prérequis, liées avec `gh stack`
+- **Point périodique** des tâches longues sur les canaux de notification
+
+**Prouver**
+- Portes dures après la QA : paquets inventés (`deps-exist`), tests qui ne mordent pas
+  (`tests-bite`), preuves formelles (`proof-checks`)
+- Recette de worktree par stack, et la vôtre dans `.workpilot/worktree.toml`
+- **Agent Trace** : quelles lignes de la PR l'IA a écrites, et un dossier de provenance par PR
+- Traçabilité : chaque exigence reliée à ses fichiers et à ses tests, gardée après la fusion
+- Vidéo du scénario de vérification, GIF dans la PR, comparaison avec la branche de base
+- Revue croisée par un second moteur, règles apprises des revues, moteur recommandé par type de
+  carte, règle candidate mesurée sur le banc
+
+**Sécurité** — épinglage des outils MCP, SBOM et attestation de provenance à chaque release,
+garde d'injection mesuré sur 51 charges, âge des clés d'API.
+
+**Ailleurs** — le Kanban depuis les autres apps d'IA par MCP (Claude Code, Codex, Gemini CLI,
+Copilot, Cursor, Claude Desktop, Windsurf, OpenCode, Hermes), CLI manquants installés en un clic, assistant vocal global (Ctrl+Shift+Espace), Visuel vers Code en graphe de nœuds avec vos briques,
+migrations .NET 8 → 9 → 10 → 11 une version à la fois, Hermes 0.23, profils par défaut sur
+Claude 5.5, interface harmonisée et traduite partout.
+
+### v1.3.2 et v1.3.3 — 28 et 29 octobre 2026
+
+L'application démarre de nouveau (1.3.2), la reconnexion Claude tient sous Linux et WSL (1.3.3),
+et le wiki suit chaque release.
+
+### v1.3.1 — 28 octobre 2026
 
 *La carte va jusqu'au bout, et l'effort annoncé est celui reçu.* Détail dans le
 [CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
@@ -121,9 +168,9 @@ et 150 correctifs depuis la 1.0.0. Détail complet dans le
 - Plugin **Neovim** pour les fans du clavier
 
 ### Voice Control avancé
-- Commandes vocales contextuelles
+- ✅ Assistant vocal global avec STT local (Whisper), livré en 1.3.4
 - Dictée de specs en langage naturel
-- STT local (Whisper) et cloud
+- STT cloud
 
 ### Collaboration multi-utilisateurs
 - Sessions partagées en équipe sur une même instance

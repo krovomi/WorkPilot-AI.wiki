@@ -139,19 +139,23 @@ Quelques raccourcis par défaut (tous personnalisables) :
 
 ---
 
-## 🎙 Voice Control
+## 🎙 Assistant vocal
 
-Pour les mains libres ou l'accessibilité :
+Pour les mains libres ou l'accessibilité (1.3.4) : **Ctrl+Shift+Espace** (⇧⌘Espace sur macOS)
+ouvre, de n'importe où dans l'app, un panneau qui écoute.
 
-**Paramètres → Voice Control → Activer**
+Exemples :
+- « Crée-moi une tâche pour ajouter un export CSV »
+- « Ouvre la fonctionnalité qui me permet de dessiner une architecture »
+- « Ouvre les paramètres »
 
-Exemples de commandes vocales :
-- « Ouvre une nouvelle tâche pour ajouter l'authentification »
-- « Mets en pause la tâche numéro 3 »
-- « Lance la revue QA sur la spec en cours »
-- « Change de thème »
+La voix est transcrite sur l'ordinateur (Whisper, comme la dictée du Kanban). Les commandes
+simples sont comprises sans modèle, les autres par le modèle « Assistant vocal » de Paramètres →
+Agent, quel que soit le fournisseur. Une tâche n'est créée qu'après confirmation, en local comme
+sur le tableau d'un projet du serveur.
 
-Moteur STT configurable (Whisper local, OpenAI, Azure…).
+**Paramètres → Assistant vocal** : changer le raccourci (les raccourcis existants et Ctrl+Alt, qui
+est AltGr, sont refusés) et le laisser actif quand WorkPilot est en arrière-plan.
 
 ---
 

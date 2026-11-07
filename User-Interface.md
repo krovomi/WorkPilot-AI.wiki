@@ -21,6 +21,12 @@ The sidebar gives access to all features. Here are the most important ones for a
 | **Analytics** | Cost, consumption, execution time |
 | **Settings** | AI providers, integrations, preferences |
 
+Since 1.3.4, views that overlap are grouped into **tabbed hubs** (agent history, costs and
+estimation, MCP tools, project context, Git impact and history, docs and drift, debt and
+refactoring, arena): no view is removed, and a view opened from the command palette or a
+notification opens in its hub, on its tab. On a team server, the iOS and Android app follows the
+same Kanban from your phone.
+
 ---
 
 ## 📋 Kanban Board

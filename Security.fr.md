@@ -141,6 +141,60 @@ Seule la page de l'application atteint un handler IPC ; un chemin reçu de l'int
 dans un projet enregistré ou un dossier choisi dans une boîte de dialogue, et un chemin d'outil ou
 du backend saisi dans les réglages est vérifié avant d'être exécuté.
 
+### Âge des clés d'API (1.3.4)
+Réglages > Comptes dit depuis quand chaque clé d'API est enregistrée et suggère de la renouveler
+après 90 jours. Une clé enregistrée avant la 1.3.4 reste « date inconnue ».
+
+---
+
+## 🧩 Ce que l'agent ajoute et ce qu'il lit (1.3.4)
+
+### Garde contre les paquets inventés
+Un agent peut ajouter une dépendance qui n'existe pas, et quelqu'un peut la publier ensuite pour
+faire installer son code (*slopsquatting*). Après l'approbation de la QA, la porte `deps-exist`
+cherche chaque paquet ajouté à un manifeste sur son registre public (npm, PyPI, NuGet,
+Maven/Gradle, Cargo, Go, Composer, pub, RubyGems). Un paquet inconnu renvoie le QA fixer le
+remplacer ; un nom à une frappe d'un paquet populaire avertit. Un flux privé déclaré, un registre
+qui ne répond pas ou le mode hors-ligne strict donnent « inconnu », jamais un blocage.
+`WORKPILOT_DEPENDENCY_GUARD=0` coupe la garde.
+
+### Épinglage des outils MCP
+La description d'un outil MCP est lue par le modèle et jamais montrée : un serveur peut y cacher
+des instructions, ou changer ses outils après coup. Les outils de chaque serveur MCP personnalisé
+sont épinglés par l'empreinte de ce que lit le modèle. Un outil ajouté ou une description modifiée
+attend votre approbation dans Outils des agents → serveurs MCP, l'ancienne description à côté de
+la nouvelle ; une description qui ressemble à une consigne cachée demande une confirmation
+explicite. Les agents ne peuvent pas écrire `.workpilot/mcp-pins.json`.
+
+### Contenu externe
+Le garde d'injection est mesuré sur 51 charges connues, rejouées en CI : une issue, une PR ou un
+commentaire de revue qui s'adresse à l'agent, lui demande un secret, un push sans revue ou un
+script distant, ou cache sa consigne (lettres espacées, caractères d'aspect latin, octets
+échappés) est signalé dans le journal de la spec. Ce que pointe la fonction « Pointer » dans
+l'aperçu d'une tâche part comme une donnée, jamais comme une consigne, et aucun script n'est
+ajouté à la page.
+
+### Recettes exécutées
+Une recette de worktree (`.workpilot/worktree.toml`) ou un vérificateur de preuves ne tourne
+qu'une fois approuvé tel quel dans Réglages du projet, depuis le projet et jamais depuis la
+branche de la tâche ; les commandes sont des listes d'arguments, sans shell. Les agents ne
+peuvent pas modifier la recette.
+
+---
+
+## 🏢 Mode serveur (1.3.4)
+
+- Un canal du flux en direct ne s'ouvre qu'aux membres de son projet, dans leur organisation ;
+  le jeton d'un run n'ouvre que le canal de ce run.
+- Un run démarre avec un environnement construit : aucune variable propre au serveur (clé des
+  jetons, clé des secrets, base de données, mail) n'arrive à un agent.
+- Chaque run est confiné par Landlock à son clone, au dossier de son projet et à son dossier
+  temporaire (Linux 5.13 ou plus ; `WORKPILOT_RUN_ISOLATION=off` pour un déploiement où chacun
+  peut tout lire).
+- Un jeton de tâche n'atteint que le projet de sa carte, ne modifie que cette carte, dure quelques
+  heures et est révoqué dès que la carte est terminée ; les écritures faites par `/mcp` sont
+  inscrites dans l'audit avec la tâche qui les a faites.
+
 ---
 
 ## 🧱 Isolation par worktree
@@ -170,17 +224,20 @@ mon-projet/
 Toutes les releases publiées sur GitHub incluent :
 
 - **Checksums SHA256** pour vérifier l'intégrité des binaires téléchargés
+- **SBOM CycloneDX** (`workpilot-sbom.cdx.json`) : les paquets npm et Python de la version (1.3.4)
+- **Attestation de provenance** pour chaque fichier publié :
+  `gh attestation verify <fichier> --repo krovomi/WorkPilot-AI` (1.3.4)
 - **Scans VirusTotal** publiés en commentaire de release
 - **Builds reproductibles** (dans la mesure où les toolchains le permettent)
 
 ### Vérifier un téléchargement
 ```bash
 # Linux/macOS
-sha256sum WorkPilot-AI-1.1.0-linux-x86_64.AppImage
+sha256sum WorkPilot-AI-1.3.4-linux-x86_64.AppImage
 # Comparer avec la valeur publiée sur la page de release
 
 # Windows PowerShell
-Get-FileHash WorkPilot-AI-1.1.0-win32-x64.exe -Algorithm SHA256
+Get-FileHash WorkPilot-AI-1.3.4-win32-x64.exe -Algorithm SHA256
 ```
 
 ---

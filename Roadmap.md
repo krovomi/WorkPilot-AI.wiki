@@ -29,7 +29,32 @@ WorkPilot marks any sidebar view that lacks both a design-rationale document and
 
 ## Recent releases
 
-### v1.3.1 — current stable (October 28, 2026)
+### v1.3.4 — current stable (November 7, 2026)
+
+- **Team server, every feature shared**: board, roadmap, ideation, insights, context, changelog, analyses, GitHub and GitLab views, AI reviews and automations, live for everyone; organisations isolated, roles, groups and admins; each run sees only its own project
+- **Mobile app** (iOS, Android) for the team server: board, cards, runs, plan approval from a notification, dashboard, insights, roadmap, GitHub and GitLab, admin
+- **Steering**: guide the agent while it works, from the task, the phone or the CLI
+- **Point and change**: click an element of the task preview and say what to change
+- **Guided review**: the diff in the order of the plan, subtask by subtask, with line comments sent to the fixer
+- **Stacked tasks** on a prerequisite's branch, linked with `gh stack`
+- **Hard gates after QA**: invented packages (`deps-exist`), tests that do not bite (`tests-bite`), formal proofs (`proof-checks`)
+- **Worktree recipe** per stack, and your own in `.workpilot/worktree.toml`
+- **Agent Trace**: which lines of the PR the AI wrote, and a provenance dossier per PR (SBOM of added packages, gates, verdict)
+- **Requirement traceability**: each requirement linked to its files and tests, kept after the merge
+- **Proof video**, walkthrough GIF in the PR, and a comparison with the base branch
+- **MCP tool pinning** against hidden instructions and tool swaps
+- **Board over MCP** for Claude Code, Codex, Gemini CLI, Copilot, Cursor, Claude Desktop, Windsurf, OpenCode and Hermes
+- **Cross review** by a second engine, review lessons as project rules, engine recommended per kind of card, candidate rules measured on the bench
+- **.NET upgrades** 8 → 9 → 10 → 11, one release at a time; Hermes 0.23
+- **Visual to Code** as a node graph, with your own bricks and interaction texts
+- **Voice assistant** from anywhere (Ctrl+Shift+Space), transcribed locally
+- Default profiles on Claude 5.5; release SBOM and provenance attestation
+
+### v1.3.2 and v1.3.3 — October 28-29, 2026
+
+The app starts again (1.3.2), the Claude reconnection holds on Linux and WSL (1.3.3), and the wiki follows each release.
+
+### v1.3.1 — October 28, 2026
 
 - **PR follow-through**: the card keeps driving its PR to merge (red checks and review threads go to the QA fixer; the merge stays human)
 - **Goal mode**: a command and its exit code decide when a task is done
