@@ -7,23 +7,24 @@ Mission Control, Arena Mode, Self-Healing, Voice Control, Batch Review Wizard, M
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Advanced Features
 
-Beyond the core Planner → Coder → QA Reviewer → QA Fixer pipeline, WorkPilot AI layers in capabilities for running multiple builds at once, keeping those builds honest, and giving teams visibility into what agents are doing.
+WorkPilot AI goes well beyond a basic plan-code-review loop, layering verification, governance, and orchestration features on top of the core pipeline.
 
-**Scale and reliability.** Up to 12 parallel agent terminals can run simultaneously, each task isolated in its own git worktree. **Best-of-N** builds the same task 2–4 times across different providers/models/efforts and ranks the results numerically — nothing merges automatically. **Goal Mode** ties completion to an actual passing command rather than a reviewer's opinion, with protected test files and capped passes/spend. The **Verify** phase launches the changed app itself (web/Electron via Chrome DevTools, mobile on an emulator, APIs via OpenAPI, Windows desktop apps via UI Automation), drives it to the required state, and keeps proof.
+**Verification and proof.** The `verify` phase launches the changed app itself and drives it to the state the task asked for — via Chrome DevTools for web/Electron, an emulator for mobile, OpenAPI for APIs, or Windows UI Automation for WPF/WinForms/WinUI — keeping proof rather than assuming success. Verification scenarios can be filmed and compared against the pre-task baseline to highlight what changed. **Cross Review** adds a second model/provider that reads the diff against the spec before a PR is finalized, and **Hard Gates After QA** (`deps-exist`, `tests-bite`, `proof-checks`) catch invented dependencies, weak tests, and formal-proof failures.
 
-**Oversight and control.** **Pause & Resume** preserves context across interruptions, even across a provider switch. **Hot-Swap LLM** lets you change provider, model, or effort mid-task. **PR Follow-Through** keeps pushing a task's PR toward merge — routing red checks or review threads to the QA Fixer — without ever force-pushing or merging itself. **Needs You** notifies you (desktop, ntfy, Telegram) when a task is blocked on human input.
+**Orchestration at scale.** **Best-of-N** builds a task multiple times in parallel worktrees with different providers/models and ranks the results numerically — nothing merges automatically. **Stacked Tasks** let dependent cards branch off an unmerged prerequisite and rebase/retarget automatically. **Multi-Repo Orchestration** sequences a single change across several repositories, passing context forward as each repo clears QA.
 
-**Orchestration extras:**
+**Governance and traceability.**
 
 | Feature | What it does |
 |---|---|
-| Declarative Workflows | YAML-defined phases per task kind (bug fix, hotfix, investigation, run…) |
-| ACP Agents | Any Agent Client Protocol agent (e.g. Gemini CLI) can run a task |
-| Automations | Issues, red CI, or schedules auto-create draft Kanban cards |
-| GenAI Traces | OTLP spans per provider, viewable in Jaeger/Langfuse/Phoenix |
-| OS Sandbox | Agent commands confined via bubblewrap/Seatbelt |
+| Agent Trace | Records which PR lines were AI-written, and by which model |
+| Provenance Dossier | Bundles attribution, SBOM, and gate results per PR |
+| Requirement Traceability | Links each spec requirement to its files and tests |
+| Goal Mode | Treats a passing command, not a reviewer, as "done" |
 
-**Safety nets.** An **OS Sandbox** (bubblewrap on Linux, Seatbelt on macOS) confines agent commands, hides credentials, and filters network access; **MCP 2026** support lets long-running verification tools (device checks, perf traces) report back as cancellable, pollable tasks instead of blocking calls.
+**Human-in-the-loop controls.** **Steering** lets you redirect a running agent mid-task without pausing it. **Guided Review** presents the diff subtask-by-subtask with inline, addressable comments. **PR Follow-Through** keeps pushing fixes for red CI checks or unresolved review threads after the PR opens, never forcing or merging on its own.
+
+**Standards and extensibility.** MCP 2026 support exposes long-running verification calls as pollable tasks and lets installed MCP servers render sandboxed views in the task panel. **Declarative Workflows** (`workflows/*/workflow.yaml`) resolve per task kind, effort level, and provider capability, with **Board over MCP** exposing the Kanban itself to external AI tools like Claude Code or Cursor.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

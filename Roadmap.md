@@ -7,24 +7,22 @@ Upcoming features, in-flight work, and the long-term vision.
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Roadmap
 
-WorkPilot AI ships a dedicated **Roadmap** view that applies the project's AI-assisted planning capabilities to feature prioritization itself. Rather than a static backlog, it's described as AI-assisted feature planning with competitor analysis, audience targeting, prioritization, and phased rollout — the same analytical approach WorkPilot brings to code is turned on the product's own direction.
+WorkPilot AI's Roadmap turns high-level product planning into a living, AI-assisted workspace rather than a static document. It is presented as a Kanban of features, and each feature carries the structure needed to actually plan a release:
 
-### What it covers
-
-| Capability | Description |
+| Element | Purpose |
 |---|---|
-| **Prioritization** | Ranks proposed features/work by priority — explicitly *not* by time estimate, consistent with WorkPilot's project-wide rule against duration estimates |
-| **Phased rollout** | Breaks planned work into phases rather than a single flat list |
-| **Competitor analysis** | Surfaces how proposed features compare against competitive context |
-| **Audience targeting** | Helps frame who a given roadmap item serves |
+| Product vision | Frames why a feature matters |
+| Target audience | Who the feature is for |
+| Phases | Breaks delivery into stages |
+| MoSCoW priorities | Must/Should/Could/Won't ranking |
+| Competitor analysis | Context against existing solutions |
+| Votes | Imported from Canny or GitHub |
 
-### Where it fits
+Any feature on the Roadmap can become an executable task with a single **Build** action, which hands it directly to the autonomous pipeline (planner → coder → QA reviewer → QA fixer) rather than leaving it as a planning artifact someone has to re-type later.
 
-Roadmap sits alongside other top-level views such as the Kanban Board, Mission Control, Insights, Ideation, and Changelog, accessible from the sidebar. It is a planning surface distinct from Kanban: Kanban tracks the lifecycle of tasks already underway (spec → plan → code → QA → review → merge), while Roadmap operates one level up, helping decide *what* should become a task in the first place.
+The Roadmap is not confined to the desktop app. In **Multi-User Server Mode**, it is one of the features shared live across a team's server project, alongside the Kanban board, Ideation, Insights, and other project views, with organizations kept isolated from one another. The **Mobile App** (iOS and Android) also reads the shared team server's roadmap, so planning stays visible outside the desktop. For AI coding assistants working from the terminal or an IDE, the **Board over MCP** integration (`workpilot-board`) exposes the roadmap — and Ideation's ideas — as readable MCP tools and resources, so tools like Claude Code, Codex, Cursor, or GitHub Copilot can consult planned work without opening the app; starting a build, approving a plan, and merging remain actions a person takes on the card itself.
 
-### A note on view maturity
-
-WorkPilot marks any sidebar view that lacks both a design-rationale document and a dedicated test as "Experimental," enforced by an automated check against the product overview. The available source material does not confirm whether Roadmap currently carries that badge — so treat its exact maturity status as unconfirmed rather than assuming it is fully stabilized, and check the current sidebar/docs for the authoritative state.
+In short, the Roadmap connects product strategy (vision, audience, prioritization, competitive context, and community votes) directly to the same multi-agent pipeline that implements everything else in WorkPilot AI.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Recent releases

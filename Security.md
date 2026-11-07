@@ -5,27 +5,25 @@
 WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, dynamic allowlist. Plus credentials storage in the OS keychain.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Security
+Security is layered: an OS sandbox (bubblewrap on Linux, Seatbelt on macOS) isolates every agent command so writes stay inside the task's worktree, credentials are hidden from the process, and network access is restricted to the configured provider and package registries through a filtering proxy. When no sandbox is available on the host, the task card reports this at launch, and setting `WORKPILOT_SANDBOX=required` prevents the build from starting rather than running unprotected. Windows support for this layer is still pending.
 
-WorkPilot runs LLM agents that read external content, write code, and execute commands on the user's machine, so security is built around a layered threat model that protects, in order: the user's machine and credentials, their repository, and — in server mode — other tenants.
+On top of the sandbox, filesystem operations are restricted to the project directory, and a dynamic command allowlist only permits commands appropriate to the stack WorkPilot has detected for the project — an agent cannot reach for arbitrary system commands outside that set.
 
-**Three layers of containment**
+Credential handling follows the same discipline throughout the stack:
 
-| Layer | Protection |
-|-------|-----------|
-| OS sandbox | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS); writes stay in the task's worktree, credentials are hidden, and network access goes through a filtering proxy. Without a sandbox, the card reports it at launch; `WORKPILOT_SANDBOX=required` refuses to start instead. Windows isn't covered yet. |
-| Filesystem restrictions | Agent writes are confined to the project, the spec directory, or a temp path — never the main branch directly, since every task runs in an isolated git worktree. |
-| Dynamic command allowlist | Only commands approved for the detected project stack can run; anything that writes, deletes, executes code, or reaches the network needs a validator. |
+| Aspect | Behavior |
+|---|---|
+| Storage | Keys and tokens are encrypted at rest via the OS keyring |
+| Renderer exposure | The UI only ever learns that a key is configured, never its value |
+| Connection tests | Run inside the Electron main process, not the renderer |
+| Key reuse | A saved key is only ever sent to the base URL it was saved for; changing the URL requires re-entering the key |
+| Key age | Settings > Accounts shows how long ago each API key was saved and prompts a renewal reminder after 90 days |
 
-**Untrusted content is data, never instructions.** Anything read from an issue, PR comment, ticket, web page, attachment, or MCP output is cleaned and quoted before entering a prompt, and never chooses a tool, command, path, or permission level on its own.
+The renderer-to-main boundary is treated as untrusted: only the app's own page can reach an IPC handler, any path received from the interface is resolved (including symlinks) and must fall inside a registered project or a folder chosen through a native dialog, and the interface itself never selects which executable gets launched — a tool or backend path entered in settings is verified before execution.
 
-**Secrets stay in their vault.** Credentials live in `.env-files/`, the OS keychain, or encrypted storage — never in tracked files, logs, prompts, or test fixtures; logs are redacted at the source. In the UI, a saved key or token is shown masked and only sent to the URL it was saved for.
+Supply-chain integrity is addressed at release time: every release ships SHA256 checksums, a CycloneDX SBOM, and a build provenance attestation per file (verifiable with `gh attestation verify <file> --repo krovomi/WorkPilot-AI`), plus VirusTotal scan results once that scan is configured for the repository.
 
-**Electron's renderer is untrusted.** It has no direct system access — every operation crosses a typed IPC boundary into the main process, which revalidates paths, arguments, and URLs before acting.
-
-**Server mode** authorizes every route by permission, resolves projects by ID rather than a client-supplied path, and fails closed if authorization doesn't mount.
-
-All releases ship with SHA256 checksums. Vulnerabilities should be reported through [`docs/SECURITY.md`](docs/SECURITY.md) — never as a public issue.
+Vulnerabilities are handled through a private disclosure process described in `docs/SECURITY.md` — never filed as a public issue.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

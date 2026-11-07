@@ -18,43 +18,32 @@ _Auto-generated from `apps/backend/integrations/` · 6 integrations._
 <!-- AUTOGEN:INTEGRATIONS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Integrations
+## Integrations
 
-WorkPilot AI connects to the external systems a development workflow already runs on: source forges, ticketing systems, protocol-based agent ecosystems, and AI providers.
+WorkPilot AI connects to the services teams already use for issue tracking, source control, and extensibility, so a Kanban task can originate from — and report back to — existing workflows rather than living in isolation.
 
-## Development platforms
+### Issue trackers and forges
 
 | Platform | Capabilities |
 |----------|-------------|
 | **GitHub** | Import issues, AI investigation, PR review, batch review wizard, auto-PR creation |
 | **GitLab** | Issue and merge request management with AI severity categorization |
-| **Azure DevOps** | Work item import, PR review, batch operations (PR details view falls back to placeholder data if the Azure DevOps call fails) |
+| **Azure DevOps** | Work item import, PR review, batch operations — the PR details view falls back to placeholder data when the Azure DevOps call fails (experimental) |
 | **Linear** | Bulk issue import with team/project filtering |
 | **Jira** | Issue management integration |
+
+GitHub integration goes beyond import: once a task's pull request is open, the card keeps following it — a red CI check or an unresolved review thread is routed to the QA fixer in the task's own worktree, and the resulting commit is checked (no skipped or deleted tests, no CI file edits) before being pushed, never forced or merged automatically. A failure that's already red on the base branch is reported as such rather than claimed as fixed.
+
+### Extensibility
+
+| Feature | Description |
+|---------|-------------|
+| **MCP Marketplace** | Browse, install, and configure Model Context Protocol servers |
+| **Custom MCPs** | Host your own MCP servers with local authentication; each server's tools are pinned to a fingerprint of what the model reads — a new tool or a changed description requires your explicit approval, and a description that reads like a hidden instruction asks for extra confirmation |
 | **Windsurf** | IDE integration via the Connect protocol |
+| **Board over MCP** | The `workpilot-board` MCP server exposes the project's Kanban (cards, specs, backlog, roadmap, ideas) to Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, Claude Desktop, Windsurf, and OpenCode; in server mode the same tools are reachable over HTTP with a personal access token. Starting a build, approving a plan, and merging always stay with you |
 
-PR follow-through is currently GitHub-only: once a task's PR is open, the card keeps driving it — a red check or an unresolved review thread goes to the QA fixer, commits are checked (no skipped tests, no CI edits) and pushed, never forced or merged on its own.
-
-## MCP
-
-WorkPilot AI ships an MCP Marketplace to browse, install, and configure Model Context Protocol servers, plus support for defining and hosting custom MCP servers with local authentication. Its own MCP servers speak the 2026-07-28 spec while still answering older clients: long-running verification calls come back as pollable, cancellable tasks, and a tool that attaches a view renders it in the task panel inside a sandboxed iframe with its own CSP.
-
-## AI providers
-
-| Provider | Auth method |
-|----------|-------------|
-| Anthropic Claude | OAuth (subscription) or API key |
-| OpenAI | OAuth (subscription) or API key |
-| Google Gemini | API key |
-| Grok / xAI | API key |
-| Ollama | Local endpoint |
-| Azure OpenAI | API key + endpoint |
-| GitHub Copilot | OAuth (subscription) or API key |
-| Custom endpoints | Any OpenAI-compatible API |
-
-Multiple profiles per provider can be registered, with automatic switching when one account hits a rate limit. Saved keys stay masked in the interface, connection tests run in the app's main process, and a key is only ever sent to the base URL it was saved for — changing that URL requires re-entering the key.
-
-Agents that speak the Agent Client Protocol (Gemini CLI first) run tasks through a single entry in `capabilities/providers.yaml`, with questions the agent asks surfaced on the task card and tool rights held to what the agent type declares.
+Together, these integrations let agents read context from where work already happens and hand control back at the points — approval, merge — that stay human.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

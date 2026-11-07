@@ -7,37 +7,34 @@ Common issues, diagnostic commands, log locations, and how to open a good bug re
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Troubleshooting
 
-WorkPilot ships one official place for diagnosing problems: [`docs/architecture/troubleshooting.md`](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/architecture/troubleshooting.md), which documents common issues and points to the exact module or config responsible. Beyond that reference, the README's **Dépannage Courant** section covers the problems people actually hit when installing and running the app.
+WorkPilot AI ships troubleshooting guidance in two places: a general reference in the README and a detailed Windows-specific walkthrough, since the Windows setup has more edge cases than macOS/Linux.
 
-### Installation and environment
+### Installation issues
 
-| Symptom | Where to look |
+| Problem | Fix |
 |---|---|
 | Node.js not found | Reinstall from nodejs.org with "Add to PATH" |
-| Native modules broken | `pnpm run rebuild` inside `apps/frontend` |
+| Native modules broken | Run `pnpm run rebuild` inside `apps/frontend` |
 | Python missing | Install Python 3.12+ and add it to PATH |
-| `pywin32` import errors, broken venv | Windows-specific notes in the README — the project uses **two independent Python venvs** (repo root and `apps/backend`), and both need `pywin32` installed against the venv's own interpreter |
-| Corrupted base Python install (`ModuleNotFoundError: No module named 'pip'`) | Full Python reinstall, then recreate both venvs |
 
-### Windows-specific friction
+### Windows-specific pitfalls
 
-Windows surfaces more pitfalls than macOS/Linux: a UAC-elevated second console on `pnpm run dev` (for an admin-only visual capture feature, can be disabled with `WORKPILOT_NO_ELEVATE=1`), Smart App Control / WDAC blocking freshly-installed native npm binaries (`.node` files), and PowerShell syntax differing from `cmd.exe` (`Remove-Item -Recurse -Force` instead of `rmdir /s /q`).
+The backend uses **two independent Python virtual environments** — one at the repo root and one under `apps/backend/.venv` — and `pywin32` must be installed and post-installed in **both**. If `import pywintypes` still fails after running the postinstall script, the fix is to delete and recreate the venv from scratch rather than patching it further; if the problem persists even after a clean venv, the base Python installation itself is likely corrupted (often from an interrupted `pip` upgrade) and should be reinstalled entirely.
 
-### Authentication
+Other recurring Windows issues: `pnpm run dev` opens a second elevated (UAC) console by design, for an admin-only visual capture feature — this can be disabled with `WORKPILOT_NO_ELEVATE=1`; a `.env` file created by a prior elevated run can block later non-admin writes (`PermissionError`) and should simply be deleted so it regenerates; Smart App Control or a WDAC policy can block freshly installed native npm binaries (`.node` files), surfaced as `Error: An Application Control policy has blocked this file`; and `cmd.exe` commands like `rmdir /s /q` don't work in PowerShell and should be replaced with `Remove-Item -Recurse -Force`.
 
-| Symptom | Fix |
+### Authentication and performance
+
+| Category | Common fixes |
 |---|---|
-| Expired Claude token | `claude` then `/login` |
+| Claude token expired | `claude` then `/login` |
 | Invalid API key | Check environment variables |
-| OAuth issues | Revoke and reauthorize the app |
+| OAuth problems | Revoke and reauthorize the app |
+| Insufficient memory | Close unused applications |
+| Network timeout | Check your internet connection |
+| Slow UI | Restart the application |
 
-### Performance
-
-Memory pressure, network timeouts, and UI slowness are addressed with the obvious first steps — close unused apps, check connectivity, restart the app — since WorkPilot does not ship built-in auto-recovery for these.
-
-### Hooks and CI
-
-Git hooks are deliberately fast (seconds, not minutes); the full suite (pytest, typecheck, Vitest) only runs in CI across Linux, Windows, and macOS, or locally via `PRE_PUSH_FULL=1 git push` / `pnpm run test:all`. Skipping checks (`--no-verify`) is never the fix for a red hook or red CI — the underlying issue is meant to be repaired at its source.
+A verification endpoint is also available to confirm the backend is responding: `curl http://127.0.0.1:9000`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

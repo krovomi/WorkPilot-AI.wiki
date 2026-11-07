@@ -20,26 +20,28 @@ WorkPilot AI is multi-provider by design. The table below is regenerated automat
 <!-- AUTOGEN:NARRATIVE:START -->
 ## AI Providers
 
-WorkPilot AI is provider-agnostic: a task's provider, model, and reasoning effort can be set per phase, and switched mid-task — the next turn resumes on the new engine with context replayed. Every LLM call inside the backend goes through a single client factory (`core.client.create_client()` / `create_agent_client()`), so hooks, tool rights, and effort resolution are consistent no matter which provider is behind a build.
+WorkPilot AI connects to a model provider at the account level and lets each task hot-swap its engine mid-run, with context replayed on the new provider. Supported providers:
 
-| Provider | Auth Method |
-|---|---|
-| Anthropic Claude | OAuth (subscription) or API key |
-| OpenAI | OAuth (subscription) or API key |
-| Google Gemini | API key |
-| Grok / xAI | API key |
-| Ollama | Local endpoint |
-| Azure OpenAI | API key + endpoint |
-| GitHub Copilot | OAuth (subscription) or API key |
-| Custom endpoints | Any OpenAI-compatible API (e.g. z.ai for GLM models) |
+| Provider | Auth | Notes |
+|---|---|---|
+| Anthropic Claude | OAuth (subscription) or API key | Native subagent support (`agents=` + `Agent` tool) |
+| OpenAI | OAuth (subscription) or API key | |
+| Google Gemini | API key | |
+| Grok / xAI | API key | |
+| Ollama | Local endpoint | |
+| Azure OpenAI | API key + endpoint | |
+| GitHub Copilot | OAuth (subscription) or API key | |
+| Custom endpoints | API key + base URL | Any OpenAI-compatible API (e.g. z.ai for GLM models) |
 
-**Honest effort.** Each provider receives the requested reasoning effort on its own scale (Claude, OpenAI/Codex, Gemini, Grok, DeepSeek, Mistral, Copilot, Ollama, pi, Antigravity); the picker and task log show what the model actually received, and a model that refuses the setting continues the phase without it rather than failing.
+**Multi-account switching.** You can register several profiles per provider; when one hits a rate limit, WorkPilot automatically switches to an available account.
 
-**Multi-account switching.** Multiple profiles can be registered per provider, and WorkPilot automatically switches to an available account when one hits a rate limit.
+**Honest effort.** Each provider receives the effort level on its own scale (Claude, OpenAI/Codex, Gemini, Grok, DeepSeek, Mistral, Copilot, Ollama, pi, Antigravity). The effort picker and task log show what the model actually received, and a model that refuses the requested setting keeps running without it instead of failing the phase.
 
-**Keys stay out of the interface.** Once saved, a key or token is shown masked everywhere in the UI; connection tests run in the app's main process, never the renderer. Changing a profile's base URL requires re-entering its key, since a saved key is only ever sent to the URL it was saved for.
+**Subagent delegation.** How a session gets its specialist roster (code reviewer, test runner, architecture analyst, etc.) depends on the provider: Claude uses the SDK's native `Agent` tool; Copilot, OpenAI, Gemini, Ollama/LM Studio, Mistral, DeepSeek, Grok, and Windsurf emulate it through a `delegate` tool that spawns a scoped child session; CLI-based providers (Codex, OpenCode, Antigravity, pi) bring their own tools and receive no roster at all.
 
-**Observability.** With a single OTLP endpoint configured, every provider's sessions appear uniformly in Jaeger, Langfuse, or Phoenix as agent spans, model calls with token counts, and tool calls — never prompt or output content. A provider that doesn't report usage is marked "estimated," never silently counted as zero.
+**Credential handling.** A saved key or token is shown masked everywhere in the interface after it's entered, and connection tests run in the app's main process rather than the renderer. Changing a profile's base URL requires re-entering its key — a saved key is only ever sent to the URL it was originally saved for.
+
+**Observability.** Configuring a single OTLP endpoint gives every provider's sessions the same tracing shape (agent spans, model calls with token counts, tool calls) in tools like Jaeger, Langfuse, or Phoenix, without exposing prompts or outputs. A provider that doesn't report usage is marked "estimated" rather than counted as zero.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

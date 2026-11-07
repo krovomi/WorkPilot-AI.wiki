@@ -5,28 +5,26 @@
 Themes, languages, command palette, keyboard shortcuts, and custom layouts.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Customization lets you reshape how WorkPilot AI looks and feels without touching its agent pipeline.
+## Customization
 
-## Visual identity
+WorkPilot AI's interface can be reshaped to fit personal taste and workflow speed without touching the underlying agent behavior.
 
-The app ships with **7 color themes** — Default, Dusk, Lime, Ocean, Retro, Neo, and Forest — each available in light and dark variants. For users who want something more specific, the **Custom Theme Editor** provides a live-preview color picker with export and import, so a palette can be shared or reused across machines.
+**Visual themes.** The app ships with 7 built-in color themes — Default, Dusk, Lime, Ocean, Retro, Neo, and Forest — each available in light and dark variants. For anyone who wants a precise look, the Custom Theme Editor exposes a color picker with live preview, and themes can be exported and imported, making it easy to share a palette across machines or with teammates.
 
-## Language
+**Language.** The UI is fully bilingual, with complete French and English translations across every screen — not a partial or machine-translated layer, but a maintained interface in both languages.
 
-WorkPilot AI ships a **bilingual UI**, with the full interface available in both French and English. This isn't partial coverage: every visible string in the app is routed through `react-i18next`, so switching languages never leaves untranslated fragments behind.
+**Navigation.** A Command Palette gives keyboard-driven access to the app's features through fuzzy search, so frequent actions don't require hunting through menus.
 
-## Navigation and extensibility
+**Extensibility.** A Plugin Marketplace lets users browse and install community-built plugins, extending the app beyond its built-in feature set.
 
-| Feature | What it does |
+| Area | What you can customize |
 |---|---|
-| Command Palette | Keyboard-driven, fuzzy-search access to all features |
-| Plugin Marketplace | Browse and install community plugins |
+| Appearance | 7 themes × light/dark, or build your own in the Custom Theme Editor |
+| Language | Full French / English interface |
+| Navigation | Command Palette with fuzzy search |
+| Extensions | Community plugins via the Plugin Marketplace |
 
-The Command Palette is meant to make every feature reachable without mousing through menus, while the Plugin Marketplace opens the app up to community-built extensions beyond what ships by default.
-
-## Where this fits
-
-These customization options are cosmetic and ergonomic — they change how you interact with WorkPilot AI, not what the agents are allowed to do. Deeper, functional customization (which provider and model a task phase uses, which workflow a task kind runs, which subagents join a build) lives in the Task Engine, Declarative Workflows, and Subagents areas rather than here.
+Together, these options let the desktop app adapt to different visual preferences, languages, and personal keyboard-driven habits, while the Plugin Marketplace opens the door to functionality contributed by the community rather than built into the core product.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

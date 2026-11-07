@@ -13,37 +13,33 @@ Source: `docs/CLI-USAGE.md`
 <!-- AUTOGEN:NARRATIVE:START -->
 ## CLI Usage
 
-WorkPilot AI's full pipeline — spec → planner → coder → QA reviewer → QA fixer — is also reachable headlessly from `apps/backend/`, which suits CI/CD integration, headless servers, or terminal-first workflows. The desktop app remains the recommended path for most users, since it adds visual task tracking and automatic Python setup; the CLI is the same engine without that layer.
+Alongside the desktop app, WorkPilot AI ships a Python CLI for headless operation, CI/CD integration, and terminal-only workflows, located under `apps/backend/`. The CLI follows the same pipeline as the desktop app — spec, planner, coder, QA reviewer, QA fixer, human review, merge — but every step is driven by explicit commands instead of the Kanban UI.
 
-A build starts with a spec, created interactively or from a task description:
+Setup requires Python 3.9+ and the Claude Code CLI (`pnpm install -g @anthropic-ai/claude-code`), with credentials configured in `.env-files/.env` using a token from `claude setup-token`.
+
+A typical session:
 
 ```bash
 cd apps/backend
-python runners/spec_runner.py --interactive
-python runners/spec_runner.py --task "Add user authentication with OAuth"
+python runners/spec_runner.py --interactive   # create a spec
+python run.py --spec 001                      # run the autonomous build
+python run.py --spec 001 --review             # inspect the diff
+python run.py --spec 001 --merge              # merge into your project
 ```
 
-The spec runner assesses complexity automatically (or it can be forced) and assigns a phase tier:
+Specs are auto-assessed for complexity, which determines how many phases the build runs:
 
 | Tier | Phases | When used |
 |------|--------|-----------|
-| SIMPLE | 3 | 1–2 files, single service |
-| STANDARD | 6 | 3–10 files, 1–2 services |
-| COMPLEX | 8 | 10+ files, external integrations |
+| **SIMPLE** | 3 | 1–2 files, single service, no integrations |
+| **STANDARD** | 6 | 3–10 files, 1–2 services, minimal integrations |
+| **COMPLEX** | 8 | 10+ files, multiple services, external integrations |
 
-From there, `run.py` drives the autonomous build, review, and merge steps:
+Builds run in isolated Git worktrees (`.worktrees/workpilot-ai/`), so the main branch is never touched until you explicitly merge or discard. QA validation loops automatically between the QA Reviewer and QA Fixer within a budget tied to the QA phase's effort level, escalating to a human via `QA_ESCALATION.md` if an issue keeps recurring.
 
-```bash
-python run.py --spec 001          # autonomous build
-python run.py --spec 001 --review # inspect the result
-python run.py --spec 001 --merge  # merge into your project
-```
+A running task can be steered without pausing it — either with `python run.py --spec 001 --steer "..."` (optionally scoped to one subtask with `--steer-subtask`), or by writing to `HUMAN_INPUT.md` in the spec directory. Interactive controls support pausing (`Ctrl+C` once) and immediate exit (`Ctrl+C` twice).
 
-QA validation runs automatically once chunks complete: the QA Reviewer checks acceptance criteria, and if issues surface, the QA Fixer applies corrections in a loop. The loop's budget scales with the QA phase's effort setting (3 passes at `none` up to 20 at `ultrathink`), and a recurring issue escalates to a human via `QA_ESCALATION.md` before the budget is exhausted.
-
-Builds run in isolated git worktrees, so a task never touches your main branch directly; a running session can be paused with `Ctrl+C` or a `PAUSE` file, and discarded with `--discard` if unwanted.
-
-For installation steps, environment variables, and the complete command reference, see [docs/CLI-USAGE.md](docs/CLI-USAGE.md).
+The full reference, including environment variables and integration settings, lives in [docs/CLI-USAGE.md](docs/CLI-USAGE.md).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

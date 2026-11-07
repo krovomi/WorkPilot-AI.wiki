@@ -140,28 +140,19 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:MODULES:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Architecture
+WorkPilot AI runs a backend/frontend split: a Python backend (`apps/backend/`) drives the agent pipeline and exposes a FastAPI server on `127.0.0.1:9000` plus a WebSocket on `:8765`, while the Electron + React desktop app (`apps/frontend/`) provides the UI across three isolated processes — main, preload, and renderer — connected only through typed IPC.
 
-WorkPilot AI is built as a desktop application (Electron + React) paired with a Python CLI/backend, organized around an isolated, worktree-based execution model. Every task runs in its own Git worktree, so the main branch is never touched directly until a semantic merge brings changes back.
+At the core sits a multi-agent pipeline: **Planner → Coder → QA Reviewer → QA Fixer**, followed by human review and merge. Each task runs in its own isolated git worktree, so the main branch is never touched directly; a semantic merge step reconciles worktrees back into the trunk. The task's **kind** (feature, bug fix, hotfix, investigation, run, refactoring, test, docs, spike) is classified without a model call and selects which declarative workflow (`workflows/<name>/workflow.yaml`) actually runs — a bug fix reproduces the issue first, an investigation produces a report with no code, and so on.
 
-### The agent pipeline
+Specialized subagents (code reviewer, test runner, architecture analyst, dependency tracer, security auditor, and others) are resolved from a single registry in `apps/backend/subagents/` rather than declared per agent, composed from phase defaults, language/mobile overlays, and caller-supplied agents, capped at seven per session. These reach the model natively on Claude, through an emulated delegation tool on other LLM providers, or not at all on CLI-based harnesses.
 
-The core flow is **spec → planner → coder → QA reviewer → QA fixer → human review → merge**. The coder can spawn parallel subagents (up to 12 simultaneous terminals), and a single registry under `apps/backend/agents/subagents/` composes a per-session "roster" from phase defaults, language overlays (.NET, Python, TypeScript, Java, Go, Rust), and mobile overlays — capped at 7 subagents. How that roster reaches the model depends on the provider: native (Claude's SDK `agents=`), emulated (a `delegate` tool plus a child session for Copilot, OpenAI, Gemini, Ollama, Mistral, etc.), or none (CLIs like Codex and pi bring their own tools).
+Supporting layers include an OS-level sandbox (bubblewrap/Seatbelt) around agent commands, a runtime verification phase that launches and drives the changed app to prove the task's goal, GenAI tracing via OTLP, and a shared memory system (an Obsidian vault) that agents read and write across sessions.
 
-A card's **task kind** (`feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, `spike`) is classified without a model call and selects which declarative `workflow.yaml` actually runs.
-
-### Backend and frontend layout
-
-| Layer | Key pieces |
+| Layer | Responsibility |
 |---|---|
-| Backend (`apps/backend/`) | `core/` (client factory, auth, worktrees), `foundation/` (lowest layer: platform, git, no backend imports), `agents/`, `qa/`, `workflows/`, `verify/`, `server/` (multi-tenant mode) |
-| Frontend (`apps/frontend/src/`) | `main/` (Electron main process: IPC, security policies, terminals), `preload/` (typed `contextBridge` API), `renderer/` (React UI, Zustand stores), `shared/` (types, i18n, constants) |
-
-Import contracts and cycle limits are enforced by tests, as is one documented architecture note per significant feature under `docs/architecture/`.
-
-### Trust boundaries and isolation
-
-Three layers protect the user's machine and repo: an **OS sandbox** (bubblewrap on Linux, Seatbelt on macOS) constraining agent commands to the worktree and a filtered network; **filesystem restrictions** keeping writes inside the project; and a **dynamic command allowlist** scoped to the detected stack. In the Electron app, only the main process touches disk or spawns processes — the renderer is untrusted and reaches it only through typed IPC, validated on the receiving side.
+| Backend (Python) | Agent pipeline, QA loop, workflows, worktree isolation, FastAPI/WebSocket server |
+| Frontend (Electron + React) | Kanban UI, IPC-mediated access to the system, mission control |
+| Subagent registry | Shared specialist roster resolved per session, bounded and provider-agnostic |
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
