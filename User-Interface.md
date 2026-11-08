@@ -67,9 +67,9 @@ A task too big for one small PR splits itself after planning into « Part k/N »
 
 ## 🧑‍💻 Agent Terminals
 
-![Agent Terminals](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Agents-terminals.png)
+![Agent Terminals](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/terminals.png)
 
-Up to **12 parallel AI terminals**, each an independent Claude agent.
+Up to **12 parallel AI terminals**, each running its own agent session (Claude Code, Codex, Copilot…) in a task's worktree.
 
 - **One-click task context injection**: button to automatically inject task context (spec, relevant files)
 - **xterm.js 6 with WebGL** for native terminal experience

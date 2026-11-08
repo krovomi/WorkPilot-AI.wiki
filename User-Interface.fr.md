@@ -72,9 +72,9 @@ Une tâche trop grosse pour une petite PR se découpe d'elle-même après la pla
 
 ## 🧑‍💻 Agent Terminals
 
-![Agent Terminals](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Agents-terminals.png)
+![Agent Terminals](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/terminals.png)
 
-Jusqu'à **12 terminaux IA en parallèle**, chacun étant un agent Claude indépendant.
+Jusqu'à **12 terminaux IA en parallèle**, chacun avec sa propre session d'agent (Claude Code, Codex, Copilot…) dans le worktree d'une tâche.
 
 - **One-click task context injection** : bouton pour injecter automatiquement le contexte d'une tâche (spec, fichiers pertinents)
 - **xterm.js 6 avec WebGL** pour une expérience terminal native
