@@ -7,36 +7,33 @@ A **spec** is the self-contained contract that tells agents what to build. This 
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Creating a Spec
 
-Every WorkPilot AI build starts from a spec: before any code is written, the system turns your task description into a structured specification that the Planner, Coder, and QA agents will follow. You can create one from the desktop app by describing a task on the Kanban board, or from the CLI:
+Before any code is written, WorkPilot AI turns a plain-language task description into a **spec** — a structured, reviewable specification that the planner and coder agents build from. Specs can be created from the desktop app (describe a task on the Kanban board) or from the CLI:
 
 ```bash
 python runners/spec_runner.py --interactive
+# or
 python runners/spec_runner.py --task "Add user authentication with OAuth"
 ```
 
 ### Complexity tiers
 
-WorkPilot AI automatically assesses how much process a task needs, scaling the number of phases accordingly (you can also force a tier with `--complexity`):
+The spec runner assesses how much process a task needs and routes it through one of three phase sets:
 
-| Tier | Phases | When used |
-|------|--------|-----------|
-| **SIMPLE** | 3 | 1–2 files, single service, no integrations |
-| **STANDARD** | 6 | 3–10 files, 1–2 services, minimal integrations |
-| **COMPLEX** | 8 | 10+ files, multiple services, external integrations |
+| Tier | Phases | Typical scope |
+|------|--------|---------------|
+| **SIMPLE** | 4 (discovery, historical context, quick spec, validation) | 1–2 files, single service, no integrations |
+| **STANDARD** | 7–8 (discovery, historical context, requirements, context, spec writing, planning, validation, optional research) | 3–10 files, 1–2 services, light integrations |
+| **COMPLEX** | 9 (the standard set plus research and self-critique) | 10+ files, multiple services, external integrations |
 
-### What a spec contains
+A `--complexity` flag can force a tier (e.g. for a trivial UI fix), and `--continue` resumes a spec that was interrupted partway through. The historical-context phase draws on the shared memory vault and is skipped automatically when memory is disabled.
 
-A spec lives in its own directory (`.workpilot/specs/XXX-name/`) and accumulates the artifacts of each stage: `spec.md`, `requirements.json`, `context.json`, and later `implementation_plan.json`, `qa_report.md`, and `QA_FIX_REQUEST.md`. Requirements are traceable through `FR-###` identifiers, and anything ambiguous in the task description is flagged with `[NEEDS CLARIFICATION]` markers rather than guessed at.
+### What comes out of it
 
-If a spec session is interrupted, it can be resumed instead of restarted:
+Each spec lives in its own folder (`.workpilot/specs/XXX-name/`) containing the spec document, its requirements, gathered context, and — once planning runs — an implementation plan. Each requirement is tagged with a traceable `FR-###` identifier, which later gets linked to the files and tests that satisfy it.
 
-```bash
-python runners/spec_runner.py --continue 001-feature
-```
+### Approval before implementation
 
-### Review before building
-
-Once the spec is generated, it enters the **Spec Approval Workflow**: you review and approve the AI-generated specification before implementation begins, giving you a checkpoint to correct scope or requirements before the Planner breaks the work into subtasks and the autonomous pipeline starts.
+Specs are not built automatically the moment they're generated: the **Spec Approval Workflow** lets a human review the AI-generated specification — and the plan derived from it — before the coder agent starts implementing, so scope and intent are confirmed up front rather than caught during review.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -58,26 +58,24 @@ _Auto-generated from `apps/backend/prompts/` · 46 agents._
 <!-- AUTOGEN:AGENTS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-```markdown
-WorkPilot AI's autonomous pipeline — planner, coder, QA reviewer, QA fixer — is complemented by a set of specialized agents that handle narrower, well-defined responsibilities once the core build is underway. These agents are invoked where their expertise adds value without expanding the scope of the main pipeline.
+## Specialized Agents
+
+Beyond the core pipeline — **Planner**, **Coder**, and the **QA Reviewer / Fixer** pair — WorkPilot AI ships a set of specialized agents that handle narrower, recurring jobs around the main build. Each targets a specific need in the development lifecycle and runs independently of a given Kanban card's build:
 
 | Agent | Role |
 |-------|------|
 | **Planner** | Complexity assessment, phased subtask breakdown, dependency analysis |
-| **Coder** | Context-aware implementation, able to spawn parallel subagents |
-| **QA Reviewer / Fixer** | Validates acceptance criteria and automatically resolves identified issues |
-| **Test Generator** | Generates unit and integration tests, streaming the code live as it's written |
-| **Flaky Test Detective** | Runs the test suite (dotnet test, pytest, Vitest, Jest, Maven, Gradle, Go) multiple times and flags tests whose results change between runs; also reads existing JUnit XML and .NET TRX reports |
-| **Refactorer** | Performs safe refactoring with pattern detection and API migration support |
-| **Documenter** | Generates README files, API docs, and architecture documentation |
-| **Migration Agent** | Handles framework and library migrations, detecting breaking changes |
-| **Release Coordinator** | Orchestrates release readiness, changelog generation, and version bumps |
-| **Memory Manager** | Maintains the shared brain — a single Obsidian vault that every agent reads from and writes to across sessions |
+| **Coder** | Context-aware implementation with parallel subagent spawning |
+| **QA Reviewer / Fixer** | Acceptance criteria validation and automated issue resolution |
+| **Test Generator** | A studio with a target picker, a live four-step run, and tests written in real time — covers coverage gaps, unit tests per file, E2E scenarios, and TDD in 14 languages plus the project's own, picking the framework from each file's own stack manifest |
+| **Flaky Test Detective** | Reruns the test suite (dotnet test, pytest, Vitest, Jest, Maven, Gradle, Go) multiple times to flag tests whose result changes between runs, and also reads existing JUnit XML and .NET TRX reports |
+| **Refactorer** | Safe code refactoring with pattern detection and API migration |
+| **Documenter (Docs and drift)** | Measures documentation coverage per language, proposes doc comments in each language's own convention, and flags where docs no longer match the code — nothing is written without review |
+| **Migration Agent** | Detects the current framework/library stack, plans the migration, and creates a Kanban task that migrates it in an isolated worktree |
+| **Release Coordinator** _(experimental)_ | Orchestrates release readiness, changelog, and version bumps across every detected service and stack |
+| **Memory Manager** | The shared brain — one Obsidian vault that every agent reads and writes across sessions |
 
-Beneath this list sits a separate layer of **subagents**, sourced from a single registry (`apps/backend/subagents/`) rather than declared per agent. Each session receives a composed *roster*: phase defaults (e.g., the coder gets `code-reviewer`, `test-runner`, `architecture-analyst`), language overlays that inject stack-specific commands (such as .NET, Python, TypeScript, Java, Go, Rust), a mobile overlay adding `device-runner` and `store-readiness-auditor`, and caller-supplied agents — all capped at 7 per roster.
-
-How this roster reaches the model depends on the provider: Claude uses native SDK agent support; Copilot, OpenAI, Gemini, Ollama, Mistral, DeepSeek, Grok, and Windsurf emulate it via a `delegate` tool that spawns a child session with only the specialist's tools; CLI-based providers (Codex, OpenCode, Antigravity, pi) bring their own tools and receive no roster at all. Subagent output is always treated as untrusted data with bounded size.
-```
+These agents plug into the same multi-agent architecture as the core pipeline: a subagent registry in `apps/backend/subagents/` composes a per-session roster (phase defaults, language overlays, mobile overlay, caller-supplied agents), capped at seven subagents, and reaches the model on every provider — natively on Claude, emulated through a `delegate` tool and child session on other providers, or bypassed entirely for CLI-based agents that bring their own tools. Output from any subagent is treated as untrusted data, never as an instruction.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -13,33 +13,36 @@ Source: `docs/CLI-USAGE.md`
 <!-- AUTOGEN:NARRATIVE:START -->
 ## CLI Usage
 
-Alongside the desktop app, WorkPilot AI ships a Python CLI for headless operation, CI/CD integration, and terminal-only workflows, located under `apps/backend/`. The CLI follows the same pipeline as the desktop app — spec, planner, coder, QA reviewer, QA fixer, human review, merge — but every step is driven by explicit commands instead of the Kanban UI.
+For headless operation, CI/CD pipelines, or terminal-only workflows, WorkPilot AI's backend ships a full command-line path through the same pipeline the desktop app drives — spec creation, autonomous build, QA, review, and merge — all from `apps/backend/`.
 
-Setup requires Python 3.9+ and the Claude Code CLI (`pnpm install -g @anthropic-ai/claude-code`), with credentials configured in `.env-files/.env` using a token from `claude setup-token`.
-
-A typical session:
+### Typical flow
 
 ```bash
 cd apps/backend
-python runners/spec_runner.py --interactive   # create a spec
+python runners/spec_runner.py --interactive   # create a spec interactively
 python run.py --spec 001                      # run the autonomous build
-python run.py --spec 001 --review             # inspect the diff
+python run.py --spec 001 --qa                 # run QA validation
+python run.py --spec 001 --review             # review what changed
 python run.py --spec 001 --merge              # merge into your project
 ```
 
-Specs are auto-assessed for complexity, which determines how many phases the build runs:
+`run.py` requires Python 3.12+ and reads `.env-files/.env` at the repository root. For the Claude provider, sign in with the Claude Code CLI (`claude`, then `/login`) or generate a long-lived token with `claude setup-token`; other providers only need their own key or CLI.
 
-| Tier | Phases | When used |
-|------|--------|-----------|
-| **SIMPLE** | 3 | 1–2 files, single service, no integrations |
-| **STANDARD** | 6 | 3–10 files, 1–2 services, minimal integrations |
-| **COMPLEX** | 8 | 10+ files, multiple services, external integrations |
+### What the CLI covers
 
-Builds run in isolated Git worktrees (`.worktrees/workpilot-ai/`), so the main branch is never touched until you explicitly merge or discard. QA validation loops automatically between the QA Reviewer and QA Fixer within a budget tied to the QA phase's effort level, escalating to a human via `QA_ESCALATION.md` if an issue keeps recurring.
+| Area | Capability |
+|---|---|
+| **Specs** | Interactive or task-described spec creation, complexity tiers (SIMPLE/STANDARD/COMPLEX), resuming an interrupted spec |
+| **Builds** | List specs and status (`--list`), run a spec, cap iterations |
+| **QA** | Automatic reviewer/fixer loop with a per-effort pass budget, manual QA runs, status checks, human escalation on repeat issues |
+| **Workspace** | Each spec builds in its own isolated git worktree (`.workpilot/worktrees/tasks/<spec>/`); test there before merging or discarding |
+| **Steering** | Send a message into the next coder/QA-fixer session without pausing the task (`--steer`, `--steer-subtask`) |
+| **Interactive control** | Pause with `Ctrl+C`, or drop a `PAUSE` file and a `HUMAN_INPUT.md` for the next session to pick up |
+| **Validation** | `spec/validate_spec.py` checks a spec directory against its checkpoints |
 
-A running task can be steered without pausing it — either with `python run.py --spec 001 --steer "..."` (optionally scoped to one subtask with `--steer-subtask`), or by writing to `HUMAN_INPUT.md` in the spec directory. Interactive controls support pausing (`Ctrl+C` once) and immediate exit (`Ctrl+C` twice).
+Environment variables (provider selection, model/effort overrides, integrations, the shared memory vault) are set in `.env-files/.env` at the repo root or in the shell; a value already set in the environment is never overwritten by the file.
 
-The full reference, including environment variables and integration settings, lives in [docs/CLI-USAGE.md](docs/CLI-USAGE.md).
+The full reference, including every flag and variable, lives in [docs/CLI-USAGE.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/CLI-USAGE.md).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

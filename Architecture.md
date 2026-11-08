@@ -142,19 +142,25 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:MODULES:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-WorkPilot AI runs a backend/frontend split: a Python backend (`apps/backend/`) drives the agent pipeline and exposes a FastAPI server on `127.0.0.1:9000` plus a WebSocket on `:8765`, while the Electron + React desktop app (`apps/frontend/`) provides the UI across three isolated processes — main, preload, and renderer — connected only through typed IPC.
+## Architecture
 
-At the core sits a multi-agent pipeline: **Planner → Coder → QA Reviewer → QA Fixer**, followed by human review and merge. Each task runs in its own isolated git worktree, so the main branch is never touched directly; a semantic merge step reconciles worktrees back into the trunk. The task's **kind** (feature, bug fix, hotfix, investigation, run, refactoring, test, docs, spike) is classified without a model call and selects which declarative workflow (`workflows/<name>/workflow.yaml`) actually runs — a bug fix reproduces the issue first, an investigation produces a report with no code, and so on.
+WorkPilot AI runs a six-stage pipeline — **spec → planner → coder → QA reviewer → QA fixer → human review → merge** — with each task isolated in its own git worktree. The task's **kind** (feature, bug fix, hotfix, investigation, run, refactoring, upgrade, test, docs, spike), classified without a model call, selects which declarative workflow (`workflows/<name>/workflow.yaml`) actually runs: a bug fix reproduces the issue first, an investigation produces a report with no code, a run is reviewed as a procedure before Python executes it behind a command allowlist.
 
-Specialized subagents (code reviewer, test runner, architecture analyst, dependency tracer, security auditor, and others) are resolved from a single registry in `apps/backend/subagents/` rather than declared per agent, composed from phase defaults, language/mobile overlays, and caller-supplied agents, capped at seven per session. These reach the model natively on Claude, through an emulated delegation tool on other LLM providers, or not at all on CLI-based harnesses.
+**Specialized agents** handle each phase: Planner (complexity assessment, subtask breakdown), Coder (implementation, can spawn parallel subagents), QA Reviewer/Fixer (acceptance-criteria validation and automated fixes), plus supporting agents (Test Generator, Refactorer, Documenter, Migration Agent, Memory Manager).
 
-Supporting layers include an OS-level sandbox (bubblewrap/Seatbelt) around agent commands, a runtime verification phase that launches and drives the changed app to prove the task's goal, GenAI tracing via OTLP, and a shared memory system (an Obsidian vault) that agents read and write across sessions.
+| Layer | Location | Role |
+|---|---|---|
+| Backend | `apps/backend/` | Python agents, pipeline, FastAPI (`127.0.0.1:9000`), WebSocket (`:8765`) |
+| `core/` | `apps/backend/core/` | The single LLM client factory (`create_client()` / `create_agent_client()`) |
+| `foundation/` | `apps/backend/foundation/` | Lowest layer: platform, path safety, git — imports nothing else in the backend |
+| Subagents | `apps/backend/subagents/` | One registry; each session gets a roster composed from phase defaults, language/mobile overlays, and caller-supplied agents (capped at 7) |
+| Frontend | `apps/frontend/` | Electron + React + TypeScript, split into main / preload / renderer |
 
-| Layer | Responsibility |
-|---|---|
-| Backend (Python) | Agent pipeline, QA loop, workflows, worktree isolation, FastAPI/WebSocket server |
-| Frontend (Electron + React) | Kanban UI, IPC-mediated access to the system, mission control |
-| Subagent registry | Shared specialist roster resolved per session, bounded and provider-agnostic |
+Subagents reach the model differently per provider: **native** (Claude's SDK `Agent` tool), **emulated** (a `delegate` tool spawning a child session for Copilot, OpenAI, Gemini, Ollama, Mistral, DeepSeek, Grok, Windsurf), or **none** (CLIs like Codex, OpenCode, Antigravity, pi bring their own tools).
+
+Security follows a three-layer model: an **OS sandbox** (bubblewrap on Linux, Seatbelt on macOS) confines agent commands, **filesystem restrictions** keep writes inside the task's worktree, and a **dynamic command allowlist** only approves commands matching the detected project stack. Cross-process boundaries (renderer → main → backend → LLM → tools) are revalidated on the receiving side, never trusted from the caller.
+
+Cross-layer links are enforced by tests that read the source itself — IPC channel parity, backend import-cycle limits (reduced from 81 to 10 units via `foundation/` and the `agent_runtime` port), and one test row per UI view.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

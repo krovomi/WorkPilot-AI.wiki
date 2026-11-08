@@ -5,24 +5,32 @@
 The pipeline chains specialized agents: **Spec Creator → Planner → Coder → QA Reviewer → QA Fixer**. This page details each phase, the data they exchange, and tier-based phase counts.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Multi-Agent Pipeline
+The Multi-Agent Pipeline is WorkPilot AI's core build loop: a chain of specialized agents carries a task from a plain-language description to a reviewed pull request, without a person driving each step.
 
-Every build runs through a fixed sequence of specialized agents, coordinated end-to-end without manual intervention between phases: **spec → planner → coder → QA reviewer → QA fixer → human review → merge**. Each task executes inside an isolated git worktree, so the main branch stays untouched while agents work.
+## The pipeline
 
-| Phase | Agent | Responsibility |
+| Phase | Agent | What happens |
 |---|---|---|
-| Planning | **Planner** | Assesses complexity, breaks the task into subtasks, analyzes dependencies |
-| Implementation | **Coder** | Implements the plan, can spawn parallel subagents for context-aware work |
-| Validation | **QA Reviewer** | Checks the implementation against acceptance criteria |
-| Fixing | **QA Fixer** | Automatically resolves issues the reviewer flags |
+| Spec | — | The description is turned into a specification; complex features can route through a BMAD PRD step |
+| Plan | **Planner** | Assesses complexity and breaks the work into subtasks with dependencies |
+| Code | **Coder** | Implements the subtasks, able to spawn parallel subagents for scoped work |
+| Review | **QA Reviewer** | Checks the implementation against acceptance criteria |
+| Fix | **QA Fixer** | Automatically resolves issues the reviewer finds, looping until approved |
+| Review & Merge | — | Human review, then merge via semantic conflict resolution |
 
-The QA step runs as a loop: the Reviewer validates against acceptance criteria, and if issues are found, the Fixer applies corrections and the cycle repeats until the build is approved — all before a human ever looks at the diff.
+Each task runs in an isolated git worktree, so the main branch is never touched until a human approves the merge.
 
-Coder sessions can launch their own subagents (code reviewer, test runner, architecture analyst, and language- or stack-specific specialists) to parallelize and deepen the work within a single phase, up to a cap of 7 subagents per session. The whole pipeline supports up to 12 simultaneous agent terminals, so multiple tasks or subagents can run in parallel.
+## Adapting to the task
 
-Complexity drives how much of the pipeline runs: a **Simple** task completes in 3 phases, a **Standard** task in 6, and a **Complex** task in 8 — with the planner deciding the tier automatically based on files touched, services involved, and external integrations required.
+The pipeline isn't one-size-fits-all: the Kanban card's **kind** (`feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, `spike`…) selects a declarative workflow that changes what actually runs — a bug fix reproduces the issue before fixing it, an investigation produces a report with no code, a hotfix skips documentation preflight, and a refactoring is gated so no tests are touched.
 
-Once QA approves, the task moves to **human review** via a guided, PR-first flow with a Definition-of-Done checklist, before AI-powered semantic merge integrates the worktree back into the main branch.
+## Subagents
+
+Rather than each agent declaring its own helpers, specialized subagents (code reviewer, test runner, architecture analyst, dependency tracer, security auditor…) come from a single registry and are composed into a *roster* per phase, with language- and mobile-specific overlays layered in as needed, capped at 7 per session. This roster reaches the model differently depending on the provider: natively via the Claude Agent SDK's own subagent mechanism, emulated through a `delegate` tool and child sessions for other providers, or not at all for CLI-based agents that bring their own tools.
+
+## Guarantees
+
+Every agent is restricted to the tools declared for its type, on every provider, and runs under an OS sandbox (bubblewrap/Seatbelt) that confines writes to the task's worktree and filters network access. The pipeline can run up to 12 agent terminals in parallel for simultaneous builds, and progress is visible live on the Kanban board and in Mission Control.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

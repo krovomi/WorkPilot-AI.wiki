@@ -7,22 +7,24 @@ Upcoming features, in-flight work, and the long-term vision.
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Roadmap
 
-WorkPilot AI's Roadmap turns high-level product planning into a living, AI-assisted workspace rather than a static document. It is presented as a Kanban of features, and each feature carries the structure needed to actually plan a release:
+WorkPilot AI ships a dedicated **Roadmap** module for AI-assisted feature planning, laid out as a Kanban of features rather than a flat list. Each feature card carries a product vision statement, target audience, phased rollout, and a MoSCoW priority (Must/Should/Could/Won't).
 
-| Element | Purpose |
+| Capability | Detail |
 |---|---|
-| Product vision | Frames why a feature matters |
-| Target audience | Who the feature is for |
-| Phases | Breaks delivery into stages |
-| MoSCoW priorities | Must/Should/Could/Won't ranking |
-| Competitor analysis | Context against existing solutions |
-| Votes | Imported from Canny or GitHub |
+| Prioritization | MoSCoW classification per feature |
+| Phasing | Features organized into rollout phases |
+| Competitive input | Competitor analysis informs planning |
+| Voting | Votes imported from Canny or GitHub feed into prioritization |
+| Execution | A **Build** button turns any roadmap feature directly into a task |
 
-Any feature on the Roadmap can become an executable task with a single **Build** action, which hands it directly to the autonomous pipeline (planner → coder → QA reviewer → QA fixer) rather than leaving it as a planning artifact someone has to re-type later.
+The Roadmap is also exposed outside the desktop app through two integration paths:
 
-The Roadmap is not confined to the desktop app. In **Multi-User Server Mode**, it is one of the features shared live across a team's server project, alongside the Kanban board, Ideation, Insights, and other project views, with organizations kept isolated from one another. The **Mobile App** (iOS and Android) also reads the shared team server's roadmap, so planning stays visible outside the desktop. For AI coding assistants working from the terminal or an IDE, the **Board over MCP** integration (`workpilot-board`) exposes the roadmap — and Ideation's ideas — as readable MCP tools and resources, so tools like Claude Code, Codex, Cursor, or GitHub Copilot can consult planned work without opening the app; starting a build, approving a plan, and merging remain actions a person takes on the card itself.
+- **Board over MCP** — the `workpilot-board` MCP server lets AI coding tools (Claude Code, Codex, Gemini CLI, Copilot, Cursor, Windsurf, OpenCode, etc.) read the roadmap as an MCP resource alongside the Kanban board and Ideation's ideas, so an agent working from an editor can consult product priorities without leaving its session. In server mode, the same tools are reachable over HTTP with a personal access token.
+- **Mobile App** — in server mode, the iOS/Android client follows the shared roadmap alongside the dashboard, Insights, and ideas, so a team member can review planned features from their phone.
 
-In short, the Roadmap connects product strategy (vision, audience, prioritization, competitive context, and community votes) directly to the same multi-agent pipeline that implements everything else in WorkPilot AI.
+In **Multi-User Server Mode**, the roadmap is a shared, live feature for the whole team: it is served per `project_id`, kept isolated between organizations, and updates in real time for every member rather than living only on one person's machine.
+
+The Roadmap sits alongside **Ideation** (which scans the codebase for improvement ideas by type — security, performance, code quality, UI/UX, documentation) as one of WorkPilot's two feature-discovery surfaces, both of which funnel directly into the same Kanban build pipeline (planner → coder → QA reviewer → QA fixer).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Recent releases

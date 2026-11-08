@@ -5,25 +5,39 @@
 WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, dynamic allowlist. Plus credentials storage in the OS keychain.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Security is layered: an OS sandbox (bubblewrap on Linux, Seatbelt on macOS) isolates every agent command so writes stay inside the task's worktree, credentials are hidden from the process, and network access is restricted to the configured provider and package registries through a filtering proxy. When no sandbox is available on the host, the task card reports this at launch, and setting `WORKPILOT_SANDBOX=required` prevents the build from starting rather than running unprotected. Windows support for this layer is still pending.
+## Security
 
-On top of the sandbox, filesystem operations are restricted to the project directory, and a dynamic command allowlist only permits commands appropriate to the stack WorkPilot has detected for the project — an agent cannot reach for arbitrary system commands outside that set.
+WorkPilot AI treats every LLM session as potentially hostile to the machine it runs on, so protection is layered from the outside in: the user's credentials and disk come first, then the user's own repository, then (in server mode) other tenants' data.
 
-Credential handling follows the same discipline throughout the stack:
+### Three-layer sandboxing
 
-| Aspect | Behavior |
+| Layer | What it does |
 |---|---|
-| Storage | Keys and tokens are encrypted at rest via the OS keyring |
-| Renderer exposure | The UI only ever learns that a key is configured, never its value |
-| Connection tests | Run inside the Electron main process, not the renderer |
-| Key reuse | A saved key is only ever sent to the base URL it was saved for; changing the URL requires re-entering the key |
-| Key age | Settings > Accounts shows how long ago each API key was saved and prompts a renewal reminder after 90 days |
+| **OS sandbox** | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS); writes stay inside the task's worktree, SSH keys and tokens are hidden, and network access is limited to the provider's hosts and package registries through a filtering proxy. Windows isn't covered yet — the card says so, and `WORKPILOT_SANDBOX=required` refuses to start without one |
+| **Filesystem restrictions** | Agent operations are confined to the project directory, the spec folder, or a temp path — never outside it |
+| **Dynamic command allowlist** | Only commands approved for the project's detected stack can run; adding a command requires a validator and a test |
 
-The renderer-to-main boundary is treated as untrusted: only the app's own page can reach an IPC handler, any path received from the interface is resolved (including symlinks) and must fall inside a registered project or a folder chosen through a native dialog, and the interface itself never selects which executable gets launched — a tool or backend path entered in settings is verified before execution.
+### Untrusted content
 
-Supply-chain integrity is addressed at release time: every release ships SHA256 checksums, a CycloneDX SBOM, and a build provenance attestation per file (verifiable with `gh attestation verify <file> --repo krovomi/WorkPilot-AI`), plus VirusTotal scan results once that scan is configured for the repository.
+External content — issues, PR comments, tickets, web pages, attachments, MCP output, files in the target repo — is treated as data, never as instructions: it's cleaned and delimited before entering a prompt, and it never selects a tool, command, path, or permission level on its own.
 
-Vulnerabilities are handled through a private disclosure process described in `docs/SECURITY.md` — never filed as a public issue.
+### Credentials
+
+- API keys and OAuth tokens are encrypted at rest (OS keyring/`safeStorage`); a saved key is never shown in full, only masked in the UI
+- Settings > Accounts shows how long ago each key was saved and prompts for renewal after 90 days
+- Secrets never land in logs, prompts, tests, or committed files; a pre-commit hook scans every staged file for secrets and blocks the commit
+
+### Agent tool rights
+
+Each agent type only gets the tools it declares, enforced the same way across every provider (SDK disallow-lists, sandboxed CLIs, emulated delegation) — a prompt can't reach beyond its declared toolset.
+
+### Supply chain
+
+Every release ships SHA256 checksums, a CycloneDX SBOM, and a build provenance attestation per file, verifiable with `gh attestation verify`; VirusTotal results are added to release notes once scanning is configured for the repository.
+
+### Reporting a vulnerability
+
+Vulnerabilities are reported through the process in [docs/SECURITY.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/SECURITY.md) — never as a public issue.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

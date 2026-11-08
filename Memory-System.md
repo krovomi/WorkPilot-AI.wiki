@@ -7,37 +7,35 @@ WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowle
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Memory System
 
-WorkPilot AI treats agent memory as a single **shared brain** rather than per-session context. The system is built around one Obsidian vault plus a `graph.json` index, served to every agent over MCP so that insights persist across sessions instead of being discarded when a task ends.
+WorkPilot AI's memory is a single shared brain, not per-agent scratchpads: every specialized agent — Planner, Coder, QA Reviewer/Fixer, and the rest — reads from and writes to one persistent store that survives across sessions and across builds. It is implemented as an Obsidian vault paired with a `graph.json`, exposed over MCP so any agent in the pipeline can query or update it mid-task.
 
-### Components
+### How agents use it
 
-| Component | Role |
+| Layer | Purpose |
 |---|---|
-| **Memory Manager (agent)** | The shared brain: one Obsidian vault read and written by all agents |
-| **Obsidian vault + `graph.json`** | The storage layer — a single source of memory, not duplicated per agent |
-| **MCP server** | Serves the vault to agents so reads/writes are consistent across providers |
-| **Memory Search (`mem-search`)** | Three-layer progressive retrieval — an index costs roughly 100 tokens, with timelines and full records fetched only on demand |
-| **Context Management** | Builds task context with file-relevance ranking and dependency-graph analysis, working alongside memory |
+| Obsidian vault + `graph.json` | The durable record — insights, past decisions, and relationships between them |
+| MCP server | The interface agents use to read/write the vault during a session |
+| Three-layer progressive retrieval (Memory Search) | Avoids flooding context: a lightweight index (~100 tokens) is checked first, with timelines and full records fetched only when actually needed |
 
-### Behavior
+This progressive retrieval is what keeps the memory system cheap by default — agents aren't forced to pull full historical records just to check whether something relevant exists.
 
-- Agents **retain insights across sessions** — a build can draw on what previous builds learned about the codebase, rather than starting cold.
-- Retrieval is **progressive and cost-aware**: the system queries a cheap index first, and only pulls full historical records when the task actually needs them, keeping token usage down.
-- Memory is **configurable** via environment variables:
+### Where it plugs into the pipeline
 
-| Variable | Purpose |
-|---|---|
-| `BRAIN_ENABLED` | Set to `false` to turn memory off (on by default) |
-| `WORKPILOT_BRAIN_DIR` | Where the vault lives (default: `~/.workpilot/brain`) |
+During spec creation, the **historical context** phase consults the brain before writing requirements, so new specs can build on precedent from earlier builds in the same project. This phase is automatically skipped when memory is disabled.
 
-### Ecosystem integration
+### Interaction with other tools
 
-Other components read from the same brain rather than maintaining their own store:
-- **hermes-agent** and **pi** join the shared brain alongside native WorkPilot agents.
-- **Review Lessons**: review threads fixed through PR follow-up, or feedback from rejected plans, can become rule *candidates* — but these only enter the shared brain once a human adopts them, keeping unreviewed suggestions out of what agents trust.
-- **Session History** lets you browse and replay past agent sessions with full statistics, complementing the vault's longer-term memory.
+- **Skills System**: skills live separately under `.agents/skills/`, served provider-agnostically to the Kanban command bar and mirrored per harness (Claude Code, Copilot, Codex, Cursor, Gemini). hermes-agent and pi read skills from that same directory, and join the shared brain as regular participants — but a skill authored by hermes-agent arrives only as a *candidate* for human review, never auto-adopted into memory.
+- **pi**: joins the shared brain via `~/.pi/agent/mcp.json`, though project resources stay gated behind pi's own `/trust`, which WorkPilot never grants on pi's behalf.
 
-The design favors a single authoritative store (no second memory system) and deliberate, human-gated promotion of new "lessons" into shared knowledge, rather than automatic self-modification of agent memory.
+### Configuration
+
+| Variable | Default | Effect |
+|---|---|---|
+| `BRAIN_ENABLED` | on | Set to `false` to disable memory entirely |
+| `WORKPILOT_BRAIN_DIR` | `~/.workpilot/brain` | Where the vault is stored on disk |
+
+The **Memory Manager** agent is the one described as "the shared brain" itself — it's the component responsible for keeping the vault consistent as every other agent reads and writes to it.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

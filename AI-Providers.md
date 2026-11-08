@@ -20,28 +20,31 @@ WorkPilot AI is multi-provider by design. The table below is regenerated automat
 <!-- AUTOGEN:NARRATIVE:START -->
 ## AI Providers
 
-WorkPilot AI connects to a model provider at the account level and lets each task hot-swap its engine mid-run, with context replayed on the new provider. Supported providers:
+WorkPilot AI does not lock you into a single model vendor. Every build phase — planning, coding, QA — can run on the provider of your choice, and you can hot-swap provider, model, or reasoning effort mid-task; the next turn resumes with context replayed.
 
-| Provider | Auth | Notes |
-|---|---|---|
-| Anthropic Claude | OAuth (subscription) or API key | Native subagent support (`agents=` + `Agent` tool) |
-| OpenAI | OAuth (subscription) or API key | |
-| Google Gemini | API key | |
-| Grok / xAI | API key | |
-| Ollama | Local endpoint | |
-| Azure OpenAI | API key + endpoint | |
-| GitHub Copilot | OAuth (subscription) or API key | |
-| Custom endpoints | API key + base URL | Any OpenAI-compatible API (e.g. z.ai for GLM models) |
+### Supported providers
 
-**Multi-account switching.** You can register several profiles per provider; when one hits a rate limit, WorkPilot automatically switches to an available account.
+| Provider | Auth |
+|---|---|
+| Anthropic Claude | Claude Code sign-in (OAuth subscription), or an API profile (base URL + token) |
+| OpenAI | API key, or signed-in Codex CLI (`OPENAI_AUTH_MODE=codex-cli`) |
+| Google Gemini | API key, or Gemini CLI via the Agent Client Protocol |
+| Grok / xAI, Mistral, DeepSeek | API key |
+| GitHub Copilot | GitHub sign-in |
+| Windsurf | API key, or the installed Windsurf IDE's key |
+| Local models | Ollama, LM Studio, or llama.cpp — no key needed |
+| Agent CLIs | OpenCode, Antigravity, and [pi](https://pi.dev), each with their own sign-in |
 
-**Honest effort.** Each provider receives the effort level on its own scale (Claude, OpenAI/Codex, Gemini, Grok, DeepSeek, Mistral, Copilot, Ollama, pi, Antigravity). The effort picker and task log show what the model actually received, and a model that refuses the requested setting keeps running without it instead of failing the phase.
+The **CLI Tools** sidebar lists every agent CLI (Claude Code, Codex, Copilot, Gemini CLI, Hermes, OpenCode, Antigravity, pi) and installs or updates each in one click through the channel that owns your copy. Meta, AWS, and Cursor can be configured but have no agent client of their own yet — builds on those profiles run on Claude, and the task says so.
 
-**Subagent delegation.** How a session gets its specialist roster (code reviewer, test runner, architecture analyst, etc.) depends on the provider: Claude uses the SDK's native `Agent` tool; Copilot, OpenAI, Gemini, Ollama/LM Studio, Mistral, DeepSeek, Grok, and Windsurf emulate it through a `delegate` tool that spawns a scoped child session; CLI-based providers (Codex, OpenCode, Antigravity, pi) bring their own tools and receive no roster at all.
+### How providers are treated consistently
 
-**Credential handling.** A saved key or token is shown masked everywhere in the interface after it's entered, and connection tests run in the app's main process rather than the renderer. Changing a profile's base URL requires re-entering its key — a saved key is only ever sent to the URL it was originally saved for.
+- **Honest Effort** — each provider receives the effort level on its own scale; the picker and the task log show what the model actually gets, and a provider that refuses a setting just runs without it.
+- **Multi-account switching** — register several profiles per provider; WorkPilot automatically switches accounts when one hits a rate limit.
+- **Keys stay out of the interface** — once saved, a key shows up masked everywhere. Connection tests run in the app's main process, and changing a profile's base URL requires re-entering its key, since a saved key is only ever sent to the URL it was saved for.
+- **GenAI traces** — with one OTLP endpoint, every provider's sessions appear uniformly in Jaeger, Langfuse, or Phoenix (agent spans, model calls, token counts); no prompt or output ever leaves.
 
-**Observability.** Configuring a single OTLP endpoint gives every provider's sessions the same tracing shape (agent spans, model calls with token counts, tool calls) in tools like Jaeger, Langfuse, or Phoenix, without exposing prompts or outputs. A provider that doesn't report usage is marked "estimated" rather than counted as zero.
+What each provider can actually do — subagents, MCP, sandboxing, effort levels — is declared explicitly in `capabilities/providers.yaml`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

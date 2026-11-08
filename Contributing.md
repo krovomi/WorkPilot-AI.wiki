@@ -7,37 +7,31 @@ Development setup, commit conventions, PR rules (target = `develop`), i18n requi
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Contributing
 
-WorkPilot AI is open to contributions; the full process lives in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md), covering code style, testing requirements, and the PR workflow in detail. A few project-wide rules apply before any change ships.
+WorkPilot AI is open to contributions under AGPL-3.0: modifying and distributing the code, or running it as a service, requires keeping your changes open source under the same license. Commercial licensing is available for closed-source use cases.
 
-### Where to send a PR
+The full workflow — code style, testing requirements, and PR process — lives in [docs/CONTRIBUTING.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/CONTRIBUTING.md). A few conventions apply across the whole repository:
 
-Every pull request targets **`develop`**, never `main` — `main` is reserved for releases, merged only from `develop` → `main` (or, exceptionally, a `hotfix/*` branch) by maintainers. Branches are created from `develop` with a type prefix (`feature/`, `fix/`, `docs/`, `refactor/`, `test/`, `chore/`), and commits follow Conventional Commits (`type(scope)?: description`).
+| Area | Rule |
+|---|---|
+| Branches | Cut from `develop`, prefixed `feature/`, `fix/`, `docs/`, `refactor/`, `test/`, `chore/` |
+| Commits | Conventional Commits (`type(scope)?: description`) |
+| Pull requests | Always target `develop`, never `main` — `main` only receives the release PR |
+| One PR, one change | Each PR does one thing, and fills in the PR template (including the security section) |
+| User-visible changes | Add a fragment under `changelog.d/` instead of editing `CHANGELOG.md` directly |
+| Pinned tooling | ruff `0.15.7`, Biome `2.5.11`, pyright `1.1.408` — a different version produces a diff CI rejects |
 
-### Tooling versions
-
-Pinned tool versions are enforced in CI — a mismatched local version produces a diff CI will reject:
-
-| Tool | Version |
-|------|---------|
-| ruff | `0.15.7` |
-| Biome | `2.5.11` |
-| pyright | `1.1.408` |
-
-### Verifying before you push
+Before opening a PR, run the local checks:
 
 ```bash
-pnpm run install:all     # backend + frontend dependencies
-pytest tests/ -q         # backend tests, from the repo root
+pytest tests/ -q        # backend tests, from the repository root
 pnpm test                # frontend tests (Vitest)
 pnpm run lint            # Biome
-pnpm verify              # full local gate before pushing
+pnpm verify              # full local gate: lint, targeted pytest, typecheck, Vitest
 ```
 
-Git hooks (`.husky/`) run fast checks on commit and push; the full suite (pytest, typecheck, Vitest) runs in CI across Linux, Windows, and macOS. Hooks and CI checks are never weakened to get a green run — no skipped test, no `--no-verify`, no silently widened allowlist.
+Git hooks (`pre-commit`, `commit-msg`, `pre-push`) run a fast subset of these checks automatically and are not meant to be bypassed with `--no-verify` — fix the underlying issue instead. CI replays the full suite across Linux, Windows, and macOS on every pull request.
 
-### Reporting a vulnerability
-
-Security issues are never filed as public issues or PRs — see [docs/SECURITY.md](docs/SECURITY.md) for the private reporting process, and [docs/rules/security.md](docs/rules/security.md) for the security rules contributors and coding agents must follow.
+Security issues should never be filed as public GitHub issues; follow the disclosure process in [docs/SECURITY.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/SECURITY.md) instead. For general questions or ideas, use [GitHub Discussions](https://github.com/krovomi/WorkPilot-AI/discussions); for bugs and feature requests, use [GitHub Issues](https://github.com/krovomi/WorkPilot-AI/issues).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
