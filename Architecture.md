@@ -44,6 +44,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/dashboard` | [apps/backend/dashboard](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/dashboard) |
 | `backend/dependency_guard` | [apps/backend/dependency_guard](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/dependency_guard) |
 | `backend/doc_drift_detector` | [apps/backend/doc_drift_detector](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/doc_drift_detector) |
+| `backend/doc_languages` | [apps/backend/doc_languages](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/doc_languages) |
 | `backend/docintel` | [apps/backend/docintel](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/docintel) |
 | `backend/domain_agents` | [apps/backend/domain_agents](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/domain_agents) |
 | `backend/dotnet_upgrade` | [apps/backend/dotnet_upgrade](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/dotnet_upgrade) |
@@ -118,6 +119,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/subagents` | [apps/backend/subagents](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/subagents) |
 | `backend/system_status` | [apps/backend/system_status](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/system_status) |
 | `backend/task_logger` | [apps/backend/task_logger](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/task_logger) |
+| `backend/task_split` | [apps/backend/task_split](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/task_split) |
 | `backend/tasks` | [apps/backend/tasks](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/tasks) |
 | `backend/tech_debt` | [apps/backend/tech_debt](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/tech_debt) |
 | `backend/test_generation` | [apps/backend/test_generation](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/test_generation) |
