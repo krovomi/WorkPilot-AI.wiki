@@ -2,13 +2,15 @@
 
 **WorkPilot AI** is an autonomous multi-agent coding framework that **plans, builds, and validates** software for you. Describe a goal — WorkPilot AI handles analysis, breakdown, implementation, testing, review and merge.
 
-![WorkPilot AI Kanban Board](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
+![WorkPilot AI Kanban Board](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban.png)
 
 ---
 
-## 🆕 What's new in 1.3.4 / Nouveautés de la 1.3.4
+## 🆕 What's new in 1.4.0 / Nouveautés de la 1.4.0
 
-A team server where every feature is shared, an iOS and Android app, and the agent you can steer: guide a running task, point an element of its preview, review its diff subtask by subtask, stack a task on its prerequisite. New hard gates after QA (invented packages, tests that do not bite, formal proofs), a per-stack worktree recipe, Agent Trace attribution, a proof video and a comparison with the base branch, MCP tool pinning, the Kanban reachable from other AI apps over MCP, and a global voice assistant. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
+One UI charter for every module and every Settings page, taken from Visual to Code. A task too big for one small PR now splits itself into parts with one colour and one mark per group, and the parts move on by themselves as their PRs are merged. Visual to Code checks the coherence of the whole architecture, Import Design and the test generation studio are rebuilt, the analyses work on every stack (.NET, Java, Go, Rust, PHP, Ruby, Dart, Swift…), and every agent CLI installs and updates in one click. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
+
+Une seule charte UI pour tous les modules et les paramètres, et les grosses tâches se découpent toutes seules en petites PR.
 
 ---
 

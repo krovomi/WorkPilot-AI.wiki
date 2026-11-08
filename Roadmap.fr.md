@@ -20,7 +20,41 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.3.4 — Stable actuelle (7 novembre 2026)
+### v1.4.0 — Stable actuelle (8 novembre 2026)
+
+*Une seule charte UI, et les grosses tâches se découpent toutes seules en petites PR.* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+**Une seule charte UI**
+- Tous les modules (Espace de travail, Agents, Développement, Explorer, Git, Planification, Boîte à
+  outils) et toutes les pages de paramètres dans le style de « Visuel vers Code » : en-tête à kicker,
+  onglets en pastilles avec compteurs, cartes à rail coloré, un seul bouton principal dans une barre
+  de commande en bas ; paramètres traduits et groupés par thème coloré
+
+**Les grosses tâches se découpent en petites PR**
+- Après la planification, une tâche au-delà du plafond de son type (100 lignes à relire pour un
+  correctif urgent, 200 pour un bug ou une montée de version, 300 pour un refactoring, 400 pour une
+  feature, des tests ou de la doc) devient des cartes « Partie k/N », une PR chacune
+- Les parties indépendantes avancent en parallèle, les dépendantes s'empilent ; une partie fusionnée
+  (GitHub, GitLab, Azure DevOps) fait avancer la suivante
+- Une couleur, une marque et une étiquette `groupe/<id>` par groupe, sur le Kanban, le téléphone et la forge
+
+**Modules refaits**
+- **Visuel vers Code** vérifie toute l'architecture : liens attendus ou refusés avec leur raison,
+  relations par paire de stacks, technologies incompatibles, panneau « Points d'attention »
+- **Import Design** : 15 stacks détectées, six étapes en direct, fichiers relus écrits dans le projet
+- **Studio de génération de tests** : gaps de couverture, unitaires, E2E et TDD en 14 langages
+- **Docs et dérive** : couverture par langage, commentaires de doc dans la convention de chaque langage
+
+**Toutes les stacks** : revue de code et refactoring, tests de régression, catalogues i18n, train de
+release, snapshots d'environnement et générateur de pipeline pour .NET, Java, Kotlin, Go, Rust, PHP,
+Ruby, Dart/Flutter, Swift, Elixir et d'autres.
+
+**Et aussi** : l'encart « Plateformes mobiles » s'adapte au projet ; mise à jour en un clic de
+OpenCode, Antigravity, pi, Gemini CLI et Hermes ; environnement Python reconstruit quand son
+interpréteur a disparu ; Sentinelle de dépendances et Migration de code honnêtes.
+
+### v1.3.4 — 7 novembre 2026
 
 *L'équipe partage tout, et l'agent se guide pendant qu'il travaille.* Détail dans le
 [CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).

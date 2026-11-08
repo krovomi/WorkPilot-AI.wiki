@@ -201,17 +201,23 @@ S'appuie sur **chrome-devtools-mcp** (29 outils).
 
 L'agent connaît les **breaking changes** documentés et les applique par phases avec tests.
 
+Depuis la 1.4.0, la page analyse le projet, montre la stack source détectée et le plan, puis crée
+une tâche Kanban qui fait la migration dans un worktree isolé : plus de migration annoncée « en file
+d'attente » qui ne s'exécutait jamais.
+
 ---
 
-## 🎨 Design-to-Code
+## 🎨 Import Design (refait en 1.4.0)
 
-Transformez une **capture d'écran ou un mockup** en code :
-- IA multimodale analyse l'image
-- Génère du JSX/TSX idiomatique
-- Applique le framework CSS de votre projet (Tailwind, CSS Modules…)
-- Décomposition en sous-composants réutilisables
-
-Parfait pour démarrer depuis un design Figma ou un mockup papier.
+Transformez une **capture d'écran, un export Figma, un wireframe ou une photo de tableau** en
+composants de la stack du projet, détectée dans ses manifestes : React, Next.js, Vue, Nuxt, Angular,
+Svelte, Blazor, HTML + CSS, React Native, Flutter, SwiftUI, Jetpack Compose, .NET MAUI, WPF / WinUI
+ou Avalonia.
+- Six étapes visibles en direct : vision, design tokens, spec, code, tests visuels, écriture
+- Les zones reconnues sont dessinées sur l'image ; la vision passe par l'abonnement Claude quand
+  aucune clé n'est configurée
+- Rien n'est écrit dans le projet avant votre relecture ; les fichiers relus s'écrivent en un clic
+- Un résultat d'exemple, sans réponse de l'IA, est signalé comme tel
 
 ---
 
@@ -225,6 +231,15 @@ Dessinez une **architecture** en graphe de nœuds, puis faites-la construire :
 - Huit thèmes de canvas, et chaque couleur réglable à la main
 - Toutes les stacks, dont un bloc « Application mobile » (Flutter, React Native, Swift, Kotlin,
   .NET MAUI, Ionic), Nuxt, Tauri, FastAPI, Quarkus, Ktor, Laravel, Symfony, Ruby on Rails
+
+**Cohérence de toute l'architecture (1.4.0)** :
+- La relation d'une connexion se choisit dans une liste adaptée aux deux blocs et à leurs stacks
+  (gRPC, SignalR, MassTransit, EF Core, AMQP, FCM / APNs…) ou se saisit librement
+- Chaque paire de blocs est un lien attendu, ou refusée avec sa raison et le bloc à intercaler ;
+  une flèche à l'envers se retourne d'un clic, « Relier quand même » reste possible
+- Les technologies incompatibles sont signalées (Celery sur Kafka, PostgreSQL dans une app mobile…)
+- Le panneau « Points d'attention » relève les défauts de tout le schéma (base partagée entre
+  microservices, cycles, blocs isolés…), et la barre d'état dit si l'architecture est cohérente
 
 ---
 
@@ -452,6 +467,48 @@ les procédures le rappellent et visent .NET 10 (LTS) par défaut. Les commandes
 `/migrate-dotnet8-to-dotnet9`, `/migrate-dotnet9-to-dotnet10` et `/migrate-dotnet10-to-dotnet11`
 n'apparaissent que dans les projets concernés ; les projets WPF, WinUI, MAUI et à
 `Directory.Build.props` sont reconnus.
+
+---
+
+## ✂️ Découpage automatique en petites PR (1.4.0)
+
+Une tâche trop grosse pour une PR qu'on relit sans fatigue se découpe d'elle-même :
+- Après la planification, le plan est mesuré en **lignes à relire** (code en entier, tests et doc
+  pour moitié, fichiers générés et lockfiles pour rien) et comparé au plafond de son type :
+  100 pour un correctif urgent, 200 pour un bug ou une montée de version, 300 pour un refactoring,
+  400 pour une feature, des tests ou de la doc ; les investigations, spikes et runs ne sont jamais
+  découpés. Plafonds réglables dans les paramètres du projet et sur chaque tâche
+- La tâche devient des cartes « Partie k/N », une PR chacune. Les parties indépendantes démarrent
+  en parallèle ; une partie dépendante démarre dès que celle dont elle dépend a passé la QA,
+  empilée sur sa branche
+- Quand la PR d'une partie est fusionnée (GitHub, GitLab ou Azure DevOps), la partie passe en
+  terminé, les parties empilées dessus sont rebasées sur la branche de base et leur PR reciblée,
+  puis la suivante démarre
+- Après la QA, la carte mesure son diff réel et affiche « 620 / 400 lignes » quand il dépasse
+- Une couleur et une marque écrite par groupe, sur le Kanban, l'app mobile et la forge : titre
+  `[Recherche 2/4] API`, étiquette `groupe/<id>` dans la couleur du groupe, section « Groupe de PR »
+  qui dit quelle partie relire d'abord. Un clic sur la marque n'affiche que le groupe
+
+Détail : [`docs/architecture/task-split.md`](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/task-split.md).
+
+---
+
+## 🧰 Des outils pour toutes les stacks (1.4.0)
+
+- **Revue de code et refactoring** : code smells et règles de revue pour .NET, Java, Kotlin, Scala,
+  Go, Rust, Swift, PHP, Ruby, Dart, C/C++, TypeScript et Python
+- **Gardien de régression** : le test s'écrit dans le framework de la stack (pytest, Jest, Vitest,
+  JUnit 5, xUnit, NUnit, Go, cargo, PHPUnit, RSpec, Dart, XCTest…)
+- **Analyse i18n** : catalogues RESX, ARB, XLIFF, Android, iOS, gettext, Java, Rails et Laravel
+- **Train de release** et **snapshots d'environnement** : services et chaînes d'outils .NET, Java,
+  Kotlin, Go, Rust, Dart/Flutter, PHP, Ruby, Elixir, Swift, en plus de npm et Python
+- **Générateur de pipeline** : GitHub Actions, GitLab CI, Azure Pipelines, Bitbucket et CircleCI
+- **Studio de génération de tests** : gaps, unitaires, E2E et TDD en 14 langages, framework lu dans
+  les manifestes du langage du fichier
+- **Docs et dérive** : couverture par langage, commentaires de doc dans la convention de chaque
+  langage (XML doc, KDoc, rustdoc, godoc, Swift, JSDoc, docstring…)
+- **Outils CLI** : installation et mise à jour en un clic de Claude Code, Codex, Copilot, Gemini
+  CLI, Hermes, OpenCode, Antigravity et pi
 
 ---
 

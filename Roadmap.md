@@ -27,7 +27,20 @@ In short, the Roadmap connects product strategy (vision, audience, prioritizatio
 
 ## Recent releases
 
-### v1.3.4 — current stable (November 7, 2026)
+### v1.4.0 — current stable (November 8, 2026)
+
+- **One UI charter**: every module (Workspace, Agents, Development, Explore, Git, Planning, Toolbox) and every Settings page in the Visual to Code style: kicker header, pill tabs with counters, cards with a coloured rail, one primary button in a bottom command bar; Settings translated and grouped by coloured theme
+- **Automatic split into small PRs**: after planning, a task over the review ceiling of its kind (100 lines for a hotfix, 200 for a bug fix or an upgrade, 300 for a refactoring, 400 for a feature, tests or docs) becomes "Part k/N" cards, one PR each; independent parts run in parallel, dependent ones stack; a merged part moves the next one on (GitHub, GitLab, Azure DevOps); one colour, mark and `groupe/<id>` label per group, on the board, the phone and the forge
+- **Visual to Code** checks the whole architecture: expected or refused links with their reason, a relation list per pair of stacks, incompatible technologies, a "Points to watch" panel
+- **Import Design** rebuilt: 15 stacks detected, six live steps, reviewed files written into the project in one click
+- **Test generation studio**: coverage gaps, unit, E2E and TDD in 14 languages, framework read from the file's own stack
+- **Docs and drift** rebuilt: coverage per language, doc comments in each language's convention, drift by severity
+- **Every stack**: code review and refactoring smells, regression tests, i18n catalogues, release train, environment snapshots and pipeline generator for .NET, Java, Kotlin, Go, Rust, PHP, Ruby, Dart/Flutter, Swift, Elixir and more
+- **Mobile platforms box** that names the project's framework, or offers setup tasks on a project without an app
+- **CLI Tools**: one-click update for OpenCode, Antigravity, pi, Gemini CLI and Hermes too
+- **Fixes**: Python environment rebuilt when its interpreter is gone, analyses no longer blocked before the first task, honest Dependency Sentinel and Code Migration
+
+### v1.3.4 — November 7, 2026
 
 - **Team server, every feature shared**: board, roadmap, ideation, insights, context, changelog, analyses, GitHub and GitLab views, AI reviews and automations, live for everyone; organisations isolated, roles, groups and admins; each run sees only its own project
 - **Mobile app** (iOS, Android) for the team server: board, cards, runs, plan approval from a notification, dashboard, insights, roadmap, GitHub and GitLab, admin

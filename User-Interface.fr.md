@@ -32,22 +32,31 @@ commandes ou une notification s'ouvre dans son hub, sur son onglet. Sur un serve
 l'[app mobile](Advanced-Features.fr#-app-mobile-ios-et-android) suit le même Kanban depuis
 iPhone et Android.
 
+Depuis la 1.4.0, tous les modules et toutes les pages de paramètres partagent **une seule charte UI**, reprise de « Visuel vers Code » : un en-tête avec son groupe en kicker, des onglets en pastilles avec compteurs, des cartes à rail coloré, une barre de commande en bas avec un seul bouton principal, dans tous les thèmes et les deux langues.
+
 ---
 
 ## 📋 Kanban Board
 
-![Kanban](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
+![Kanban](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban.png)
 
 ### Colonnes types
 
 | Colonne | Rôle |
 |---------|------|
-| **Backlog** | Tâches créées mais pas encore lancées |
-| **Spec Review** | Spécifications IA en attente d'approbation humaine |
-| **In Progress** | Pipeline multi-agents en cours |
-| **Human Review** | Résultats prêts pour revue manuelle |
-| **AI Review** | Passage par un agent de revue indépendant |
-| **Done** | Fusionné ou PR créée |
+| **Planification** | Tâches créées, spec et plan en cours d'écriture ou en attente d'approbation |
+| **File d'attente** | Prêtes à démarrer, en attente d'un agent libre |
+| **En cours** | Pipeline multi-agents en cours |
+| **Revue IA** | QA et passe de revue indépendante |
+| **Revue humaine** | Résultats prêts pour votre revue |
+| **Terminé** | Fusionné ou PR créée |
+| **Build rouge** | Visible quand la CI du projet a tourné sur une branche de tâche : un run rouge y déplace la carte et lance une réparation automatique, jusqu'à trois fois |
+
+### Tâches découpées
+
+Une tâche trop grosse pour une petite PR se découpe d'elle-même après la planification en cartes « Partie k/N » (voir [Fonctionnalités avancées](Advanced-Features.fr)). Les parties d'une même tâche partagent une couleur et une marque écrite ; un clic sur la marque n'affiche que ce groupe, et la pastille de la barre d'outils réaffiche tout.
+
+![Détail d'une tâche](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-detail.png)
 
 ### Actions disponibles sur une carte
 
@@ -101,6 +110,8 @@ Chat IA dédié à l'**exploration de votre code**.
 - Historique de conversation persistant
 - Filtres par dossier / langage / date
 
+![Insights](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/insights.png)
+
 Exemples de questions :
 - « Où est gérée l'authentification ? »
 - « Quels endpoints utilisent le service Redis ? »
@@ -122,17 +133,37 @@ Découverte **proactive** d'améliorations potentielles dans votre code :
 
 Chaque suggestion peut être **convertie en tâche** d'un clic.
 
+![Ideation](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/ideation.png)
+
 ---
 
 ## 🗺 Roadmap
 
-![Roadmap](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-roadmap.png)
+![Roadmap](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/roadmap.png)
 
 Planification de fonctionnalités assistée par IA :
 - Analyse de votre produit et de la concurrence
 - Propositions de nouvelles features avec priorisation
 - Découpage en phases
 - Export en GitHub Milestones / Linear / Jira
+
+---
+
+## 🧩 Visuel vers Code
+
+Dessinez l'architecture en graphe de blocs, puis générez le projet. Chaque bloc porte sa stack, chaque connexion une relation choisie dans une liste adaptée aux deux blocs (gRPC, SignalR, MassTransit, EF Core, AMQP…) et une phrase qui l'explique ; une paire refusée dit pourquoi et quel bloc intercaler, et la barre d'état dit si tout le schéma est cohérent. L'onglet **Import Design** transforme une capture ou un export Figma en composants de la stack du projet, en six étapes visibles.
+
+![Visuel vers Code](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/visual-to-code.png)
+
+![Import Design](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/import-design.png)
+
+---
+
+## 🧪 Studio de génération de tests
+
+Choisissez un fichier et un mode (gaps de couverture, unitaires, E2E, TDD) : les quatre étapes du run s'allument au centre et les tests s'écrivent en direct à droite, dans le framework de la stack du fichier.
+
+![Studio de génération de tests](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/test-generation.png)
 
 ---
 
@@ -180,7 +211,9 @@ Tableau de bord de **consommation et coût** :
 
 ## ⚙️ Settings
 
-Les paramètres sont découpés en sections :
+![Paramètres](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/settings.png)
+
+Les paramètres sont groupés par thème (projet, intégrations et connexions, interface et apparence, système et maintenance…), chaque groupe avec sa couleur ; chaque page s'ouvre sur son groupe, son titre et sa description.
 
 | Section | Contenu |
 |---------|---------|

@@ -27,22 +27,31 @@ refactoring, arena): no view is removed, and a view opened from the command pale
 notification opens in its hub, on its tab. On a team server, the iOS and Android app follows the
 same Kanban from your phone.
 
+Since 1.4.0, every module and every Settings page share **one UI charter**, taken from Visual to Code: a header with its group as kicker, pill tabs with counters, cards with a coloured rail, a command bar at the bottom with a single primary button, in every theme and both languages.
+
 ---
 
 ## 📋 Kanban Board
 
-![Kanban](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-Kanban.png)
+![Kanban](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban.png)
 
 ### Typical columns
 
 | Column | Role |
 |--------|------|
-| **Backlog** | Tasks created but not yet started |
-| **Spec Review** | AI-generated specs awaiting human approval |
+| **Planning** | Tasks created, spec and plan being written or awaiting approval |
+| **Queue** | Ready to start, waiting for a free agent slot |
 | **In Progress** | Multi-agent pipeline running |
-| **Human Review** | Results ready for manual review |
-| **AI Review** | Pass through an independent review agent |
+| **AI Review** | QA and the independent review pass |
+| **Human Review** | Results ready for your review |
 | **Done** | Merged or PR created |
+| **Red Build** | Shown when the project's CI has run on a task branch: a red run moves the card here and starts an automatic repair, up to three times |
+
+### Split tasks
+
+A task too big for one small PR splits itself after planning into « Part k/N » cards (see [Advanced features](Advanced-Features)). The parts of one task share a colour and a written mark; a click on the mark shows only that group, and the toolbar chip shows everything again.
+
+![Task detail](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-detail.png)
 
 ### Actions available on a card
 
@@ -96,6 +105,8 @@ AI chat dedicated to **exploring your code**.
 - Persistent conversation history
 - Filters by folder / language / date
 
+![Insights](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/insights.png)
+
 Example questions:
 - "Where is authentication handled?"
 - "Which endpoints use the Redis service?"
@@ -117,17 +128,37 @@ Example questions:
 
 Each suggestion can be **converted to a task** in one click.
 
+![Ideation](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/ideation.png)
+
 ---
 
 ## 🗺 Roadmap
 
-![Roadmap](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/WorkPilot-AI-roadmap.png)
+![Roadmap](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/roadmap.png)
 
 AI-assisted feature planning:
 - Product and competitor analysis
 - Proposals for new prioritized features
 - Phased breakdown
 - Export as GitHub Milestones / Linear / Jira
+
+---
+
+## 🧩 Visual to Code
+
+Draw the architecture as a node graph, then generate the project. Each block carries its stack, each connection a relation picked from a list fitted to the two blocks (gRPC, SignalR, MassTransit, EF Core, AMQP…) and a sentence that explains it; a refused pair says why and which block to put between them, and the status bar says whether the whole diagram is coherent. The **Design Import** tab turns a screenshot or a Figma export into components of the project's stack, in six visible steps.
+
+![Visual to Code](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/visual-to-code.png)
+
+![Design Import](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/import-design.png)
+
+---
+
+## 🧪 Test Generation Studio
+
+Pick a file and a mode (coverage gaps, unit, E2E, TDD): the four steps of the run light up in the middle and the tests are written live on the right, in the framework of the file's own stack.
+
+![Test generation studio](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/test-generation.png)
 
 ---
 
@@ -175,7 +206,9 @@ Auto-generates **release notes** from completed tasks over a given period.
 
 ## ⚙️ Settings
 
-Settings are split into sections:
+![Settings](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/settings.png)
+
+Settings are grouped by theme (project, integrations and connections, interface and appearance, system and maintenance…), each group with its colour; every page opens on its group, title and description.
 
 | Section | Contents |
 |---------|----------|
