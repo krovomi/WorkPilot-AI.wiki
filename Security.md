@@ -7,37 +7,21 @@ WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, d
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Security
 
-WorkPilot AI treats every LLM session as potentially hostile to the machine it runs on, so protection is layered from the outside in: the user's credentials and disk come first, then the user's own repository, then (in server mode) other tenants' data.
+WorkPilot AI treats every task as code that an LLM writes and runs on the user's machine, so security is built around three protected assets, in order: the user's machine and credentials, the git repository the task touches, and — in team server mode — the isolation between tenants.
 
-### Three-layer sandboxing
+**Execution sandboxing.** Agent commands run confined by the OS: bubblewrap on Linux, Seatbelt on macOS. Windows isn't covered yet, and the Kanban card for a task flags it explicitly when it runs without a sandbox. Filesystem operations are restricted to the project directory, and a dynamic command allowlist permits only the commands relevant to the detected tech stack — nothing else is runnable.
 
-| Layer | What it does |
+**Credentials.** API keys and tokens are never stored in plain text: they're encrypted at rest using the OS keyring. The Accounts settings page shows how long ago each key was saved and prompts for renewal after 90 days.
+
+**Review and provenance.** Any code an agent generates lands on an isolated branch and reaches the user's project only through a reviewed pull request — never a direct write to the working branch. Each release ships with:
+
+| Artifact | Purpose |
 |---|---|
-| **OS sandbox** | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS); writes stay inside the task's worktree, SSH keys and tokens are hidden, and network access is limited to the provider's hosts and package registries through a filtering proxy. Windows isn't covered yet — the card says so, and `WORKPILOT_SANDBOX=required` refuses to start without one |
-| **Filesystem restrictions** | Agent operations are confined to the project directory, the spec folder, or a temp path — never outside it |
-| **Dynamic command allowlist** | Only commands approved for the project's detected stack can run; adding a command requires a validator and a test |
+| SHA256 checksums | Verify download integrity |
+| CycloneDX SBOM | Inventory of included packages |
+| Build provenance attestation | Verifiable build origin per file (`gh attestation verify`) |
 
-### Untrusted content
-
-External content — issues, PR comments, tickets, web pages, attachments, MCP output, files in the target repo — is treated as data, never as instructions: it's cleaned and delimited before entering a prompt, and it never selects a tool, command, path, or permission level on its own.
-
-### Credentials
-
-- API keys and OAuth tokens are encrypted at rest (OS keyring/`safeStorage`); a saved key is never shown in full, only masked in the UI
-- Settings > Accounts shows how long ago each key was saved and prompts for renewal after 90 days
-- Secrets never land in logs, prompts, tests, or committed files; a pre-commit hook scans every staged file for secrets and blocks the commit
-
-### Agent tool rights
-
-Each agent type only gets the tools it declares, enforced the same way across every provider (SDK disallow-lists, sandboxed CLIs, emulated delegation) — a prompt can't reach beyond its declared toolset.
-
-### Supply chain
-
-Every release ships SHA256 checksums, a CycloneDX SBOM, and a build provenance attestation per file, verifiable with `gh attestation verify`; VirusTotal results are added to release notes once scanning is configured for the repository.
-
-### Reporting a vulnerability
-
-Vulnerabilities are reported through the process in [docs/SECURITY.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/SECURITY.md) — never as a public issue.
+**Reporting.** Vulnerabilities must be reported privately through the process in `docs/SECURITY.md` — never as a public issue. The detailed rules that contributors and coding agents themselves must follow are maintained in `docs/rules/security.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

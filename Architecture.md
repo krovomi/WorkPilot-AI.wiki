@@ -144,23 +144,32 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Architecture
 
-WorkPilot AI runs a six-stage pipeline — **spec → planner → coder → QA reviewer → QA fixer → human review → merge** — with each task isolated in its own git worktree. The task's **kind** (feature, bug fix, hotfix, investigation, run, refactoring, upgrade, test, docs, spike), classified without a model call, selects which declarative workflow (`workflows/<name>/workflow.yaml`) actually runs: a bug fix reproduces the issue first, an investigation produces a report with no code, a run is reviewed as a procedure before Python executes it behind a command allowlist.
+WorkPilot AI is built from three cooperating parts around a shared engine.
 
-**Specialized agents** handle each phase: Planner (complexity assessment, subtask breakdown), Coder (implementation, can spawn parallel subagents), QA Reviewer/Fixer (acceptance-criteria validation and automated fixes), plus supporting agents (Test Generator, Refactorer, Documenter, Migration Agent, Memory Manager).
+| Component | Role |
+|---|---|
+| `apps/backend/` | Python agents, specs, QA, local API (`127.0.0.1:9000`, WebSocket `:8765`), server mode |
+| `apps/frontend/` | Electron desktop app (React + TypeScript) |
+| `apps/mobile/` | iOS and Android app (Expo), client of server mode |
 
-| Layer | Location | Role |
-|---|---|---|
-| Backend | `apps/backend/` | Python agents, pipeline, FastAPI (`127.0.0.1:9000`), WebSocket (`:8765`) |
-| `core/` | `apps/backend/core/` | The single LLM client factory (`create_client()` / `create_agent_client()`) |
-| `foundation/` | `apps/backend/foundation/` | Lowest layer: platform, path safety, git — imports nothing else in the backend |
-| Subagents | `apps/backend/subagents/` | One registry; each session gets a roster composed from phase defaults, language/mobile overlays, and caller-supplied agents (capped at 7) |
-| Frontend | `apps/frontend/` | Electron + React + TypeScript, split into main / preload / renderer |
+On your machine, the desktop app and the Python engine operate on your own git repository. Every task runs in its own git **worktree**, so the main branch stays untouched until a human reviews and merges the result; the worktree is removed once the task's pull request is merged. The Python engine is the single path to AI providers — Anthropic Claude, OpenAI, Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, Windsurf, local models (Ollama, LM Studio, llama.cpp), and agent CLIs (Codex, OpenCode, Antigravity, pi, Hermes). It also talks to forges and trackers (GitHub, GitLab, Azure DevOps, Jira, Linear) and to other AI clients over MCP.
 
-Subagents reach the model differently per provider: **native** (Claude's SDK `Agent` tool), **emulated** (a `delegate` tool spawning a child session for Copilot, OpenAI, Gemini, Ollama, Mistral, DeepSeek, Grok, Windsurf), or **none** (CLIs like Codex, OpenCode, Antigravity, pi bring their own tools).
+An optional **team server** extends this to a shared setting: it exposes the Kanban board and other live features to the mobile app and to multiple team members, with organizations, roles, and per-project isolation.
 
-Security follows a three-layer model: an **OS sandbox** (bubblewrap on Linux, Seatbelt on macOS) confines agent commands, **filesystem restrictions** keep writes inside the task's worktree, and a **dynamic command allowlist** only approves commands matching the detected project stack. Cross-process boundaries (renderer → main → backend → LLM → tools) are revalidated on the receiving side, never trusted from the caller.
+Supporting folders round out the system:
 
-Cross-layer links are enforced by tests that read the source itself — IPC channel parity, backend import-cycle limits (reduced from 81 to 10 units via `foundation/` and the `agent_runtime` port), and one test row per UI view.
+| Folder | What it holds |
+|---|---|
+| `src/` | Shared Python connectors (Jira, Azure DevOps…) |
+| `capabilities/` | What each AI provider and harness can do |
+| `config/` | Provider list shown in Settings |
+| `workflows/` | One declarative workflow per task kind |
+| `skills/` | Skill packs consumed by agents |
+| `deploy/` | Server image and docker-compose |
+| `docs/` | Rules, design rationale, guides |
+| `tests/` | Backend tests (frontend tests live beside their code) |
+
+The backend can also be driven headlessly from the command line (`spec_runner.py`, `run.py`) for CI or server-only setups, without the desktop UI.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

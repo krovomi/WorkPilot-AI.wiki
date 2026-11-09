@@ -5,25 +5,33 @@
 Mission Control, Arena Mode, Self-Healing, Voice Control, Batch Review Wizard, Multi-repo orchestration.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Advanced Features
+Beyond the core plan → code → QA → review pipeline, WorkPilot AI offers a set of advanced capabilities for teams that need more control, more proof, or more scale.
 
-WorkPilot AI goes well beyond a simple plan-code-review loop. Several features let the pipeline adapt to risk, cost, and scale.
+**Build strategies**
+- **Automatic split**: oversized plans break into small, grouped pull requests, stacked when they depend on each other.
+- **Best-of-N**: build the same task 2–4 times on different engines and pick the best result; nothing merges automatically.
+- **Multi-repo**: a single change can span several repositories, one real Kanban card per repo, sequenced by dependency order.
+- **Goal mode**: a task is "done" when a command you choose exits successfully (e.g. `dotnet test`), with protected paths and a spend/pass cap.
+- **Cross review**: a second AI provider re-reads the diff against the spec and must agree before the pull request proceeds.
 
-**Build strategies** — **Best-of-N** builds a task 2–4 times in parallel across different providers/models/efforts and ranks the results on finished build, QA, goal, diff size, and cost, letting you pick the winner (nothing merges automatically). **Goal Mode** ties completion to a protected command (e.g. `dotnet test` exiting 0) rather than reviewer judgment. **Automatic Split into Small PRs** breaks an oversized plan into "Part k/N" cards with ceilings per task kind, running independent parts in parallel and dependent ones stacked. **Stacked Tasks** let a task build on a not-yet-merged prerequisite's branch, rebasing and retargeting as needed.
+**Proof and trust**
+- **Runtime verification**: the changed app is actually started and driven, with video proof and a comparison against the base branch.
+- **Hard gates**: invented dependencies, toothless tests and formal correctness checks all block a green result.
+- **Provenance**: which lines were AI-written (and by which model), an SBOM of added packages, and requirement-to-test traceability.
 
-**Quality gates after QA** — `deps-exist` checks every added package against its public registry to catch invented/slopsquatted names; `tests-bite` plants faults in the task's own lines to verify tests actually catch regressions; `proof-checks` runs formal verifiers (Dafny, Lean, Verus, F*) when configured. Unverifiable checks return "unknown," never a false green.
-
-**Oversight and review depth** — **Cross Review** has a second AI engine independently judge the diff against the spec; **Guided Review** organizes the diff by subtask with inline, trackable comments; **PR Follow-Through** keeps pushing fixes for red CI checks or unresolved review threads until the PR is mergeable.
+**Orchestration and benchmarking**
 
 | Feature | Purpose |
 |---|---|
-| Best-of-N | Compare N parallel builds, pick a winner |
-| Goal Mode | Objective completion via a test command |
-| Task Split / Stacked Tasks | Manage PR size and dependencies |
-| Hard Gates (deps-exist, tests-bite, proof-checks) | Post-QA safety nets |
-| Cross Review / Guided Review | Independent and structured human oversight |
+| Mission Control | Run several agents on one goal at once |
+| Agent terminals | Up to 12 parallel worktree sessions, driven by hand |
+| Arena / Bounty Board | Compare real competing engines on cost and quality |
+| Repo bench | Replay your own past tasks to measure engines objectively |
 
-Supporting infrastructure includes an **OS Sandbox** (bubblewrap/Seatbelt) isolating agent commands, **GenAI Traces** (OTLP spans for every provider), **Provenance Dossiers** and **Agent Trace** records attributing AI-written code, and **Requirement Traceability** linking spec requirements to files and tests throughout the build.
+**Memory and knowledge**
+A shared Obsidian-backed memory vault lets every agent — across sessions and providers — read and write lessons; a learning loop feeds insights from each build back into future specs, plans, code and QA. Provider-agnostic **skills** packs extend what agents know how to do.
+
+These features sit on top of, and never bypass, the same pull-request review and git-worktree isolation guarantees that govern every other task.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

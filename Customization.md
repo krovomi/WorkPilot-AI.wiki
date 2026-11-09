@@ -7,23 +7,26 @@ Themes, languages, command palette, keyboard shortcuts, and custom layouts.
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Customization
 
-WorkPilot AI's look and feel is configurable at both the application and workflow level, while staying bilingual throughout.
+WorkPilot AI is built to be adapted to a team's stack, workflow and provider choices rather than used as a fixed pipeline.
 
-**Appearance.** The desktop app ships with 7 color themes — Default, Dusk, Lime, Ocean, Retro, Neo, and Forest — each available in light and dark variants. For teams that want their own palette, the Custom Theme Editor provides a color picker with live preview, plus export/import so a theme can be shared or versioned. Every module and Settings page follows a single design language (the "One UI Charter"): a header with its group as kicker, pill tabs with counters, cards with a colored rail, and a command bar with a single primary button — consistent across all themes and both supported languages.
+**AI providers and effort.** Every task can use a different provider, model and effort level, even mid-task. Supported engines span Anthropic Claude (subscription or API), OpenAI, Google Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, Windsurf, local models (Ollama, LM Studio, llama.cpp) and agent CLIs (Codex, OpenCode, Antigravity, pi, Hermes). What each provider can do is declared in `capabilities/providers.yaml`. Multiple accounts per provider can be registered so the next one takes over at a rate limit.
 
-**Language.** The interface is fully bilingual (French and English), driven by `react-i18next`; any visible text is expected to be translated in both languages rather than hardcoded.
+**Workflow per task kind.** Each kind of Kanban task (bug, investigation, refactor, hotfix…) runs its own declarative workflow, so behavior like reproducing a bug before fixing it, writing a report with no code, or requiring an independent review can differ by task type.
 
-**Navigation and extensibility.** A Command Palette gives keyboard-driven, fuzzy-searchable access to every feature. A Plugin Marketplace lets you browse and install community plugins to extend the app's capabilities.
+**Build strategy.** Per task, you can enable goal mode (a command decides when it's done), cross review by a second engine, Best-of-N (building the same task 2–4 times on different engines and picking the best), automatic splitting of large tasks into stacked PRs, and multi-repo changes.
 
-| Area | What you can customize |
+**Look and feel.** Seven color themes (light and dark) plus a theme editor, and a full English/French interface via `react-i18next`.
+
+**Extensibility.** An MCP marketplace and custom MCP servers with pinned tool descriptions, provider-agnostic skills packs, and integrations with GitHub, GitLab, Azure DevOps, Jira and Linear. Automations turn events (a labelled issue, a red CI build, a schedule) into draft cards, and CI/CD triggers can kick off pipelines on PR open or merge.
+
+| Area | Customizable via |
 |---|---|
-| Visual theme | 7 built-in themes (light/dark) or a fully custom one via the theme editor |
-| Language | French / English, applied across the whole UI |
-| Navigation | Command Palette for fast, fuzzy access to features |
-| Extensions | Install community plugins from the Plugin Marketplace |
-| UI consistency | One shared design charter across modules and Settings |
+| Engine | Provider, model, effort — per task, changeable mid-task |
+| Process | One workflow per task kind, goal mode, cross review, Best-of-N |
+| Appearance | 7 themes + editor, English/French |
+| Extensions | MCP servers, skills packs, forge/tracker integrations, automations |
 
-Beyond pure UI, several other features let you tailor *how* WorkPilot works on your project — color themes and sidebar grouping aside, provider/model/effort choices, workflow phases, and experimental-view visibility are all adjustable per project — but those are covered under their own sections (Providers, Workflows, Settings) rather than here.
+Configuration details and environment variables: [docs/CONFIGURATION.md](../docs/CONFIGURATION.md).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

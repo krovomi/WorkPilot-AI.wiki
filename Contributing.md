@@ -5,33 +5,39 @@
 Development setup, commit conventions, PR rules (target = `develop`), i18n requirements, and testing expectations.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Contributing
+Contributing to WorkPilot AI follows a standard fork-and-PR flow, with a few project-specific guardrails worth knowing before opening a pull request.
 
-WorkPilot AI is open to contributions under AGPL-3.0: modifying and distributing the code, or running it as a service, requires keeping your changes open source under the same license. Commercial licensing is available for closed-source use cases.
+## Getting set up
 
-The full workflow — code style, testing requirements, and PR process — lives in [docs/CONTRIBUTING.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/CONTRIBUTING.md). A few conventions apply across the whole repository:
+The project is split into a Python backend (`apps/backend/`) and an Electron + React frontend (`apps/frontend/`), with shared connectors in `src/` and a declarative workflow per task type in `workflows/`. Clone the repo, then:
 
-| Area | Rule |
-|---|---|
-| Branches | Cut from `develop`, prefixed `feature/`, `fix/`, `docs/`, `refactor/`, `test/`, `chore/` |
-| Commits | Conventional Commits (`type(scope)?: description`) |
-| Pull requests | Always target `develop`, never `main` — `main` only receives the release PR |
-| One PR, one change | Each PR does one thing, and fills in the PR template (including the security section) |
-| User-visible changes | Add a fragment under `changelog.d/` instead of editing `CHANGELOG.md` directly |
-| Pinned tooling | ruff `0.15.7`, Biome `2.5.11`, pyright `1.1.408` — a different version produces a diff CI rejects |
-
-Before opening a PR, run the local checks:
-
-```bash
-pytest tests/ -q        # backend tests, from the repository root
-pnpm test                # frontend tests (Vitest)
-pnpm run lint            # Biome
-pnpm verify              # full local gate: lint, targeted pytest, typecheck, Vitest
+```sh
+pnpm install
+pnpm run dev
 ```
 
-Git hooks (`pre-commit`, `commit-msg`, `pre-push`) run a fast subset of these checks automatically and are not meant to be bypassed with `--no-verify` — fix the underlying issue instead. CI replays the full suite across Linux, Windows, and macOS on every pull request.
+Prerequisites are Node.js 22.12+, pnpm, Python 3.12+, and Git. The detailed setup guide, including provider configuration and Windows notes, lives in [docs/INSTALLATION.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/INSTALLATION.md).
 
-Security issues should never be filed as public GitHub issues; follow the disclosure process in [docs/SECURITY.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/SECURITY.md) instead. For general questions or ideas, use [GitHub Discussions](https://github.com/krovomi/WorkPilot-AI/discussions); for bugs and feature requests, use [GitHub Issues](https://github.com/krovomi/WorkPilot-AI/issues).
+## Before opening a pull request
+
+| Check | Command |
+|---|---|
+| Backend tests | `pytest tests/ -q` (from repo root) |
+| Frontend tests | `pnpm test` |
+| Linting | `pnpm run lint` (Biome) |
+| Full local gate | `pnpm verify` |
+
+Pull requests must target the `develop` branch, never `main`. Contributors should not weaken a check to get a green build — no skipped tests, no `--no-verify`, no silently widened allowlists.
+
+## Where to go for details and discussion
+
+- **[docs/CONTRIBUTING.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/CONTRIBUTING.md)** — development setup, code style, and the full PR process.
+- **[Issues](https://github.com/krovomi/WorkPilot-AI/issues)** — report a bug or request a feature.
+- **[Discussions](https://github.com/krovomi/WorkPilot-AI/discussions)** — ask questions.
+
+Security vulnerabilities should **not** be filed as public issues; they follow the private disclosure process in [docs/SECURITY.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/SECURITY.md).
+
+The project is licensed under AGPL-3.0: modifications that are distributed, or that run as a service, must also be open source under AGPL-3.0. A commercial license is available for closed-source use cases.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

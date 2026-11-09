@@ -20,31 +20,28 @@ WorkPilot AI is multi-provider by design. The table below is regenerated automat
 <!-- AUTOGEN:NARRATIVE:START -->
 ## AI Providers
 
-WorkPilot AI does not lock you into a single model vendor. Every build phase — planning, coding, QA — can run on the provider of your choice, and you can hot-swap provider, model, or reasoning effort mid-task; the next turn resumes with context replayed.
+WorkPilot AI lets you pick the engine behind each agent — and change it per task, even mid-task — rather than locking the app to one vendor. What each provider can actually do (tools, sandboxing, standards it speaks) is declared explicitly in `capabilities/providers.yaml`, so capabilities are never assumed.
 
-### Supported providers
+| Provider | Sign-in |
+|----------|---------|
+| **Anthropic Claude** | Claude Code sign-in (subscription), or an API profile (base URL + token) |
+| **OpenAI** | API key, or the signed-in Codex CLI |
+| **Google Gemini** | API key, or Gemini CLI via the Agent Client Protocol |
+| **Grok (xAI)**, **Mistral**, **DeepSeek** | API key |
+| **GitHub Copilot** | GitHub sign-in (Copilot subscription) |
+| **Windsurf** | API key, or the key of the installed Windsurf IDE |
+| **Local models** | Ollama, LM Studio or llama.cpp — no key needed |
+| **Agent CLIs** | Codex, OpenCode, Antigravity, pi, Hermes — installed and updated in one click from the **CLI Tools** sidebar |
 
-| Provider | Auth |
-|---|---|
-| Anthropic Claude | Claude Code sign-in (OAuth subscription), or an API profile (base URL + token) |
-| OpenAI | API key, or signed-in Codex CLI (`OPENAI_AUTH_MODE=codex-cli`) |
-| Google Gemini | API key, or Gemini CLI via the Agent Client Protocol |
-| Grok / xAI, Mistral, DeepSeek | API key |
-| GitHub Copilot | GitHub sign-in |
-| Windsurf | API key, or the installed Windsurf IDE's key |
-| Local models | Ollama, LM Studio, or llama.cpp — no key needed |
-| Agent CLIs | OpenCode, Antigravity, and [pi](https://pi.dev), each with their own sign-in |
+A few notes on how this works in practice:
 
-The **CLI Tools** sidebar lists every agent CLI (Claude Code, Codex, Copilot, Gemini CLI, Hermes, OpenCode, Antigravity, pi) and installs or updates each in one click through the channel that owns your copy. Meta, AWS, and Cursor can be configured but have no agent client of their own yet — builds on those profiles run on Claude, and the task says so.
+- **Multiple accounts per provider** can be registered. When one hits its rate limit, the next takes over automatically.
+- **Credentials stay protected**: keys are stored in the OS keyring and only ever shown masked — the interface never receives the raw value.
+- **Meta, AWS and Cursor** can be configured in settings but have no agent client yet; builds routed to them run on Claude instead, and the task card says so honestly.
+- The **first-run wizard** walks through setting up any provider and reports plainly which ones are actually connected.
+- Provider, model and reasoning effort are all chosen per task — you can switch engines partway through a build without starting over.
 
-### How providers are treated consistently
-
-- **Honest Effort** — each provider receives the effort level on its own scale; the picker and the task log show what the model actually gets, and a provider that refuses a setting just runs without it.
-- **Multi-account switching** — register several profiles per provider; WorkPilot automatically switches accounts when one hits a rate limit.
-- **Keys stay out of the interface** — once saved, a key shows up masked everywhere. Connection tests run in the app's main process, and changing a profile's base URL requires re-entering its key, since a saved key is only ever sent to the URL it was saved for.
-- **GenAI traces** — with one OTLP endpoint, every provider's sessions appear uniformly in Jaeger, Langfuse, or Phoenix (agent spans, model calls, token counts); no prompt or output ever leaves.
-
-What each provider can actually do — subagents, MCP, sandboxing, effort levels — is declared explicitly in `capabilities/providers.yaml`.
+For environment variables, default routing and the full provider registry, see [Configuration](docs/CONFIGURATION.md).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -5,32 +5,27 @@
 The pipeline chains specialized agents: **Spec Creator → Planner → Coder → QA Reviewer → QA Fixer**. This page details each phase, the data they exchange, and tier-based phase counts.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-The Multi-Agent Pipeline is WorkPilot AI's core build loop: a chain of specialized agents carries a task from a plain-language description to a reviewed pull request, without a person driving each step.
+## Multi Agent Pipeline
 
-## The pipeline
+WorkPilot AI turns a task description into a reviewable pull request through a fixed chain of specialised agents, each handing off a concrete artifact to the next:
 
-| Phase | Agent | What happens |
-|---|---|---|
-| Spec | — | The description is turned into a specification; complex features can route through a BMAD PRD step |
-| Plan | **Planner** | Assesses complexity and breaks the work into subtasks with dependencies |
-| Code | **Coder** | Implements the subtasks, able to spawn parallel subagents for scoped work |
-| Review | **QA Reviewer** | Checks the implementation against acceptance criteria |
-| Fix | **QA Fixer** | Automatically resolves issues the reviewer finds, looping until approved |
-| Review & Merge | — | Human review, then merge via semantic conflict resolution |
+**spec → planner → coder → QA reviewer → QA fixer → human review → merge**
 
-Each task runs in an isolated git worktree, so the main branch is never touched until a human approves the merge.
+| Stage | Role |
+|---|---|
+| Spec | Turns the task description into requirements and context |
+| Planner | Breaks the spec into a plan of subtasks |
+| Coder | Implements the plan; may launch its own subagents |
+| QA reviewer | Checks the result against acceptance criteria |
+| QA fixer | Applies fixes until QA approves |
+| Human review | A person reviews the diff |
+| Merge | The approved change lands as a pull request |
 
-## Adapting to the task
+Each task runs in its own **isolated git worktree**, so the main branch stays untouched until the work is merged — the worktree is removed once the task's pull request lands. The pipeline is **provider-agnostic**: the provider, model and effort level can be changed per task, even mid-task, and what each provider is capable of is declared centrally.
 
-The pipeline isn't one-size-fits-all: the Kanban card's **kind** (`feature`, `bug_fix`, `hotfix`, `investigation`, `run`, `refactoring`, `test`, `docs`, `spike`…) selects a declarative workflow that changes what actually runs — a bug fix reproduces the issue before fixing it, an investigation produces a report with no code, a hotfix skips documentation preflight, and a refactoring is gated so no tests are touched.
+Beyond the core chain, the coder can delegate to specialised subagents (test generator, flaky test detective, refactorer, docs-and-drift checker, migration helper, release coordinator, self-healing on CI failures, technical debt tracker), and all agents share a common memory — a vault that every agent reads and writes across sessions and providers, so lessons from one build inform the spec, plan, code and QA of later ones.
 
-## Subagents
-
-Rather than each agent declaring its own helpers, specialized subagents (code reviewer, test runner, architecture analyst, dependency tracer, security auditor…) come from a single registry and are composed into a *roster* per phase, with language- and mobile-specific overlays layered in as needed, capped at 7 per session. This roster reaches the model differently depending on the provider: natively via the Claude Agent SDK's own subagent mechanism, emulated through a `delegate` tool and child sessions for other providers, or not at all for CLI-based agents that bring their own tools.
-
-## Guarantees
-
-Every agent is restricted to the tools declared for its type, on every provider, and runs under an OS sandbox (bubblewrap/Seatbelt) that confines writes to the task's worktree and filters network access. The pipeline can run up to 12 agent terminals in parallel for simultaneous builds, and progress is visible live on the Kanban board and in Mission Control.
+Oversized plans are split automatically into smaller, dependent pull requests rather than one large change, and after QA, the app itself is started and exercised to produce runtime proof — rather than relying on agent self-report — before a change reaches human review.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -5,26 +5,22 @@
 Upcoming features, in-flight work, and the long-term vision.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Roadmap
+Roadmap is the view that turns product vision into a Kanban of features, so the direction of WorkPilot AI stays visible and actionable rather than living in a separate planning tool. Each feature carries a MoSCoW priority (Must, Should, Could, Won't), sits within a larger phase, and can be compared against competitors to clarify why it matters. Anyone using the board can vote on proposed features, surfacing what the team actually wants next.
 
-WorkPilot AI ships a dedicated **Roadmap** module for AI-assisted feature planning, laid out as a Kanban of features rather than a flat list. Each feature card carries a product vision statement, target audience, phased rollout, and a MoSCoW priority (Must/Should/Could/Won't).
+The defining trait of this view is its link back to execution: any roadmap item becomes an actual task with a single **Build** action, which hands it to the same agent chain — spec, planner, coder, QA reviewer, QA fixer, human review, merge — that drives every other card on the Kanban board. There is no separate hand-off step between deciding on a feature and building it.
 
-| Capability | Detail |
+| Aspect | Detail |
 |---|---|
-| Prioritization | MoSCoW classification per feature |
-| Phasing | Features organized into rollout phases |
-| Competitive input | Competitor analysis informs planning |
-| Voting | Votes imported from Canny or GitHub feed into prioritization |
-| Execution | A **Build** button turns any roadmap feature directly into a task |
+| Structure | Features organized as a Kanban, grouped by phase |
+| Prioritization | MoSCoW (Must/Should/Could/Won't) |
+| Context | Competitor comparison per feature |
+| Engagement | Voting on proposed features |
+| Execution | One-click **Build** turns a feature into a task |
+| Availability | Desktop app; also readable from the mobile app in server mode |
 
-The Roadmap is also exposed outside the desktop app through two integration paths:
+Roadmap sits alongside Insights and Ideation as one of the app's planning views: where Insights answers questions about the existing codebase and Ideation scans the project for improvement suggestions, Roadmap holds the longer-range, prioritized view of what should be built next. In team deployments, the mobile app gives members read access to the roadmap from their phone, keeping everyone aligned on priorities without needing the desktop app open.
 
-- **Board over MCP** — the `workpilot-board` MCP server lets AI coding tools (Claude Code, Codex, Gemini CLI, Copilot, Cursor, Windsurf, OpenCode, etc.) read the roadmap as an MCP resource alongside the Kanban board and Ideation's ideas, so an agent working from an editor can consult product priorities without leaving its session. In server mode, the same tools are reachable over HTTP with a personal access token.
-- **Mobile App** — in server mode, the iOS/Android client follows the shared roadmap alongside the dashboard, Insights, and ideas, so a team member can review planned features from their phone.
-
-In **Multi-User Server Mode**, the roadmap is a shared, live feature for the whole team: it is served per `project_id`, kept isolated between organizations, and updates in real time for every member rather than living only on one person's machine.
-
-The Roadmap sits alongside **Ideation** (which scans the codebase for improvement ideas by type — security, performance, code quality, UI/UX, documentation) as one of WorkPilot's two feature-discovery surfaces, both of which funnel directly into the same Kanban build pipeline (planner → coder → QA reviewer → QA fixer).
+As with every other feature in WorkPilot AI, nothing on the Roadmap writes code directly — building a feature still goes through the same isolated worktree, agent review, and pull-request process as any other task on the board.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Recent releases

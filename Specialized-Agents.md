@@ -60,22 +60,24 @@ _Auto-generated from `apps/backend/prompts/` · 46 agents._
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Specialized Agents
 
-Beyond the core pipeline — **Planner**, **Coder**, and the **QA Reviewer / Fixer** pair — WorkPilot AI ships a set of specialized agents that handle narrower, recurring jobs around the main build. Each targets a specific need in the development lifecycle and runs independently of a given Kanban card's build:
+Beyond the core pipeline — spec, planner, coder, QA reviewer, QA fixer — WorkPilot AI runs a set of purpose-built agents that handle narrower, recurring jobs in the build and maintenance lifecycle. Rather than asking the coder or QA agents to stretch into every concern, each specialized agent owns one responsibility and feeds its findings back into the pipeline or the shared memory.
 
 | Agent | Role |
-|-------|------|
-| **Planner** | Complexity assessment, phased subtask breakdown, dependency analysis |
-| **Coder** | Context-aware implementation with parallel subagent spawning |
-| **QA Reviewer / Fixer** | Acceptance criteria validation and automated issue resolution |
-| **Test Generator** | A studio with a target picker, a live four-step run, and tests written in real time — covers coverage gaps, unit tests per file, E2E scenarios, and TDD in 14 languages plus the project's own, picking the framework from each file's own stack manifest |
-| **Flaky Test Detective** | Reruns the test suite (dotnet test, pytest, Vitest, Jest, Maven, Gradle, Go) multiple times to flag tests whose result changes between runs, and also reads existing JUnit XML and .NET TRX reports |
-| **Refactorer** | Safe code refactoring with pattern detection and API migration |
-| **Documenter (Docs and drift)** | Measures documentation coverage per language, proposes doc comments in each language's own convention, and flags where docs no longer match the code — nothing is written without review |
-| **Migration Agent** | Detects the current framework/library stack, plans the migration, and creates a Kanban task that migrates it in an isolated worktree |
-| **Release Coordinator** _(experimental)_ | Orchestrates release readiness, changelog, and version bumps across every detected service and stack |
-| **Memory Manager** | The shared brain — one Obsidian vault that every agent reads and writes across sessions |
+|---|---|
+| Test generator | Writes missing unit, E2E or TDD tests in the framework matching the touched file's stack |
+| Flaky test detective | Investigates and diagnoses tests that fail intermittently |
+| Refactorer | Improves code structure without changing behavior |
+| Docs and drift | Keeps documentation and comments aligned with the code, flagging drift without false positives |
+| Migration agent | Handles staged upgrades, such as .NET migrations moving one release at a time |
+| Release coordinator | Helps manage the steps around cutting and publishing a release |
+| Self-healing on CI failures | Reacts to red CI builds and works toward a fix |
+| Technical debt tracker | Surfaces and tracks accumulating technical debt across the codebase |
 
-These agents plug into the same multi-agent architecture as the core pipeline: a subagent registry in `apps/backend/subagents/` composes a per-session roster (phase defaults, language overlays, mobile overlay, caller-supplied agents), capped at seven subagents, and reaches the model on every provider — natively on Claude, emulated through a `delegate` tool and child session on other providers, or bypassed entirely for CLI-based agents that bring their own tools. Output from any subagent is treated as untrusted data, never as an instruction.
+These agents can be launched from **Mission Control**, where several agents can be pointed at one goal, or compared directly through **Arena** and **Bounty Board** (pitting different engines against each other) and **Repo bench** (measuring an agent's performance against your project's own past tasks).
+
+Every specialized agent — like the core pipeline agents — reads from and writes to the same **shared memory**: a single Obsidian vault and graph accessible across sessions and providers. A learning loop reviews each build, drawing lessons that flow back into the spec, plan, code and QA stages regardless of which agent or AI provider is in use. Agents also draw on **provider-agnostic skills packs**, so the same specialized capability works consistently whether the task runs on Claude, OpenAI, Gemini, a local model, or another supported engine.
+
+Because each agent only has access to the tools declared for its type, specialization also keeps the blast radius of any individual agent's actions limited to the job it was built to do.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

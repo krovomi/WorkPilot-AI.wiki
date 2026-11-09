@@ -13,36 +13,32 @@ Source: `docs/CLI-USAGE.md`
 <!-- AUTOGEN:NARRATIVE:START -->
 ## CLI Usage
 
-For headless operation, CI/CD pipelines, or terminal-only workflows, WorkPilot AI's backend ships a full command-line path through the same pipeline the desktop app drives — spec creation, autonomous build, QA, review, and merge — all from `apps/backend/`.
+WorkPilot AI's full pipeline — spec, plan, build, QA, review, merge — is also driven entirely from the terminal via the Python backend in `apps/backend/`, without the Electron desktop UI. This suits headless servers, terminal-first workflows, or CI/CD integration, though the desktop app remains the recommended path for most users since it adds visual task tracking and automatic environment setup.
 
-### Typical flow
+### Core workflow
 
-```bash
-cd apps/backend
-python runners/spec_runner.py --interactive   # create a spec interactively
-python run.py --spec 001                      # run the autonomous build
-python run.py --spec 001 --qa                 # run QA validation
-python run.py --spec 001 --review             # review what changed
-python run.py --spec 001 --merge              # merge into your project
-```
+| Step | Command |
+|------|---------|
+| Create a spec | `python runners/spec_runner.py --interactive` or `--task "..."` |
+| List specs | `python run.py --list` |
+| Run a build | `python run.py --spec 001` |
+| Review changes | `python run.py --spec 001 --review` |
+| Merge | `python run.py --spec 001 --merge` |
+| Discard | `python run.py --spec 001 --discard` |
 
-`run.py` requires Python 3.12+ and reads `.env-files/.env` at the repository root. For the Claude provider, sign in with the Claude Code CLI (`claude`, then `/login`) or generate a long-lived token with `claude setup-token`; other providers only need their own key or CLI.
+### Requirements and setup
 
-### What the CLI covers
+Python 3.12+ is required (`run.py` refuses to start on older versions). For the Claude provider, the Claude Code CLI must be installed and signed in (`claude setup-token`); other providers need only their own key or CLI. Setup involves creating a virtual environment in `apps/backend/` (`pnpm run install:backend` or `uv pip install -r requirements.lock`) and configuring `.env-files/.env` at the repository root.
 
-| Area | Capability |
-|---|---|
-| **Specs** | Interactive or task-described spec creation, complexity tiers (SIMPLE/STANDARD/COMPLEX), resuming an interrupted spec |
-| **Builds** | List specs and status (`--list`), run a spec, cap iterations |
-| **QA** | Automatic reviewer/fixer loop with a per-effort pass budget, manual QA runs, status checks, human escalation on repeat issues |
-| **Workspace** | Each spec builds in its own isolated git worktree (`.workpilot/worktrees/tasks/<spec>/`); test there before merging or discarding |
-| **Steering** | Send a message into the next coder/QA-fixer session without pausing the task (`--steer`, `--steer-subtask`) |
-| **Interactive control** | Pause with `Ctrl+C`, or drop a `PAUSE` file and a `HUMAN_INPUT.md` for the next session to pick up |
-| **Validation** | `spec/validate_spec.py` checks a spec directory against its checkpoints |
+### Spec complexity tiers
 
-Environment variables (provider selection, model/effort overrides, integrations, the shared memory vault) are set in `.env-files/.env` at the repo root or in the shell; a value already set in the environment is never overwritten by the file.
+The spec runner assesses task complexity automatically, choosing a SIMPLE (4-phase), STANDARD (7–8 phase), or COMPLEX (9-phase) pipeline based on file count, number of services, and integrations involved.
 
-The full reference, including every flag and variable, lives in [docs/CLI-USAGE.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/CLI-USAGE.md).
+### Builds, QA, and control
+
+Each spec runs in its own isolated git worktree under `.workpilot/worktrees/tasks/<spec>/`, so you can test the feature directly in that workspace before merging. QA validation loops automatically between a QA Reviewer and QA Fixer within a budget tied to the QA phase's effort level, escalating to a human if issues persist. Running tasks can be steered with `--steer` messages, paused via `Ctrl+C` or a `PAUSE` file, or given instructions through `HUMAN_INPUT.md`.
+
+Environment variables (provider selection, model routing, integrations, memory settings) are read from `.env-files/.env` or the shell; the full reference lives in `docs/CONFIGURATION.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

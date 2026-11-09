@@ -5,37 +5,23 @@
 WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowledge across sessions. Agents no longer need to re-discover your project on each task.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Memory System
+Memory System
 
-WorkPilot AI's memory is a single shared brain, not per-agent scratchpads: every specialized agent — Planner, Coder, QA Reviewer/Fixer, and the rest — reads from and writes to one persistent store that survives across sessions and across builds. It is implemented as an Obsidian vault paired with a `graph.json`, exposed over MCP so any agent in the pipeline can query or update it mid-task.
+WorkPilot AI gives its agents one shared, persistent memory instead of per-session context: an Obsidian vault plus a `graph.json`, exposed to agents through an MCP server and a `mem-search` tool. This "brain" lets every agent — regardless of session or AI provider — read and write the same accumulated knowledge about a project, rather than starting from scratch each time.
 
-### How agents use it
+A learning loop analyzes each completed build using a model from whichever provider is active, extracting lessons that feed back into the pipeline at every stage: the spec, the plan, the generated code, and QA. In practice, this means a lesson learned during one task (a tricky edge case, a convention the codebase expects, a past mistake) can influence how a future task is specified, planned, coded, and reviewed.
 
-| Layer | Purpose |
+Memory also feeds the **historical context** phase of spec creation: when generating a new spec, the backend reads the shared brain for relevant project history, unless memory is disabled.
+
+| Aspect | Detail |
 |---|---|
-| Obsidian vault + `graph.json` | The durable record — insights, past decisions, and relationships between them |
-| MCP server | The interface agents use to read/write the vault during a session |
-| Three-layer progressive retrieval (Memory Search) | Avoids flooding context: a lightweight index (~100 tokens) is checked first, with timelines and full records fetched only when actually needed |
+| Storage | Obsidian vault + `graph.json`, default location `~/.workpilot/brain` (configurable via `WORKPILOT_BRAIN_DIR`) |
+| Access | MCP server, `mem-search` tool |
+| Scope | Shared across sessions and across AI providers |
+| Feeds into | Spec, planning, coding, QA (via the learning loop) |
+| Toggle | `BRAIN_ENABLED=false` turns memory off entirely (on by default) |
 
-This progressive retrieval is what keeps the memory system cheap by default — agents aren't forced to pull full historical records just to check whether something relevant exists.
-
-### Where it plugs into the pipeline
-
-During spec creation, the **historical context** phase consults the brain before writing requirements, so new specs can build on precedent from earlier builds in the same project. This phase is automatically skipped when memory is disabled.
-
-### Interaction with other tools
-
-- **Skills System**: skills live separately under `.agents/skills/`, served provider-agnostically to the Kanban command bar and mirrored per harness (Claude Code, Copilot, Codex, Cursor, Gemini). hermes-agent and pi read skills from that same directory, and join the shared brain as regular participants — but a skill authored by hermes-agent arrives only as a *candidate* for human review, never auto-adopted into memory.
-- **pi**: joins the shared brain via `~/.pi/agent/mcp.json`, though project resources stay gated behind pi's own `/trust`, which WorkPilot never grants on pi's behalf.
-
-### Configuration
-
-| Variable | Default | Effect |
-|---|---|---|
-| `BRAIN_ENABLED` | on | Set to `false` to disable memory entirely |
-| `WORKPILOT_BRAIN_DIR` | `~/.workpilot/brain` | Where the vault is stored on disk |
-
-The **Memory Manager** agent is the one described as "the shared brain" itself — it's the component responsible for keeping the vault consistent as every other agent reads and writes to it.
+Memory works alongside **provider-agnostic skills packs**, which carry reusable procedures rather than accumulated project knowledge, and alongside **Insights**, which answers ad-hoc questions about the codebase by citing files and lines. The memory system itself is normatively documented as the project's single memory mechanism — no second store is meant to exist alongside it.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
