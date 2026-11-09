@@ -6,11 +6,11 @@
 
 ---
 
-## 🆕 What's new in 1.4.0 / Nouveautés de la 1.4.0
+## 🆕 What's new in 1.4.1 / Nouveautés de la 1.4.1
 
-One UI charter for every module and every Settings page, taken from Visual to Code. A task too big for one small PR now splits itself into parts with one colour and one mark per group, and the parts move on by themselves as their PRs are merged. Visual to Code checks the coherence of the whole architecture, Import Design and the test generation studio are rebuilt, the analyses work on every stack (.NET, Java, Go, Rust, PHP, Ruby, Dart, Swift…), and every agent CLI installs and updates in one click. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
+Every page that writes code into your project (test studio, Import Design, changelog, pair programming, quick command) now works on a review branch: a « Generated code » card waits in Human Review and you open the PR from it. The left menu becomes a rail of spaces with « My menu », four Toolbox hubs and a Labo for beta pages, and Ctrl+K finds all 77 pages. The board gains an « Open PR » column and a worktree purge, diffs use git colours with syntax highlighting for every stack, the first-run wizard sets up any AI provider, multi-repo changes run on the engine you pick, CI/CD Triggers start your pipeline after an agent's PR, and the learning loop's lessons reach the spec. Dependency alerts (oauthlib, glob, minimatch, fast-uri) are fixed. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
 
-Une seule charte UI pour tous les modules et les paramètres, et les grosses tâches se découpent toutes seules en petites PR.
+Tout code généré passe par une branche et une PR relue, et le menu de gauche s'allège.
 
 ---
 

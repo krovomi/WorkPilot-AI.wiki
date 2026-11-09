@@ -20,7 +20,38 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.4.0 — Stable actuelle (8 novembre 2026)
+### v1.4.1 — Stable actuelle (9 novembre 2026)
+
+*Tout code généré passe par une branche et une PR relue, et le menu de gauche s'allège.* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+- **Tout passe par une revue** : le studio de tests, Import Design, le journal des modifications, le
+  pair programming et la commande rapide du Kanban écrivent sur la branche d'une carte « Code généré »
+  en Revue humaine ; vous relisez le diff, puis « Créer la PR »
+- **Un menu de gauche plus léger** : un rail d'espaces, « Mon menu » pour les pages épinglées et
+  récentes, la Boîte à outils en quatre hubs (20 entrées deviennent 9), les 14 pages en bêta dans un
+  **Labo**, une proposition de masquer les pages inutilisées depuis 30 jours ; Ctrl+K et `/`
+  trouvent les 77 pages par leur nom, leur groupe ou un mot-clé
+- **Kanban** : une colonne « PR ouverte », un filtre « Générée par une page », **Purger** les
+  worktrees des cartes terminées (une PR fusionnée supprime aussi son worktree et sa branche locale)
+- **Des diffs aux couleurs de git** dans tous les thèmes, coloration syntaxique pour toutes les
+  stacks, mots modifiés surlignés, mode côte à côte « Auto » et diffstat par fichier
+- **Premier lancement** : l'assistant configure toutes les IA (Codex, Copilot, Gemini, OpenCode,
+  Ollama, Mistral…) et son dernier écran dit honnêtement lesquelles sont connectées
+- **Multi-dépôts** sur le provider, le modèle et l'effort choisis ; les **déclencheurs CI/CD**
+  lancent le pipeline (GitHub Actions, GitLab CI, Azure Pipelines, Jenkins) quand un agent ouvre la
+  PR d'une tâche ou quand elle est fusionnée
+- **Boucle d'apprentissage** : les builds sont analysés par un modèle du provider choisi, et les
+  leçons atteignent aussi le rédacteur de spec et son critique
+- **La charte UI suit le thème de couleurs actif**, Import Design, le studio de tests et le canvas
+  Visuel vers Code compris
+- **Corrections** : studio de tests, commande rapide avec un abonnement Claude et tous les
+  providers, Mistral/DeepSeek/Grok hors de l'app installée, suppression d'un projet serveur qui
+  arrête d'abord ses agents, URL du webhook Slack/Teams chiffrée, « Copier le chemin » sous WSL
+- **Sécurité** : alertes de dépendances corrigées (oauthlib 4.0.1, glob, minimatch, fast-uri dans
+  le renderer archify embarqué)
+
+### v1.4.0 — 8 novembre 2026
 
 *Une seule charte UI, et les grosses tâches se découpent toutes seules en petites PR.* Détail dans le
 [CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
