@@ -112,6 +112,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/services` | [apps/backend/services](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/services) |
 | `backend/shared_board` | [apps/backend/shared_board](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/shared_board) |
 | `backend/shared_features` | [apps/backend/shared_features](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/shared_features) |
+| `backend/simulation` | [apps/backend/simulation](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/simulation) |
 | `backend/skills_registry` | [apps/backend/skills_registry](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/skills_registry) |
 | `backend/slash_commands` | [apps/backend/slash_commands](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/slash_commands) |
 | `backend/spec` | [apps/backend/spec](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/spec) |
@@ -139,6 +140,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `mobile/e2e` | [apps/mobile/e2e](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/mobile/e2e) |
 | `mobile/locales` | [apps/mobile/locales](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/mobile/locales) |
 | `mobile/src` | [apps/mobile/src](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/mobile/src) |
+| `mobile/vendor` | [apps/mobile/vendor](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/mobile/vendor) |
 <!-- AUTOGEN:MODULES:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
