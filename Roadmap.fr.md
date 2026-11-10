@@ -20,7 +20,39 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.4.1 — Stable actuelle (9 novembre 2026)
+### v1.5.0 — Stable actuelle (10 novembre 2026)
+
+*Garde-fous en code, red team et agents qualité pour toutes les stacks.* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+- **Garde-fous en code** : une politique versionnée, par couches, que les agents ne contournent
+  pas, appliquée aussi dans les worktrees ; chaque résultat d'outil est analysé contre l'injection
+  de prompt avant que l'agent ne le lise
+- **Red team** : après la QA, un agent essaie de casser ce que la tâche a construit, jugé par
+  l'exécution de WorkPilot
+- L'**essai à blanc** rejoue le plan d'une spec sur la branche de base avant le build ; la **garde
+  des migrations** relit les migrations d'une tâche (perte de données, renommage, NOT NULL sans
+  défaut, verrous) pour toutes les stacks
+- **Des agents qualité pour toutes les stacks** : accessibilité (score WCAG 2.2 par critère et par
+  page, scan dynamique), i18n (clés proposées, pluriels, RTL), veille des contrats d'API (contre la
+  branche cible, consommateurs, porte de QA), dérive de la doc, tests instables (cause et carte de
+  correction), preuves de conformité, onboarding raconté par rôle ; les corrections vont sur une
+  branche de revue
+- Le **Release Train** livre les services d'un fichier approuvé dans l'ordre des dépendances, avec
+  contrôles de santé et smoke tests, un clic par service de production et un rollback en cascade
+- **Chirurgien de l'historique Git** : regrouper, renommer et découper les commits d'une branche sur
+  une nouvelle branche au code identique, jamais poussée
+- **Arbitre du Best-of-N** quand les variantes ne font pas la même chose ; **budget carbone**
+  mensuel avec export ESG ; les **incidents de production** (Sentry ou une boîte de dépôt)
+  deviennent des cartes de correction
+- **Notebooks** : dépendances entre cellules, exécution en noyau neuf sans identifiants, cellules
+  longues changées en fonctions sur une carte de revue
+- **Coach personnel** : votre style de code par langage, appris de votre historique git et du lint,
+  donné au codeur et au correcteur QA ; modifiable et exportable
+- **Corrections** : la release se construit de nouveau sur le tag, « Installer SOUL.md » dans l'app
+  installée ; **sécurité** : deepmerge corrigé dans l'application mobile
+
+### v1.4.1 — 9 novembre 2026
 
 *Tout code généré passe par une branche et une PR relue, et le menu de gauche s'allège.* Détail dans le
 [CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
