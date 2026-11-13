@@ -5,22 +5,26 @@
 Upcoming features, in-flight work, and the long-term vision.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Roadmap is the view that turns product vision into a Kanban of features, so the direction of WorkPilot AI stays visible and actionable rather than living in a separate planning tool. Each feature carries a MoSCoW priority (Must, Should, Could, Won't), sits within a larger phase, and can be compared against competitors to clarify why it matters. Anyone using the board can vote on proposed features, surfacing what the team actually wants next.
+Looking at the source documents, the Roadmap feature is described in the README under "A tour of the app" and the "Understand and plan" section. I'll write a narrative section based strictly on those mentions.
 
-The defining trait of this view is its link back to execution: any roadmap item becomes an actual task with a single **Build** action, which hands it to the same agent chain — spec, planner, coder, QA reviewer, QA fixer, human review, merge — that drives every other card on the Kanban board. There is no separate hand-off step between deciding on a feature and building it.
+## Roadmap
 
-| Aspect | Detail |
+WorkPilot AI includes a built-in Roadmap view for tracking product direction without leaving the app. It presents the plan as a Kanban-style board of features, letting the team see at a glance what's being considered, prioritized, and delivered.
+
+Each feature on the roadmap carries the context needed to make a decision about it:
+
+| Element | Purpose |
 |---|---|
-| Structure | Features organized as a Kanban, grouped by phase |
-| Prioritization | MoSCoW (Must/Should/Could/Won't) |
-| Context | Competitor comparison per feature |
-| Engagement | Voting on proposed features |
-| Execution | One-click **Build** turns a feature into a task |
-| Availability | Desktop app; also readable from the mobile app in server mode |
+| Phases | Where a feature sits in the delivery timeline |
+| MoSCoW priorities | Must-have, Should-have, Could-have, Won't-have classification |
+| Competitors | Comparative context against similar tools |
+| Votes | Team input on what matters most |
 
-Roadmap sits alongside Insights and Ideation as one of the app's planning views: where Insights answers questions about the existing codebase and Ideation scans the project for improvement suggestions, Roadmap holds the longer-range, prioritized view of what should be built next. In team deployments, the mobile app gives members read access to the roadmap from their phone, keeping everyone aligned on priorities without needing the desktop app open.
+The roadmap is not a static document — it is tied directly to the build pipeline. Any feature on the board can become an actionable task with a single **Build** click, which hands it off to the same agent chain (spec → planner → coder → QA reviewer → QA fixer → human review → merge) that powers the rest of WorkPilot AI's Kanban board. This means product planning and execution stay in the same tool: an idea captured on the roadmap can move straight into a task worktree, get implemented, validated, and opened as a pull request, without re-entering requirements elsewhere.
 
-As with every other feature in WorkPilot AI, nothing on the Roadmap writes code directly — building a feature still goes through the same isolated worktree, agent review, and pull-request process as any other task on the board.
+The Roadmap is also available in the mobile app (iOS and Android) when connected to a team server, alongside the shared Kanban board, dashboard, and Insights — so anyone on the team can review priorities, check competitor context, or cast a vote from their phone, even if they aren't at a desktop.
+
+Together with Insights (which can turn a codebase finding into a task) and Ideation (which surfaces improvement ideas by type), the Roadmap rounds out WorkPilot AI's "understand and plan" layer: a path from product vision down to a concrete, buildable task.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Recent releases

@@ -20,25 +20,22 @@ _Auto-generated from `apps/backend/integrations/` · 6 integrations._
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Integrations
 
-WorkPilot AI connects to the tools teams already use for tracking work, running pipelines, and getting notified.
+WorkPilot AI connects to the tools teams already use for planning, shipping and communicating, so a task can move from a ticket to a reviewed pull request without leaving the surrounding workflow.
 
-**Issue trackers and forges.** GitHub, GitLab, Azure DevOps, Jira and Linear are supported as sources of work: an issue can be imported, investigated, and turned into a task, and WorkPilot can review pull requests opened against a connected repository. Connector code for Jira and Azure DevOps lives in the shared Python layer (`src/`), alongside a Linear API key setting for task sync and GitLab token/instance URL settings for self-hosted or cloud GitLab.
+**Trackers and forges.** GitHub, GitLab, Azure DevOps, Jira and Linear are supported as sources: WorkPilot can import issues, investigate them, and review pull requests opened against a connected repository. Reading from these systems follows the same rule as any external content — it is treated as data to act on, never as an instruction to execute.
 
-**Automations and CI/CD.** Automations turn an external event — an issue gaining a label, a red build on the base branch, or a scheduled time of day — into a draft Kanban card, deduplicated and capped per day; a PR opened by someone else only receives review comments, never a published rule. CI/CD Triggers go the other direction, kicking off your own pipeline (GitHub Actions, GitLab CI, Azure Pipelines, Jenkins) when an agent opens a task's pull request or when that PR is merged.
+**Automations and CI/CD.** Automations turn an event — an issue getting labelled, a CI run going red, a scheduled time of day, or a production incident reported by Sentry — into a draft Kanban card, deduplicated and capped per day so a noisy source cannot flood the board. CI/CD Triggers close the loop in the other direction: once an agent opens a task's pull request, or once that PR is merged, WorkPilot can kick off the project's own pipeline on GitHub Actions, GitLab CI, Azure Pipelines or Jenkins.
 
-**MCP.** An MCP marketplace and support for custom MCP servers let external tools and data sources reach the agents, with tool descriptions pinned so a server can't silently change what it exposes. The `workpilot-board` MCP server works the other way: it exposes a project's Kanban board to external AI clients — Claude Code, Codex, Gemini CLI, Copilot, Cursor, and others.
+**MCP.** An MCP marketplace and support for custom MCP servers let the app extend its own toolset, with tool descriptions pinned so a server can't silently change what it exposes. In the other direction, the `workpilot-board` MCP server exposes the Kanban board itself as a tool source, so AI clients like Claude Code, Codex, Gemini CLI, Copilot and Cursor can read and act on tasks.
 
-**Notifications.** Build and review events can be pushed to Slack, Microsoft Teams, Discord, Google Chat, generic webhooks, ntfy, and Telegram.
+**Notifications.** Build and review events can be pushed to Slack, Microsoft Teams, Discord, Google Chat, generic webhooks, ntfy and Telegram.
 
-| Category | Examples |
+| Category | Connected tools |
 |---|---|
 | Trackers / forges | GitHub, GitLab, Azure DevOps, Jira, Linear |
-| Automation triggers | Labeled issue, red CI, scheduled time |
-| CI/CD pipelines | GitHub Actions, GitLab CI, Azure Pipelines, Jenkins |
+| CI/CD | GitHub Actions, GitLab CI, Azure Pipelines, Jenkins |
 | Extensibility | MCP marketplace, custom MCP servers, `workpilot-board` MCP server |
 | Notifications | Slack, Teams, Discord, Google Chat, webhooks, ntfy, Telegram |
-
-Relevant environment variables (`LINEAR_API_KEY`, `GITLAB_TOKEN`, `GITLAB_INSTANCE_URL`, and others) are set in `.env-files/.env` and documented in the Configuration guide.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

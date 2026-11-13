@@ -7,26 +7,26 @@ Themes, languages, command palette, keyboard shortcuts, and custom layouts.
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Customization
 
-WorkPilot AI is built to be adapted to a team's stack, workflow and provider choices rather than used as a fixed pipeline.
+WorkPilot AI adapts to the provider you use, the stack you build on, and the rules your team wants enforced — without changing the core pipeline.
 
-**AI providers and effort.** Every task can use a different provider, model and effort level, even mid-task. Supported engines span Anthropic Claude (subscription or API), OpenAI, Google Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, Windsurf, local models (Ollama, LM Studio, llama.cpp) and agent CLIs (Codex, OpenCode, Antigravity, pi, Hermes). What each provider can do is declared in `capabilities/providers.yaml`. Multiple accounts per provider can be registered so the next one takes over at a rate limit.
+**AI providers and models.** Nothing is locked to one vendor: connect Anthropic Claude (subscription sign-in or API profile), OpenAI, Google Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, Windsurf, local models (Ollama, LM Studio, llama.cpp), or agent CLIs (Codex, OpenCode, Antigravity, pi, Hermes). Provider, model and effort can be set per task, and even changed mid-task. Several accounts per provider can be registered, and when one hits its rate limit the next takes over automatically.
 
-**Workflow per task kind.** Each kind of Kanban task (bug, investigation, refactor, hotfix…) runs its own declarative workflow, so behavior like reproducing a bug before fixing it, writing a report with no code, or requiring an independent review can differ by task type.
+**Per-phase tuning.** Each task carries its own provider × model × effort for every phase (spec, planning, coding, QA), so a cheap model can draft a plan while a stronger one codes it.
 
-**Build strategy.** Per task, you can enable goal mode (a command decides when it's done), cross review by a second engine, Best-of-N (building the same task 2–4 times on different engines and picking the best), automatic splitting of large tasks into stacked PRs, and multi-repo changes.
+**Workflow and task type.** There's one declarative workflow per kind of task — bug, feature, investigation, refactor, hotfix — each with its own guarantees (e.g. a bug is reproduced before it's fixed, a refactor may be barred from touching tests).
 
-**Look and feel.** Seven color themes (light and dark) plus a theme editor, and a full English/French interface via `react-i18next`.
+**Guardrails as code.** A versioned policy applies in layers — global defaults, then `workpilot.policy.yaml`, then a project's own `.workpilot/guardrails.*` — and a layer can only add restrictions, never weaken ones above it.
 
-**Extensibility.** An MCP marketplace and custom MCP servers with pinned tool descriptions, provider-agnostic skills packs, and integrations with GitHub, GitLab, Azure DevOps, Jira and Linear. Automations turn events (a labelled issue, a red CI build, a schedule) into draft cards, and CI/CD triggers can kick off pipelines on PR open or merge.
+**Look and feel.** Seven color themes (light and dark) plus a theme editor, and a full English/French interface.
 
-| Area | Customizable via |
+| Customization axis | Where it's set |
 |---|---|
-| Engine | Provider, model, effort — per task, changeable mid-task |
-| Process | One workflow per task kind, goal mode, cross review, Best-of-N |
-| Appearance | 7 themes + editor, English/French |
-| Extensions | MCP servers, skills packs, forge/tracker integrations, automations |
+| Provider / model / effort | Per task, per phase, mid-task |
+| Behavior rules | `workpilot.policy.yaml`, `.workpilot/guardrails.*` |
+| Task handling | Workflow per task kind (`workflows/`) |
+| Appearance | Theme picker + editor, language (en/fr) |
 
-Configuration details and environment variables: [docs/CONFIGURATION.md](../docs/CONFIGURATION.md).
+Configuration variables and provider defaults are documented in `docs/CONFIGURATION.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

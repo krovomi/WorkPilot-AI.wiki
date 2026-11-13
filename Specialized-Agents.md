@@ -61,24 +61,29 @@ _Auto-generated from `apps/backend/prompts/` · 47 agents._
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Specialized Agents
 
-Beyond the core pipeline — spec, planner, coder, QA reviewer, QA fixer — WorkPilot AI runs a set of purpose-built agents that handle narrower, recurring jobs in the build and maintenance lifecycle. Rather than asking the coder or QA agents to stretch into every concern, each specialized agent owns one responsibility and feeds its findings back into the pipeline or the shared memory.
+Beyond the core pipeline (spec → planner → coder → QA reviewer → QA fixer), WorkPilot AI runs a set of specialized agents that handle narrower, well-defined jobs. Each one writes its output to a review branch rather than directly into your project folder, so nothing reaches your repository without passing through a pull request you review.
 
-| Agent | Role |
+| Agent | What it does |
 |---|---|
-| Test generator | Writes missing unit, E2E or TDD tests in the framework matching the touched file's stack |
-| Flaky test detective | Investigates and diagnoses tests that fail intermittently |
-| Refactorer | Improves code structure without changing behavior |
-| Docs and drift | Keeps documentation and comments aligned with the code, flagging drift without false positives |
-| Migration agent | Handles staged upgrades, such as .NET migrations moving one release at a time |
-| Release coordinator | Helps manage the steps around cutting and publishing a release |
-| Self-healing on CI failures | Reacts to red CI builds and works toward a fix |
-| Technical debt tracker | Surfaces and tracks accumulating technical debt across the codebase |
+| Test generator | Finds coverage gaps and writes unit, E2E, or TDD tests in the framework matching the file's own stack |
+| Flaky test detective | Diagnoses unstable tests, reports the likely cause, and proposes a fix card |
+| Refactorer | Suggests and applies refactoring improvements |
+| Docs and drift | Flags stale documentation and outdated code examples across languages |
+| Accessibility agent | Scores pages against WCAG 2.2 and proposes fixes |
+| i18n agent | Manages translation keys, orphaned strings, pluralization, and RTL concerns |
+| API contract watcher | Compares OpenAPI/GraphQL/protobuf definitions against the base branch to catch breaking changes |
+| Compliance evidence | Gathers dated evidence (tasks, git history, configuration) against compliance controls |
+| Notebook agent | Understands cell dependencies in notebooks and runs them in a fresh kernel |
+| Migration guard | Assesses what a task's database migrations would do in production |
+| Self-healing | Reacts to CI failures and attempts fixes |
+| Technical debt tracker | Tracks and surfaces technical debt across the codebase |
 
-These agents can be launched from **Mission Control**, where several agents can be pointed at one goal, or compared directly through **Arena** and **Bounty Board** (pitting different engines against each other) and **Repo bench** (measuring an agent's performance against your project's own past tasks).
+Two related capabilities sit alongside these agents:
 
-Every specialized agent — like the core pipeline agents — reads from and writes to the same **shared memory**: a single Obsidian vault and graph accessible across sessions and providers. A learning loop reviews each build, drawing lessons that flow back into the spec, plan, code and QA stages regardless of which agent or AI provider is in use. Agents also draw on **provider-agnostic skills packs**, so the same specialized capability works consistently whether the task runs on Claude, OpenAI, Gemini, a local model, or another supported engine.
+- **Release Train** deploys your services in dependency order, running health and smoke checks between stages, with a manual click required per production service.
+- **Git history surgeon** rewrites a branch's commit history (fix-ups, convention, splitting) onto a new branch with identical resulting code, without ever pushing on its own.
 
-Because each agent only has access to the tools declared for its type, specialization also keeps the blast radius of any individual agent's actions limited to the job it was built to do.
+A **personal coach** agent complements this set by learning your coding style per language from git history and lint configuration, then feeding your preferences into the coder and QA fixer prompts. All of these agents read and write to the same **shared memory** (an Obsidian vault and graph), so lessons learned in one session carry over across providers and future builds.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

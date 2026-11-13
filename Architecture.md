@@ -147,34 +147,36 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:MODULES:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Architecture
+Architecture at a glance:
 
-WorkPilot AI is built from three cooperating parts around a shared engine.
+```
+renderer React (not trusted)
+   │ typed IPC: preload + contextBridge
+main Electron ──spawn──► backend Python (127.0.0.1:9000, WebSocket :8765)
+                            │ create_client() + PreToolUse hooks
+                            ▼
+                         LLM agent ──► tools (Bash, Write, Read, MCP) ──► task worktree
+```
 
-| Component | Role |
+WorkPilot AI is a desktop app (Windows, macOS, Linux) built on an Electron + React + TypeScript frontend and a Python backend. The frontend runs across three processes — main, preload, and renderer — with the renderer never touching the filesystem or system directly; all access goes through typed IPC exposed by the preload layer and revalidated on the main side. The backend hosts the agent pipeline (spec → planner → coder → QA reviewer → QA fixer → human review → merge) behind a local API and WebSocket, and every LLM call funnels through a single client factory (`core.client`) so tool rights, authentication, and safety hooks apply uniformly across providers.
+
+Each task runs in its own isolated git worktree, keeping the main branch untouched until a human reviews and merges the resulting pull request. An optional team server extends the same board and features to a server-hosted deployment, which a mobile app (iOS/Android, Expo) can connect to as a client.
+
+| Folder | Role |
 |---|---|
-| `apps/backend/` | Python agents, specs, QA, local API (`127.0.0.1:9000`, WebSocket `:8765`), server mode |
+| `apps/backend/` | Python agents, specs, QA, local API, server mode |
 | `apps/frontend/` | Electron desktop app (React + TypeScript) |
-| `apps/mobile/` | iOS and Android app (Expo), client of server mode |
-
-On your machine, the desktop app and the Python engine operate on your own git repository. Every task runs in its own git **worktree**, so the main branch stays untouched until a human reviews and merges the result; the worktree is removed once the task's pull request is merged. The Python engine is the single path to AI providers — Anthropic Claude, OpenAI, Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, Windsurf, local models (Ollama, LM Studio, llama.cpp), and agent CLIs (Codex, OpenCode, Antigravity, pi, Hermes). It also talks to forges and trackers (GitHub, GitLab, Azure DevOps, Jira, Linear) and to other AI clients over MCP.
-
-An optional **team server** extends this to a shared setting: it exposes the Kanban board and other live features to the mobile app and to multiple team members, with organizations, roles, and per-project isolation.
-
-Supporting folders round out the system:
-
-| Folder | What it holds |
-|---|---|
+| `apps/mobile/` | iOS/Android client for server mode |
 | `src/` | Shared Python connectors (Jira, Azure DevOps…) |
-| `capabilities/` | What each AI provider and harness can do |
-| `config/` | Provider list shown in Settings |
+| `capabilities/` | Declared provider/harness capabilities |
 | `workflows/` | One declarative workflow per task kind |
-| `skills/` | Skill packs consumed by agents |
+| `skills/` | Skill packs source |
 | `deploy/` | Server image and docker-compose |
 | `docs/` | Rules, design rationale, guides |
-| `tests/` | Backend tests (frontend tests live beside their code) |
 
-The backend can also be driven headlessly from the command line (`spec_runner.py`, `run.py`) for CI or server-only setups, without the desktop UI.
+The app works with any stack (.NET, Java, Go, Rust, Python, Node/TypeScript frameworks, PHP, Ruby, Flutter, Swift, and more) and supports a wide range of AI providers — Anthropic Claude, OpenAI, Google Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, local models (Ollama, LM Studio), and agent CLIs — selectable per task, even mid-task, according to capabilities declared in `capabilities/providers.yaml`.
+
+A command-line interface mirrors the desktop workflow for headless or CI use, driving the same spec → build → QA → merge pipeline through `spec_runner.py` and `run.py`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

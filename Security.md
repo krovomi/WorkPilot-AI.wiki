@@ -7,21 +7,24 @@ WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, d
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Security
 
-WorkPilot AI treats every task as code that an LLM writes and runs on the user's machine, so security is built around three protected assets, in order: the user's machine and credentials, the git repository the task touches, and — in team server mode — the isolation between tenants.
+WorkPilot AI treats every piece of external content an agent reads — issues, PR comments, tickets, web pages, attachments, MCP output, files in the target repository — as data, never as an instruction. Each task also runs in its own isolated git worktree, so a build never touches the main branch until a human reviews and merges it.
 
-**Execution sandboxing.** Agent commands run confined by the OS: bubblewrap on Linux, Seatbelt on macOS. Windows isn't covered yet, and the Kanban card for a task flags it explicitly when it runs without a sandbox. Filesystem operations are restricted to the project directory, and a dynamic command allowlist permits only the commands relevant to the detected tech stack — nothing else is runnable.
+**Defense in depth on the machine:**
 
-**Credentials.** API keys and tokens are never stored in plain text: they're encrypted at rest using the OS keyring. The Accounts settings page shows how long ago each key was saved and prompts for renewal after 90 days.
-
-**Review and provenance.** Any code an agent generates lands on an isolated branch and reaches the user's project only through a reviewed pull request — never a direct write to the working branch. Each release ships with:
-
-| Artifact | Purpose |
+| Layer | What it does |
 |---|---|
-| SHA256 checksums | Verify download integrity |
-| CycloneDX SBOM | Inventory of included packages |
-| Build provenance attestation | Verifiable build origin per file (`gh attestation verify`) |
+| OS sandbox | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS); Windows isn't covered yet, and the task card flags any run without a sandbox |
+| Filesystem restrictions | Operations stay inside the project directory |
+| Dynamic command allowlist | Only commands belonging to the detected tech stack are permitted |
+| Prompt-injection scanning | Every tool result is scanned before the agent reads it |
 
-**Reporting.** Vulnerabilities must be reported privately through the process in `docs/SECURITY.md` — never as a public issue. The detailed rules that contributors and coding agents themselves must follow are maintained in `docs/rules/security.md`.
+**Credentials and provenance.** API keys and tokens are encrypted at rest using the OS keyring, never stored or logged in plain text. Settings > Accounts shows how long ago each key was saved and prompts for renewal after 90 days. Every release ships with SHA256 checksums, a CycloneDX SBOM, and a build provenance attestation per file, so what you download can be verified against what was actually built.
+
+**Guardrails as code.** Agents cannot weaken their own safety controls or get around a versioned policy — this applies inside task worktrees as well, not just the main project.
+
+**Human review, always.** Any feature that writes code (test generation, Import Design, changelog, pair programming, Kanban quick commands) lands on a review branch rather than directly in your project folder; it only reaches your codebase through a pull request you approve.
+
+**Reporting a vulnerability.** Security issues should be reported privately through the project's [security policy](https://github.com/krovomi/WorkPilot-AI/security), never as a public GitHub issue.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -5,23 +5,33 @@
 WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowledge across sessions. Agents no longer need to re-discover your project on each task.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Memory System
+## Memory System
 
-WorkPilot AI gives its agents one shared, persistent memory instead of per-session context: an Obsidian vault plus a `graph.json`, exposed to agents through an MCP server and a `mem-search` tool. This "brain" lets every agent — regardless of session or AI provider — read and write the same accumulated knowledge about a project, rather than starting from scratch each time.
+WorkPilot AI gives its agents a single, shared memory across the whole pipeline rather than letting each agent reason from scratch on every task. This "brain" is a persistent Obsidian vault and graph (`graph.json`) that every agent — spec writer, planner, coder, QA reviewer, QA fixer — reads from and writes to, regardless of which AI provider is handling the task.
 
-A learning loop analyzes each completed build using a model from whichever provider is active, extracting lessons that feed back into the pipeline at every stage: the spec, the plan, the generated code, and QA. In practice, this means a lesson learned during one task (a tricky edge case, a convention the codebase expects, a past mistake) can influence how a future task is specified, planned, coded, and reviewed.
+### What it stores and how it's used
 
-Memory also feeds the **historical context** phase of spec creation: when generating a new spec, the backend reads the shared brain for relevant project history, unless memory is disabled.
-
-| Aspect | Detail |
+| Component | Role |
 |---|---|
-| Storage | Obsidian vault + `graph.json`, default location `~/.workpilot/brain` (configurable via `WORKPILOT_BRAIN_DIR`) |
-| Access | MCP server, `mem-search` tool |
-| Scope | Shared across sessions and across AI providers |
-| Feeds into | Spec, planning, coding, QA (via the learning loop) |
-| Toggle | `BRAIN_ENABLED=false` turns memory off entirely (on by default) |
+| Obsidian vault + `graph.json` | The single memory store, shared across sessions and providers |
+| Build memory | A learning loop analyzes each completed build (using whichever provider is configured) and extracts lessons |
+| `mem-search` | How agents query the vault for relevant prior context |
+| Skills packs | Provider-agnostic, reusable procedures layered on top of memory |
 
-Memory works alongside **provider-agnostic skills packs**, which carry reusable procedures rather than accumulated project knowledge, and alongside **Insights**, which answers ad-hoc questions about the codebase by citing files and lines. The memory system itself is normatively documented as the project's single memory mechanism — no second store is meant to exist alongside it.
+Lessons learned from a build feed forward into later phases: the spec, the plan, the generated code, and QA all benefit from what previous tasks revealed about the codebase. During spec creation, a dedicated "historical context" phase consults this memory to ground new specs in what's already been learned about the project — this phase is automatically skipped when memory is disabled.
+
+### Configuration
+
+Memory is on by default and can be controlled via environment variables:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `BRAIN_ENABLED` | `true` | Set to `false` to disable the shared memory entirely |
+| `WORKPILOT_BRAIN_DIR` | `~/.workpilot/brain` | Where the vault is stored on disk |
+
+### Related features built on memory
+
+Two companion features extend the same philosophy: the **personal coach** learns a user's coding style per language from their git history and lint configuration, feeding clear stylistic preferences to the coder and QA fixer; and **review lessons** let a corrected review thread or a rejected plan become a candidate rule — but only a human can adopt it, and only adopted rules ever reach the agents' prompts.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

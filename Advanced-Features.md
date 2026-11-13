@@ -5,33 +5,25 @@
 Mission Control, Arena Mode, Self-Healing, Voice Control, Batch Review Wizard, Multi-repo orchestration.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Beyond the core plan → code → QA → review pipeline, WorkPilot AI offers a set of advanced capabilities for teams that need more control, more proof, or more scale.
+## Advanced Features
 
-**Build strategies**
-- **Automatic split**: oversized plans break into small, grouped pull requests, stacked when they depend on each other.
-- **Best-of-N**: build the same task 2–4 times on different engines and pick the best result; nothing merges automatically.
-- **Multi-repo**: a single change can span several repositories, one real Kanban card per repo, sequenced by dependency order.
-- **Goal mode**: a task is "done" when a command you choose exits successfully (e.g. `dotnet test`), with protected paths and a spend/pass cap.
-- **Cross review**: a second AI provider re-reads the diff against the spec and must agree before the pull request proceeds.
+WorkPilot AI's build pipeline goes well beyond a single plan-then-code loop. Large tasks split themselves automatically into small, grouped pull requests, and **stacked tasks** let dependent work queue on top of a parent card. **Best-of-N** builds the same task on two to four engines and keeps the strongest result, calling in an arbiter when the variants disagree. **Multi-repo** changes can run across several repositories, each on the provider, model and effort you choose per task.
 
-**Proof and trust**
-- **Runtime verification**: the changed app is actually started and driven, with video proof and a comparison against the base branch.
-- **Hard gates**: invented dependencies, toothless tests and formal correctness checks all block a green result.
-- **Provenance**: which lines were AI-written (and by which model), an SBOM of added packages, and requirement-to-test traceability.
+Before anything is built, **plan rehearsal** replays the spec's plan against the base branch; after QA, a **red team** agent actively tries to break what was built, and a **migration guard** checks what the task's database migrations would do in production, across every stack. **Goal mode** treats a task as done only when a command you specify exits successfully, and **cross review** has a second AI provider independently check the diff against the spec.
 
-**Orchestration and benchmarking**
+Verification is proof-based, not opinion-based: runtime checks capture videos and compare behavior against the base branch, while hard gates catch invented packages, toothless tests, and unproven claims. Once merged, **PR follow-through** routes red CI checks or review threads back to the fixer — nothing is force-pushed or merged automatically. Every change carries **provenance**: which lines the AI wrote and with which model, a dependency SBOM, and requirement-to-test traceability.
 
-| Feature | Purpose |
+| Capability | What it does |
 |---|---|
-| Mission Control | Run several agents on one goal at once |
-| Agent terminals | Up to 12 parallel worktree sessions, driven by hand |
-| Arena / Bounty Board | Compare real competing engines on cost and quality |
-| Repo bench | Replay your own past tasks to measure engines objectively |
+| Automatic split / stacked tasks | Breaks big tasks into small, dependent PRs |
+| Best-of-N | Builds a task on multiple engines, keeps the best |
+| Multi-repo | Coordinates changes across several repositories |
+| Red team / migration guard | Attacks the build; checks migration safety |
+| Goal mode | Done when a command confirms it |
+| Cross review | A second AI engine reviews the diff |
+| Provenance | Tracks AI-written lines, dependencies, and test coverage |
 
-**Memory and knowledge**
-A shared Obsidian-backed memory vault lets every agent — across sessions and providers — read and write lessons; a learning loop feeds insights from each build back into future specs, plans, code and QA. Provider-agnostic **skills** packs extend what agents know how to do.
-
-These features sit on top of, and never bypass, the same pull-request review and git-worktree isolation guarantees that govern every other task.
+On top of this, **guardrails as code** enforce a versioned, layered policy that agents cannot bypass — even inside isolated task worktrees — and every tool result is scanned for prompt injection before an agent ever reads it.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

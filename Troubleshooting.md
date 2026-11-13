@@ -5,31 +5,29 @@
 Common issues, diagnostic commands, log locations, and how to open a good bug report.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Common issues and where to look
+## Troubleshooting
 
-WorkPilot AI centralizes troubleshooting guidance in a few dedicated places rather than scattering fixes across the codebase.
+WorkPilot AI ships with a few built-in paths for diagnosing problems before escalating.
 
-- **Installation and setup**: step-by-step install, provider setup, and Windows-specific notes (including troubleshooting) live in `docs/INSTALLATION.md`.
-- **Recurring problems**: `docs/architecture/troubleshooting.md` documents common problems and points to where to investigate them in the codebase.
-- **CI failures**: a red CI run should be fixed at the root cause — no skipped, disabled, or quarantined tests, and no empty commits just to retrigger a run.
+**Installation and setup.** Step-by-step install instructions, provider connection issues, and Windows-specific notes are collected in [docs/INSTALLATION.md](../docs/INSTALLATION.md). If a provider shows as disconnected, check the first-run wizard's connection status first — it reports honestly which providers are actually reachable rather than assuming configuration succeeded.
 
-## Build and QA stalls
+**Build and task issues.** For a task stuck or behaving unexpectedly, the CLI exposes inspection and control points: `python run.py --spec 001 --review` shows what changed, `--qa-status` shows where QA validation stands, and `--discard` abandons a build cleanly. A task can be paused (`Ctrl+C` once, or a `PAUSE` file in the spec directory) and resumed without re-running completed phases.
 
-If a build pauses mid-task, use `Ctrl+C` once to pause and add instructions, or twice to exit immediately. From the CLI, the file-based equivalent is creating a `PAUSE` file in the spec directory and writing guidance to `HUMAN_INPUT.md` — only a human can write that file, and WorkPilot archives it with a timestamp once consumed. A running task can also be redirected without pausing it via `--steer`.
+**Workspace state.** Because every task runs in its own git worktree under `.workpilot/worktrees/tasks/<spec>/`, a broken or stale workspace can usually be isolated and discarded without touching the main branch. The Kanban's **Purge** function reclaims disk space held by worktrees of finished cards.
 
-During QA validation, an issue that keeps recurring across fix passes escalates to a human by writing `QA_ESCALATION.md` before the iteration budget (set by the QA phase's effort level) runs out; feedback from a person then opens a new budget.
+**CI failures.** A red build on a task branch surfaces in its own Kanban column (**Red Build**), and a red check or review thread on an opened PR is routed back to the QA fixer automatically rather than requiring manual intervention.
 
-## Platform-specific caveats
+**Verification before reporting success.** `pnpm verify` runs the same checks as CI (lint, formatting, targeted tests, typecheck) locally before pushing, which is the fastest way to confirm whether a failure is environmental or a real regression.
 
-| Symptom | Cause / fix |
+| Symptom | Where to look |
 |---|---|
-| Garbled text or file errors on Windows | Windows does not default to UTF-8; code must open files with explicit `encoding="utf-8"` |
-| iOS build fails or hangs | iOS can only be built on macOS; this is reported as non-verifiable rather than retried |
-| Hook or lint failure blocks a commit/push | Fix the underlying issue rather than bypassing with `--no-verify` or skip flags; these exist for local iteration only, never to push a weakened check |
+| Provider won't connect | First-run wizard / Settings > Accounts |
+| Install or platform issue | `docs/INSTALLATION.md` |
+| Task stuck or unclear state | `run.py --spec <id> --review` / `--qa-status` |
+| CI red on a task branch | **Red Build** column on the Kanban |
+| Local check before pushing | `pnpm verify` |
 
-## Reporting a vulnerability
-
-Security issues must never be filed as a public GitHub issue. Follow the process in `docs/SECURITY.md`, which also lists supported versions.
+To report a security vulnerability, never use a public issue — follow the process in `docs/SECURITY.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
