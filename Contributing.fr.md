@@ -25,6 +25,7 @@ Avant de toucher au code, gardez ces règles en tête (extraites de `CLAUDE.md`)
 - **Abstraction cross-plateforme** — jamais `process.platform` directement. Utilisez les modules `platform/`
 - **Pas d'estimations temporelles** — utilisez la priorité, pas l'estimation en heures
 - **PRs vers `develop`** — la branche cible par défaut est `develop`, pas `main`
+- **Releases automatiques** — le pilote de release (`release-autopilot.yml`) ouvre `release/vX.Y.Z` → `main` quand `develop` est calme depuis 2 heures (au plus une version par jour) et la fusionne par commit de merge quand elle est verte. Le niveau vient du titre de votre PR (`feat:` → mineure, `fix:` → patch, `feat!:` ou pied `BREAKING CHANGE:` → majeure) et de votre fragment `changelog.d/` ; un label `semver:major|minor|patch|none` le remplace. Détails : [`docs/RELEASE.md`](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/RELEASE.md)
 
 ---
 

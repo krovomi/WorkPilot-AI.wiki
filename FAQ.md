@@ -159,6 +159,9 @@ Yes — the code is modular. See `apps/backend/integrations/` and Claude/OpenAI 
 ### Are updates automatic?
 Yes, on desktop — WorkPilot AI checks periodically and offers the update in a banner. You can disable in **Settings → Advanced → Auto-update**.
 
+### How often is a new version published?
+At most once a day, on its own. Merged pull requests collect on `develop`; once `develop` has had no merge for 2 hours and the previous version is at least 24 hours old, the release autopilot computes the version from the merged pull requests (`feat` → minor, `fix` or a dependency bump → patch, a breaking change → major), opens the release pull request into `main` and merges it once CI is green. Documentation, CI or test changes alone never start a version.
+
 ### Stable release vs beta?
 - **Stable**: recommended for everyone
 - **Beta**: early features, potentially unstable

@@ -159,6 +159,9 @@ Oui — le code est modulaire. Voir `apps/backend/integrations/` et le code de C
 ### Les mises à jour sont-elles automatiques ?
 Oui, sur desktop — WorkPilot AI vérifie périodiquement et propose la mise à jour en bannière. Vous pouvez désactiver dans **Paramètres → Avancé → Auto-update**.
 
+### À quelle fréquence sort une nouvelle version ?
+Au plus une fois par jour, toute seule. Les PR fusionnées s'accumulent sur `develop` ; quand `develop` n'a reçu aucune fusion depuis 2 heures et que la version précédente a au moins 24 heures, le pilote de release calcule la version à partir des PR fusionnées (`feat` → mineure, `fix` ou mise à jour de dépendance → patch, changement incompatible → majeure), ouvre la PR de release vers `main` et la fusionne dès que la CI est verte. Des changements de documentation, de CI ou de tests seuls ne déclenchent jamais de version.
+
 ### Release stable vs beta ?
 - **Stable** : recommandé pour tous
 - **Beta** : fonctionnalités en avant-première, potentiellement instable
