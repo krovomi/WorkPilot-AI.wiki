@@ -96,6 +96,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/provenance` | [apps/backend/provenance](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/provenance) |
 | `backend/qa` | [apps/backend/qa](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/qa) |
 | `backend/qa_promotion` | [apps/backend/qa_promotion](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/qa_promotion) |
+| `backend/rea` | [apps/backend/rea](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/rea) |
 | `backend/red_team` | [apps/backend/red_team](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/red_team) |
 | `backend/regression_guardian` | [apps/backend/regression_guardian](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/regression_guardian) |
 | `backend/release_coordinator` | [apps/backend/release_coordinator](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/release_coordinator) |
