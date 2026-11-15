@@ -39,6 +39,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/context_mesh` | [apps/backend/context_mesh](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/context_mesh) |
 | `backend/context_mgmt` | [apps/backend/context_mgmt](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/context_mgmt) |
 | `backend/core` | [apps/backend/core](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/core) |
+| `backend/cost_budget` | [apps/backend/cost_budget](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/cost_budget) |
 | `backend/cost_intelligence` | [apps/backend/cost_intelligence](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/cost_intelligence) |
 | `backend/cross_review` | [apps/backend/cross_review](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/cross_review) |
 | `backend/dashboard` | [apps/backend/dashboard](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/dashboard) |
