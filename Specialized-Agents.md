@@ -13,6 +13,7 @@ Beyond the main pipeline (Planner / Coder / QA), WorkPilot AI ships a library of
 | `architecture_visualizer` | [apps/backend/prompts/architecture_visualizer.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/architecture_visualizer.md) | Analysis |
 | `competitor_analysis` | [apps/backend/prompts/competitor_analysis.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/competitor_analysis.md) | Roadmap |
 | `complexity_assessor` | [apps/backend/prompts/complexity_assessor.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/complexity_assessor.md) | Pipeline |
+| `design_to_code_iteration` | [apps/backend/prompts/design_to_code_iteration.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/design_to_code_iteration.md) | Other |
 | `followup_planner` | [apps/backend/prompts/followup_planner.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/followup_planner.md) | Followup |
 | `ideation_code_improvements` | [apps/backend/prompts/ideation_code_improvements.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/ideation_code_improvements.md) | Ideation |
 | `ideation_code_quality` | [apps/backend/prompts/ideation_code_quality.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/ideation_code_quality.md) | Ideation |
@@ -55,7 +56,7 @@ Beyond the main pipeline (Planner / Coder / QA), WorkPilot AI ships a library of
 | `pr_structural` | [apps/backend/prompts/github/pr_structural.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_structural.md) | GitHub |
 | `pr_template_filler` | [apps/backend/prompts/github/pr_template_filler.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/prompts/github/pr_template_filler.md) | GitHub |
 
-_Auto-generated from `apps/backend/prompts/` · 47 agents._
+_Auto-generated from `apps/backend/prompts/` · 48 agents._
 <!-- AUTOGEN:AGENTS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->

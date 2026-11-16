@@ -12,6 +12,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/agent_endpoints` | [apps/backend/agent_endpoints](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/agent_endpoints) |
 | `backend/agent_health` | [apps/backend/agent_health](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/agent_health) |
 | `backend/agent_runtime` | [apps/backend/agent_runtime](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/agent_runtime) |
+| `backend/agent_snapshots` | [apps/backend/agent_snapshots](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/agent_snapshots) |
 | `backend/agent_trace` | [apps/backend/agent_trace](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/agent_trace) |
 | `backend/agents` | [apps/backend/agents](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/agents) |
 | `backend/analysis` | [apps/backend/analysis](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/analysis) |
@@ -44,6 +45,8 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/cross_review` | [apps/backend/cross_review](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/cross_review) |
 | `backend/dashboard` | [apps/backend/dashboard](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/dashboard) |
 | `backend/dependency_guard` | [apps/backend/dependency_guard](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/dependency_guard) |
+| `backend/deploy_watch` | [apps/backend/deploy_watch](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/deploy_watch) |
+| `backend/design_to_code` | [apps/backend/design_to_code](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/design_to_code) |
 | `backend/doc_drift_detector` | [apps/backend/doc_drift_detector](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/doc_drift_detector) |
 | `backend/doc_languages` | [apps/backend/doc_languages](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/doc_languages) |
 | `backend/docintel` | [apps/backend/docintel](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/docintel) |
