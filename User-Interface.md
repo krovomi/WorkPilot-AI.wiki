@@ -19,6 +19,7 @@ The sidebar gives access to all features. Here are the most important ones for a
 | **Architecture Visualizer** | Dependency and module graphs |
 | **Changelog** | Auto-generated release notes |
 | **Analytics** | Cost, consumption, execution time |
+| **Code migration** | Framework, version and language migrations, planned here and applied by a Kanban task |
 | **Settings** | AI providers, integrations, preferences |
 
 Since 1.3.4, views that overlap are grouped into **tabbed hubs** (agent history, costs and
@@ -26,6 +27,10 @@ estimation, MCP tools, project context, Git impact and history, docs and drift, 
 refactoring, arena): no view is removed, and a view opened from the command palette or a
 notification opens in its hub, on its tab. On a team server, the iOS and Android app follows the
 same Kanban from your phone.
+
+The menu is yours: drag a page onto another space of the rail, reorder the pins of « My menu », or use **Customize the menu** (up, down, move to a space, move the space) with the mouse or the keyboard; **Restore the original order** keeps your pins and hidden pages. Drag the right edge of the menu to widen or narrow it (240 to 480 px, double-click resets it, Tab then the arrows from the keyboard). On a team server, the menu you arranged follows you on every computer.
+
+![Customize the menu](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/menu-customize.png)
 
 Since 1.4.0, every module and every Settings page share **one UI charter**, taken from Visual to Code: a header with its group as kicker, pill tabs with counters, cards with a coloured rail, a command bar at the bottom with a single primary button, in every theme and both languages.
 
@@ -46,6 +51,8 @@ Since 1.4.0, every module and every Settings page share **one UI charter**, take
 | **Human Review** | Results ready for your review |
 | **Done** | Merged or PR created |
 | **Red Build** | Shown when the project's CI has run on a task branch: a red run moves the card here and starts an automatic repair, up to three times |
+
+The toolbar holds on one line from 1,280 px wide: refresh, search, filters, saved views and the quick command. Its « ⋯ » menu holds **Multi-repo** (one change across several repositories, one card per repository) and **Purge** (frees the disk space held by the worktrees of finished cards), each with a sentence saying what it does. While a task runs, the red **Stop all agents** button at the foot of the rail (Ctrl+Shift+.) pauses every running task.
 
 ### Split tasks
 
@@ -162,6 +169,14 @@ Pick a file and a mode (coverage gaps, unit, E2E, TDD): the four steps of the ru
 
 ---
 
+## 🔁 Code migration
+
+In the Toolbox, **Code migration** analyses a framework, version or language migration on any stack (.NET, Java, Kotlin, Angular, Vue, React, TypeScript, Python, Go, Rust…). Pick an example or write your own sentence: the page shows the stack it detected, the target (the last stack named: « from React to Vue » targets Vue), whether the planner knows the migration, its risk and its phases and steps. **Create the Kanban task** hands that plan to a task, which migrates in an isolated worktree with the usual spec, plan, code and QA; the page itself never changes the project.
+
+![Code migration](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/code-migration.png)
+
+---
+
 ## 🏗 Architecture Visualizer
 
 **Interactively** generates:
@@ -212,14 +227,28 @@ Settings are grouped by theme (project, integrations and connections, interface 
 
 | Section | Contents |
 |---------|----------|
-| **AI Providers** | Add/remove profiles, default model, per phase |
+| **AI accounts** | Every provider as a card (how it signs in, whether it answers, usage, age of its key), default provider, automatic failover chain |
 | **Agent Tools → MCP Servers** | Enable/disable MCPs (Chrome DevTools, grepai, custom) |
 | **Integrations** | GitHub, GitLab, Azure DevOps, Linear, Jira, Teams |
 | **Kanban** | Custom columns, automations |
 | **Memory** | Graphiti activation, embedder provider |
 | **Appearance** | Theme, language, font |
-| **Security** | Allowlist, sandbox settings |
+| **Security & performance** | Agent guardrails, anomaly detection (trust score), sandbox: snapshots and rollback, restricted write mode, limits per session |
 | **Diagnostics** | Connection tests, dependency versions |
+
+---
+
+### AI accounts
+
+The page sums up how many providers are connected, which one is the default, whether automatic failover is on and what needs attention, then lists every provider with search and filters (connected, to connect, needs attention). The **Auto failover** tab orders the chain a task follows when it hits a limit or loses its connection. See [AI providers](AI-Providers).
+
+![AI accounts](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/ai-accounts.png)
+
+### Sandbox
+
+Before each agent session the task's worktree is saved as a hidden git commit; a session stopped by the anomaly watch is rolled back to it. Restricted mode lets the agent write only the paths you list, and limits per session cap the files written, their size and more. See [Security](Security).
+
+![Sandbox](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sandbox.png)
 
 ---
 

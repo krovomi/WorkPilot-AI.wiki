@@ -44,4 +44,16 @@ A first-run wizard walks through setting up any provider and reports honestly wh
 
 ---
 
+## AI accounts and automatic failover
+
+**Settings → AI accounts** sums up how many providers are connected, which one is the default, whether automatic failover is on and what needs attention. Each provider is a card that says how it signs in (sign-in, CLI, API key, local), whether it answers (a connected provider never tested is tested once, quietly), its usage and the age of its key, with a search and filters (connected, to connect, needs attention).
+
+![AI accounts](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/ai-accounts.png)
+
+The **Auto failover** tab orders a chain of entries: each Claude account, each API profile, and each provider without an account of its own here (Copilot through `gh`, a key in the settings, Ollama, an agent CLI). A task stopped by a rate limit or a lost connection resumes on the next usable entry, through the same path as « Resume with… », at the phase where it stopped; the task's log says from where to where it moved. An entry already tried for that task is skipped for 6 hours, an entry you removed from the chain keeps its place, and a task moves at most 6 times. Design: [provider-failover.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/provider-failover.md).
+
+**Plan names.** The usage breakdown shows each account's plan as the provider reports it: Claude Pro, Max 5x or Max 20x (read from Claude Code's sign-in), ChatGPT Plus or Pro (Codex CLI), Copilot Free, Pro, Pro+, Business or Enterprise, Windsurf, Cursor. An account billed by API key says « API key · pay as you go »; a provider that does not name its plan shows « Subscription ». Nothing is guessed and no extra network call is made.
+
+---
+
 ➡️ Continue: [Memory system](Memory-System)

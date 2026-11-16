@@ -22,6 +22,12 @@ Le **Mission Control** est un **dashboard multi-agents** inspiré des salles de 
 - Surveiller un batch de 20 PR Reviews automatiques
 - Voir l'état d'un Self-Healing en cours sur plusieurs incidents simultanés
 
+### Vagues d'exécution
+Mission Control regroupe les specs du backlog et de la file en vagues qui ne partagent aucun fichier, d'après leurs plans et ce que leurs worktrees ont déjà modifié, quelle que soit la langue (un manifeste de dépendances ou un lockfile pèse plus). Il montre le plan vague par vague, l'ordre de merge, les paires les plus risquées, les cycles de dépendances et une spec qui dérive hors de son plan ; **Exécuter dans l'ordre optimal** lance chaque vague par le démarrage habituel des tâches, chacune avec son provider, dans la limite des tâches parallèles du projet, et replanifie le reste à chaque vague. Aucun modèle n'est appelé. Conception : [execution-waves.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/execution-waves.md).
+
+### Mode Essaim
+Quand **Paramètres → Mode Essaim** est actif, les sous-tâches que le plan permet de mener côte à côte sont construites en même temps, chacune dans son propre worktree, et fusionnées dans la branche de la tâche après chaque vague ; une sous-tâche en conflit revient au codeur de la tâche. Conception : [swarm.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/swarm.md).
+
 ---
 
 ## 🎮 Arena Mode
@@ -49,13 +55,13 @@ Le **Mission Control** est un **dashboard multi-agents** inspiré des salles de 
 
 ## 👥 Pair Programming
 
-Mode de **programmation en binôme** avec une IA en temps réel.
+Mode de **programmation en binôme** avec une IA participante.
 
-- Vous codez dans votre éditeur
-- L'IA **commente, suggère, challenge** en streaming
-- Conversation-driven : vous pouvez discuter du design avant d'implémenter
-- Changements appliqués uniquement sur votre validation
-- Idéal pour explorer une nouvelle API ou un framework inconnu
+- Dans une salle, **Inviter l'IA** ajoute WorkPilot IA, qui répond à chaque message avec le fournisseur et le modèle choisis pour la page (tous les providers)
+- Elle lit la conversation et le fichier de la salle, choisi dans le projet ouvert
+- Un bloc de code qu'elle propose s'affiche comme **suggestion** sur ce fichier, sans rien écrire
+- La salle dit qu'elle reste sur cet ordinateur
+- Sur un projet du serveur, un message du chat d'équipe qui mentionne `@ia` reçoit une réponse de l'IA, marquée 🤖, calculée par l'app de son auteur avec le fournisseur de sa page Insights
 
 ---
 
@@ -204,6 +210,14 @@ L'agent connaît les **breaking changes** documentés et les applique par phases
 Depuis la 1.4.0, la page analyse le projet, montre la stack source détectée et le plan, puis crée
 une tâche Kanban qui fait la migration dans un worktree isolé : plus de migration annoncée « en file
 d'attente » qui ne s'exécutait jamais.
+
+La page affiche désormais le plan qu'elle a fait : la stack détectée, la cible (la dernière stack
+nommée dans la phrase : « de React vers Vue » vise Vue), si le plan est connu, son risque, ses phases
+et ses étapes ; la tâche Kanban créée depuis la page les reçoit dans sa description. Une stack dont
+le framework reste est planifiée par ses langages (une app React passée de JavaScript à TypeScript,
+un service Java converti en Kotlin).
+
+![Migration de code](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/code-migration.png)
 
 ---
 

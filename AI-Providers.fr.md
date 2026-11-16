@@ -61,21 +61,18 @@ AZURE_OPENAI_ENDPOINT=https://xxx.openai.azure.com
 
 ## 👥 Multi-profils & bascule automatique
 
-C'est une des fonctionnalités les plus appréciées : **enregistrer plusieurs profils** (même fournisseur ou fournisseurs différents) et laisser WorkPilot AI **basculer automatiquement** quand un compte atteint son rate limit.
+C'est une des fonctionnalités les plus appréciées : **enregistrer plusieurs comptes** (même fournisseur ou fournisseurs différents) et laisser WorkPilot AI **basculer automatiquement** quand un compte atteint sa limite ou perd sa connexion.
 
-### Créer plusieurs profils
-1. **Paramètres → Fournisseurs IA → Ajouter un profil**
-2. Nommez le profil (ex : « Claude perso », « Claude équipe », « OpenAI fallback »)
-3. Ajoutez autant de profils que nécessaire
+### La page Comptes IA
+**Paramètres → Comptes IA** dit combien de providers sont connectés, lequel est par défaut, si le basculement automatique est actif et ce qui demande attention. Chaque provider est une carte qui dit comment il se connecte (connexion, CLI, clé d'API, local), s'il répond (un provider connecté jamais testé l'est une fois, discrètement), son usage et l'âge de sa clé, avec une recherche et des filtres (connectés, à connecter, à vérifier).
+
+![Comptes IA](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/ai-accounts.png)
 
 ### Comment la bascule fonctionne
-`profile-scorer.ts` évalue chaque profil selon :
-- **Disponibilité** (pas en cooldown rate limit)
-- **Usage récent** (équilibrage de charge)
-- **Modèle compatible** avec la tâche
-- **Coût estimé**
+L'onglet **Basculement auto** ordonne une chaîne : chaque compte Claude, chaque profil API, et chaque provider sans compte à lui ici (Copilot par `gh`, une clé dans les réglages, Ollama, un CLI d'agent). Une tâche arrêtée par une limite ou une connexion perdue reprend sur l'entrée utilisable suivante, par le même chemin que « Reprendre avec… », à la phase où elle s'est arrêtée ; le journal de la tâche dit d'où vers où elle est passée. Une entrée déjà essayée pour cette tâche est sautée pendant 6 heures, une entrée retirée de la chaîne garde sa place, et une tâche change au plus 6 fois. Conception : [provider-failover.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/provider-failover.md).
 
-Quand un profil atteint son rate limit, il est marqué en cooldown et le scoreur choisit automatiquement le suivant — le tout **sans interruption** de la tâche en cours.
+### Nom du forfait
+La répartition de l'utilisation affiche le forfait de chaque compte tel que le fournisseur l'indique : Claude Pro, Max 5x ou Max 20x (lu dans la connexion de Claude Code), ChatGPT Plus ou Pro (Codex CLI), Copilot Free, Pro, Pro+, Business ou Enterprise, Windsurf, Cursor. Un compte facturé par clé d'API dit « Clé API · à l'usage » ; un fournisseur qui ne nomme pas son forfait affiche « Abonnement ». Rien n'est deviné et aucun appel réseau n'est ajouté.
 
 ### Stockage sécurisé
 - **macOS** : Keychain

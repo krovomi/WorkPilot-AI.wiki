@@ -81,6 +81,16 @@ Les réponses sont injectées dans le contexte des agents, réduisant la redonda
 ### Oubli / invalidation
 Certaines connaissances deviennent **obsolètes** (ex : décision révoquée dans une spec ultérieure). Graphiti gère l'**invalidation temporelle** : les nœuds périmés sont marqués et exclus des requêtes par défaut.
 
+### Journal, corbeille et épingles
+Chaque décision sur la mémoire d'un projet (créée, modifiée, oubliée, restaurée, épinglée, fusionnée, archivée) est une ligne d'un journal en clair rangé dans le cerveau partagé, avec son auteur (vous, un agent, la synchronisation, le learning loop) et sa raison ; chaque mémoire a son historique.
+
+- **Oublier** met la note à la corbeille pendant 30 jours, d'où **Restaurer** la remet en place (avec un avertissement si elle contredit une mémoire actuelle).
+- **Épingler** (50 par projet) la protège de toute suppression automatique.
+- L'onglet **Cycle de vie** de Contexte montre le journal ; l'onglet Mémoires porte les actions sur chaque mémoire.
+- Une note reçue d'une synchronisation d'équipe qui contredit une note du projet (« toujours » contre « jamais », deux valeurs pour un même réglage, deux recommandations opposées) est repérée sans modèle, hors ligne. Les cas sûrs se règlent seuls (la note épinglée, le pattern le plus sûr ou la note bien plus récente l'emporte) ; les autres attendent côte à côte que vous gardiez l'une, écriviez la note canonique ou disiez que ce n'est pas un conflit. Un modèle peut donner son avis sur demande, sans jamais trancher.
+
+Conception : [memory-lifecycle.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/memory-lifecycle.md).
+
 ---
 
 ## 🔍 Questions typiques que Graphiti aide à répondre

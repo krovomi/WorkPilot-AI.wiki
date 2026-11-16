@@ -123,6 +123,24 @@ Migrer un projet d'une version/framework à une autre **en gérant les breaking 
 - Webpack → Vite
 - Enzyme → React Testing Library
 
+La page **Migration de code** (Boîte à outils) montre le plan avant toute modification : stack détectée, cible, risque, phases et étapes ; « Créer la tâche Kanban » le confie à une tâche qui migre dans un worktree isolé.
+
+---
+
+## 🔬 REA : ce qu'un build livré expose
+
+[REA](https://github.com/morluto/rea) (npm `rea-agents`) lit un build sans le lancer. WorkPilot en épingle une version (installée en un clic depuis **Outils CLI**) et n'exécute que ses lectures statiques, sans shell ni identifiants.
+
+- **Porte « Exposition de l'artefact »** — après la QA, REA lit la sortie de build laissée par la tâche (bundle Electron ou Tauri, APK, build web et ses source maps, dossier `publish` .NET, jar, wheel, exécutable Rust…) et signale ce qu'elle expose. Par défaut elle prévient ; en `strict`, ou quand le workflow déclare la porte dure `artifact-exposure`, un check exposé au seuil renvoie la tâche au fixer. Le Release Train passe par la même étape `exposure` avant de déployer chaque service.
+- **API publique .NET gardée pendant une migration** — après la QA d'une tâche .NET, chaque bibliothèque touchée est construite avant et après la tâche dans des copies jetables et REA compare les deux assemblies : un membre public retiré, rendu interne, renommé ou dont la signature change est signalé. La porte bloque pendant une migration .NET préparée par WorkPilot, ou quand le workflow déclare `public-api-stable`.
+- Ce que REA n'a pas pu trancher ne bloque jamais, et une vérification qui n'a pas pu tourner n'est jamais comptée comme réussie. Conception : [rea.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/rea.md).
+
+---
+
+## 🪟 WinDev, WebDev et WinDev Mobile
+
+Un projet sauvegardé au format texte (option Git, version 25 et plus) reçoit les skills `wlangage` et `windev-text-format`, et chaque agent du Kanban sait qu'il ne modifie que le code WLangage, jamais les propriétés que seul l'éditeur produit ni les fichiers binaires ; ce que seul l'éditeur sait faire devient une étape « À faire dans l'éditeur WinDev ». Une porte de la QA compare chaque fichier WinDev changé à sa version d'avant la tâche et renvoie au fixer tout ce que seul l'éditeur sait écrire (binaire modifié, contrôle ou élément inventé, `procedure_id` en double, fichier qui ne se lit plus). Le WLangage est coloré dans la vue des diffs et peut être traduit vers les autres langages ; un projet au format natif est signalé au lieu d'être deviné, et la compilation et les tests restent à lancer dans WinDev. Conception : [windev.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/windev.md).
+
 ---
 
 ## 📚 Documenter

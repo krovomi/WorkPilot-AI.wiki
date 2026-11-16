@@ -19,6 +19,7 @@ Le menu latéral donne accès à toutes les fonctionnalités. Voici les plus imp
 | **Architecture Visualizer** | Graphes de dépendances et de modules |
 | **Changelog** | Notes de version générées automatiquement |
 | **Analytics** | Coût, consommation, temps d'exécution |
+| **Migration de code** | Migrations de framework, de version et de langage, planifiées ici et appliquées par une tâche Kanban |
 | **Formula Lab** | Estimation coût/succès par Fournisseur × Modèle × Effort |
 | **Agent Coach** | Conseils coût/modèle basés sur l'usage réel |
 | **Carbon Profiler** | Empreinte énergie/carbone des exécutions |
@@ -31,6 +32,10 @@ dérive, dette et refactoring, arène) : aucune vue n'est retirée, une vue ouve
 commandes ou une notification s'ouvre dans son hub, sur son onglet. Sur un serveur d'équipe,
 l'[app mobile](Advanced-Features.fr#-app-mobile-ios-et-android) suit le même Kanban depuis
 iPhone et Android.
+
+Le menu vous appartient : glissez une page sur un autre espace du rail, réordonnez les épingles de « Mon menu », ou passez par **Personnaliser le menu** (monter, descendre, déplacer vers un espace, déplacer l'espace) à la souris comme au clavier ; **Rétablir l'ordre d'origine** garde vos épingles et vos pages masquées. Glissez le bord droit du menu pour l'élargir ou le rétrécir (de 240 à 480 px, double-clic pour revenir à la largeur par défaut, Tab puis les flèches au clavier). Sur un serveur d'équipe, le menu arrangé vous suit sur chacun de vos postes.
+
+![Personnaliser le menu](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/menu-customize.png)
 
 Depuis la 1.4.0, tous les modules et toutes les pages de paramètres partagent **une seule charte UI**, reprise de « Visuel vers Code » : un en-tête avec son groupe en kicker, des onglets en pastilles avec compteurs, des cartes à rail coloré, une barre de commande en bas avec un seul bouton principal, dans tous les thèmes et les deux langues.
 
@@ -51,6 +56,8 @@ Depuis la 1.4.0, tous les modules et toutes les pages de paramètres partagent *
 | **Revue humaine** | Résultats prêts pour votre revue |
 | **Terminé** | Fusionné ou PR créée |
 | **Build rouge** | Visible quand la CI du projet a tourné sur une branche de tâche : un run rouge y déplace la carte et lance une réparation automatique, jusqu'à trois fois |
+
+La barre d'outils tient sur une ligne dès 1 280 px de large : rafraîchir, recherche, filtres, vues enregistrées et commande rapide. Son menu « ⋯ » contient **Multi-dépôts** (un changement sur plusieurs dépôts, une carte par dépôt) et **Purger** (libère la place prise par les worktrees des cartes terminées), chacun avec une phrase qui dit à quoi il sert. Tant qu'une tâche tourne, le bouton rouge **Arrêter tous les agents** au pied du rail (Ctrl+Maj+.) met en pause chaque tâche en cours.
 
 ### Tâches découpées
 
@@ -167,6 +174,14 @@ Choisissez un fichier et un mode (gaps de couverture, unitaires, E2E, TDD) : les
 
 ---
 
+## 🔁 Migration de code
+
+Dans la Boîte à outils, **Migration de code** analyse une migration de framework, de version ou de langage sur n'importe quelle stack (.NET, Java, Kotlin, Angular, Vue, React, TypeScript, Python, Go, Rust…). Choisissez un exemple ou écrivez votre phrase : la page montre la stack détectée, la cible (la dernière stack nommée : « de React vers Vue » vise Vue), si le planificateur connaît la migration, son risque, ses phases et ses étapes. **Créer la tâche Kanban** confie ce plan à une tâche, qui migre dans un worktree isolé avec la spec, le plan, le code et la QA habituels ; la page elle-même ne modifie jamais le projet.
+
+![Migration de code](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/code-migration.png)
+
+---
+
 ## 🏗 Architecture Visualizer
 
 Génère **interactivement** :
@@ -217,14 +232,28 @@ Les paramètres sont groupés par thème (projet, intégrations et connexions, i
 
 | Section | Contenu |
 |---------|---------|
-| **Fournisseurs IA** | Ajout/suppression de profils, modèle par défaut, par phase |
+| **Comptes IA** | Chaque provider en carte (connexion, réponse, usage, âge de la clé), provider par défaut, chaîne de basculement automatique |
 | **Agent Tools → MCP Servers** | Activer/désactiver MCP (Chrome DevTools, grepai, custom) |
 | **Intégrations** | GitHub, GitLab, Azure DevOps, Linear, Jira, Teams |
 | **Kanban** | Colonnes personnalisées, automatisations |
 | **Mémoire** | Activation Graphiti, fournisseur embedder |
 | **Apparence** | Thème, langue, police |
-| **Sécurité** | Allowlist, paramètres de sandbox |
+| **Sécurité et performance** | Garde-fous des agents, détection d'anomalies (score de confiance), bac à sable : instantanés et retour arrière, mode d'écriture restreint, limites par session |
 | **Diagnostic** | Tests de connexion, version des dépendances |
+
+---
+
+### Comptes IA
+
+La page dit combien de providers sont connectés, lequel est par défaut, si le basculement automatique est actif et ce qui demande attention, puis liste chaque provider avec une recherche et des filtres (connectés, à connecter, à vérifier). L'onglet **Basculement auto** ordonne la chaîne qu'une tâche suit quand elle atteint une limite ou perd sa connexion. Voir [Fournisseurs IA](AI-Providers.fr).
+
+![Comptes IA](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/ai-accounts.png)
+
+### Bac à sable
+
+Avant chaque session d'agent, le worktree de la tâche est enregistré comme un commit git caché ; une session arrêtée par la surveillance des anomalies y revient. Le mode restreint ne laisse l'agent écrire que dans les chemins listés, et les limites par session plafonnent le nombre de fichiers écrits, leur taille, etc. Voir [Sécurité](Security.fr).
+
+![Bac à sable](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sandbox.png)
 
 ---
 

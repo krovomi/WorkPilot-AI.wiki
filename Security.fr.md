@@ -270,18 +270,32 @@ Pour un contrôle total, combinez :
 
 ---
 
+## 📸 Instantanés, score de confiance et arrêt d'urgence
+
+Ces gardes fonctionnent de la même façon avec tous les providers (SDK Claude, Codex, Copilot, OpenCode, pi, agents ACP, OpenAI, Google, modèles compatibles et locaux) et toutes les stacks.
+
+- **Instantanés et retour arrière** — avant chaque session d'agent (planification, codage, QA), le worktree de la tâche est enregistré comme un commit git caché ; les fichiers ignorés (`node_modules`, `bin`, `obj`, `.venv`…) ne sont pas copiés. La carte d'une tâche en pause liste ses instantanés et en restaure un après confirmation ; l'état remplacé est gardé comme instantané lui aussi.
+- **Score de confiance** — chaque session démarre à 100 et chaque anomalie le fait baisser : chemin hors du projet ou dans le système (−30), suppression de masse (−25), commande dangereuse (−20), accès à un secret ou à l'historique git (−20), accès réseau, configuration de sécurité modifiée… Au seuil de pause (40 par défaut) ou en dessous, la tâche se met en pause et une notification dit pourquoi ; au seuil d'arrêt (20) ou en dessous, la session est arrêtée et son instantané restauré. La carte affiche le score et ce qui l'a fait baisser.
+- **Mode d'écriture restreint** — l'agent n'écrit que dans les chemins listés (les fichiers de la tâche restent modifiables) ; les limites par session plafonnent le nombre de fichiers écrits, le plus gros fichier, etc.
+- **Coupe-circuit** — un agent qui fait cinq fois le même appel d'outil avec les mêmes arguments et obtient le même résultat, sans modifier de fichier, est mis en pause ; la carte nomme l'outil.
+- **Arrêter tous les agents** — le bouton rouge au pied du menu tant qu'une tâche tourne (Ctrl+Maj+.) met en pause chaque tâche en cours, à reprendre depuis sa carte.
+- **Budgets de coût** — un budget du projet par période et un plafond par tâche sont vérifiés avant chaque session d'agent ; la tâche se met en pause à son plafond (« Relever et reprendre » sur la carte), et une tâche qui dépense sans terminer de sous-tâche est mise en pause elle aussi.
+
+Réglages : **Sécurité et performance → Détection d'anomalies** (seuils et ce qui fait baisser le score) et **Bac à sable** (instantanés, mode d'écriture, limites). Conception : [agent-safety.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/agent-safety.md), [agent-kill-switch.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/agent-kill-switch.md), [cost-budgets.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/cost-budgets.md).
+
+![Réglages du bac à sable](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sandbox.png)
+
+---
+
 ## 🎛 Paramètres de sécurité
 
-Dans l'application : **Paramètres → Sécurité**
+Dans l'application : **Paramètres → Sécurité et performance**
 
-| Option | Effet |
-|--------|-------|
-| Strict allowlist | Bloque toute commande non explicitement autorisée |
-| Confirmation avant écriture | Demande validation humaine avant chaque `write_file` |
-| Timeout par commande | Durée max avant kill (défaut : 5 min) |
-| Désactiver le réseau | Bloque `curl`, `wget`, etc. |
-| Redaction des secrets | Scan et redacte avant envoi au LLM |
-| Audit log | Fichier de log de toutes les actions sensibles |
+| Page | Contenu |
+|------|---------|
+| Garde-fous des agents | Les règles que les agents respectent avant Write / Edit / Bash, sur tous les providers, enregistrées dans `.workpilot/guardrails.json` ; `workpilot.policy.yaml` du dépôt et votre fichier global ajoutent les leurs |
+| Détection d'anomalies | Activation, seuils de pause et d'arrêt du score de confiance, limites de détection (suppression de masse, erreurs répétées, rafale d'écritures), barème des anomalies |
+| Bac à sable | Instantané avant chaque session, restauration automatique, nombre d'instantanés gardés, mode d'écriture normal ou restreint, chemins autorisés, limites par session |
 
 ---
 
