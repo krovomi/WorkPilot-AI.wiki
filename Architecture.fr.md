@@ -51,6 +51,7 @@ Vue d'ensemble de l'architecture de WorkPilot AI pour les développeurs curieux 
 | `backend/domain_agents` | [apps/backend/domain_agents](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/domain_agents) |
 | `backend/dotnet_upgrade` | [apps/backend/dotnet_upgrade](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/dotnet_upgrade) |
 | `backend/environment` | [apps/backend/environment](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/environment) |
+| `backend/estimation_calibration` | [apps/backend/estimation_calibration](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/estimation_calibration) |
 | `backend/event_hooks` | [apps/backend/event_hooks](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/event_hooks) |
 | `backend/flaky_test_detective` | [apps/backend/flaky_test_detective](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/flaky_test_detective) |
 | `backend/foundation` | [apps/backend/foundation](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/foundation) |
@@ -112,6 +113,7 @@ Vue d'ensemble de l'architecture de WorkPilot AI pour les développeurs curieux 
 | `backend/schema_guard` | [apps/backend/schema_guard](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/schema_guard) |
 | `backend/scripts` | [apps/backend/scripts](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/scripts) |
 | `backend/security` | [apps/backend/security](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/security) |
+| `backend/security_reach` | [apps/backend/security_reach](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/security_reach) |
 | `backend/self_healing` | [apps/backend/self_healing](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/self_healing) |
 | `backend/server` | [apps/backend/server](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/server) |
 | `backend/services` | [apps/backend/services](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/services) |
