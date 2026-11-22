@@ -20,6 +20,7 @@
 - [🔌 Integrations](Integrations) · [fr](Integrations.fr)
 - [💡 AI providers](AI-Providers) · [fr](AI-Providers.fr)
 - [🧩 Memory system](Memory-System) · [fr](Memory-System.fr)
+- [👥 Team server](Team-Server) · [fr](Team-Server.fr)
 
 **Advanced / Avancé**
 - [🏛 Architecture](Architecture) · [fr](Architecture.fr)
