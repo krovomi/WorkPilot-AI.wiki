@@ -128,12 +128,12 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/streaming` | [apps/backend/streaming](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/streaming) |
 | `backend/subagents` | [apps/backend/subagents](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/subagents) |
 | `backend/suite_runner` | [apps/backend/suite_runner](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/suite_runner) |
-| `backend/system_status` | [apps/backend/system_status](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/system_status) |
 | `backend/task_logger` | [apps/backend/task_logger](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/task_logger) |
 | `backend/task_split` | [apps/backend/task_split](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/task_split) |
 | `backend/tasks` | [apps/backend/tasks](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/tasks) |
 | `backend/tech_debt` | [apps/backend/tech_debt](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/tech_debt) |
 | `backend/test_generation` | [apps/backend/test_generation](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/test_generation) |
+| `backend/test_placement` | [apps/backend/test_placement](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/test_placement) |
 | `backend/timeline` | [apps/backend/timeline](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/timeline) |
 | `backend/ui` | [apps/backend/ui](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/ui) |
 | `backend/uiux` | [apps/backend/uiux](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/uiux) |
