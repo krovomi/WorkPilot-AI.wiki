@@ -79,6 +79,11 @@ Un projet est un dépôt git que le serveur clone avec sa propre clé SSH
 - **App de bureau** : écran de connexion au premier lancement (mot de passe, Microsoft, SSO ou
   « J'ai une invitation ») ; depuis le mode local, **Réglages → Serveur d'équipe**. Vos jetons
   GitHub, GitLab, Jira… pour vos runs : **Réglages → Mes jetons sur le serveur**.
+- **Mot de passe oublié** : **Mot de passe oublié ?** sur l'écran de connexion (bureau et
+  téléphone). Avec SMTP, le lien arrive par e-mail ; sans SMTP, un administrateur de la plateforme
+  l'émet depuis **Administration → Membres** (icône de clé) et le transmet. Collez le lien dans
+  l'app (**J'ai un lien**) et choisissez le nouveau mot de passe ; il sert une fois, 60 minutes par
+  défaut (`WORKPILOT_PASSWORD_RESET_TTL_MINUTES`), et ferme toutes les sessions du compte.
 - **Téléphone** : la même adresse ; en `http://`, seulement une IP privée, un nom de machine sans
   point ou en `.local`.
 - **Apps d'IA** : **Réglages → Intégrations → Accès MCP au serveur** crée un jeton `wpat_…`, puis
@@ -91,6 +96,7 @@ Un projet est un dépôt git que le serveur clone avec sa propre clé SSH
 
 | Symptôme | Que faire |
 |---|---|
+| Le lien de mot de passe oublié n'arrive pas | sans SMTP, un administrateur de la plateforme l'émet depuis **Membres** (icône de clé) |
 | `docker compose` réclame `POSTGRES_PASSWORD` | ajouter `--env-file .env.server` à chaque commande |
 | Le tableau ne se met pas à jour en direct | régler `WORKPILOT_PUBLIC_STREAM_URL` (`wss://<même hôte>`, `ws://` en réseau local) |
 | Ajouter un projet échoue | vérifier la clé SSH du serveur et son `known_hosts` |

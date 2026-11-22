@@ -77,6 +77,11 @@ A project is a git repository the server clones with its own SSH key
 - **Desktop app**: sign-in screen at first launch (password, Microsoft, SSO or "I have an
   invitation"); from local mode, **Settings → Team server**. Your GitHub, GitLab, Jira… tokens for
   your runs: **Settings → My tokens on the server**.
+- **Forgotten password**: **Forgot password?** on the sign-in screen (desktop and phone). With SMTP
+  the link arrives by email; without it, a platform administrator issues it from
+  **Administration → Members** (key icon) and passes it on. Paste the link in the app (**I have a
+  link**) and choose the new password; the link works once, for 60 minutes by default
+  (`WORKPILOT_PASSWORD_RESET_TTL_MINUTES`), and signs the account out everywhere.
 - **Phone**: the same address; over `http://`, only a private IP, a machine name without a dot or
   ending in `.local`.
 - **AI apps**: **Settings → Integrations → MCP access to the server** makes a `wpat_…` token, then
@@ -89,6 +94,7 @@ A project is a git repository the server clones with its own SSH key
 
 | Symptom | What to do |
 |---|---|
+| The forgotten-password link never arrives | without SMTP, a platform administrator issues it from **Members** (key icon) |
 | `docker compose` asks for `POSTGRES_PASSWORD` | add `--env-file .env.server` to every command |
 | The board does not update live | set `WORKPILOT_PUBLIC_STREAM_URL` (`wss://<same host>`, `ws://` on a local network) |
 | Adding a project fails | check the server's SSH key and its `known_hosts` |
