@@ -90,6 +90,14 @@ A project is a git repository the server clones with its own SSH key
 - **API**: `POST /auth/login`, then `Authorization: Bearer <access_token>`; projects, cards, runs
   and administration with `curl` in the guide.
 
+## What the server keeps about usage
+
+Each person's token use per run and job, the days they used the server, sign-ins (refused ones
+too, with their reason, never the password) and the jobs they started. Never a prompt, code,
+typed text or file name. Token use and presence days are erased after
+`WORKPILOT_USAGE_RETENTION_DAYS` (365 by default, 30 to 3650). The page for your GDPR register:
+[docs/server-usage-data.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/server-usage-data.md).
+
 ## Quick troubleshooting
 
 | Symptom | What to do |

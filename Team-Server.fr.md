@@ -92,6 +92,14 @@ Un projet est un dépôt git que le serveur clone avec sa propre clé SSH
 - **API** : `POST /auth/login`, puis `Authorization: Bearer <access_token>` ; projets, cartes,
   runs et administration avec `curl` dans le guide.
 
+## Ce que le serveur garde de l'usage
+
+La consommation de tokens de chacun par run et par job, les jours où il a utilisé le serveur, les
+connexions (refusées aussi, avec leur raison, jamais le mot de passe) et les jobs lancés. Jamais
+un prompt, du code, un texte tapé ni un nom de fichier. Consommation et présence s'effacent après
+`WORKPILOT_USAGE_RETENTION_DAYS` (365 jours par défaut, de 30 à 3650). La page pour votre registre
+RGPD : [docs/server-usage-data.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/server-usage-data.md).
+
 ## Dépannage rapide
 
 | Symptôme | Que faire |
