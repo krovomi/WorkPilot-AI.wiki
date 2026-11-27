@@ -112,6 +112,19 @@ de ce qui est mesuré, et retrouve dans **Paramètres → Mon usage** ce que les
 voient de lui, avec un export JSON de tout ce qui est gardé. Un administrateur de la plateforme
 peut effacer un compte : ses totaux restent, sans nom.
 
+## Le rapport d'usage quotidien
+
+Chaque organisation reçoit par e-mail le rapport de la veille à 9 h (heure de Paris par défaut,
+`WORKPILOT_REPORT_TIMEZONE`), en français (`WORKPILOT_REPORT_LANGUAGE`), adressé à ses
+propriétaires et administrateurs : consommation et coût, part du budget mensuel, personnes
+actives, nouvelles et sans activité, runs, échecs, tâches fusionnées et coût par tâche livrée,
+chacun face à la veille et à la moyenne des 7 jours, puis les plus gros consommateurs,
+fournisseurs et modèles, les causes des échecs et les alertes de budget à 80 % et 100 %.
+**Administration → Usage → Rapport** règle l'heure à la minute, le fuseau, les jours, jusqu'à
+20 adresses (une adresse hors de l'organisation est signalée), la langue, les noms ou non, et les
+rapports hebdomadaire ou mensuel ; chaque changement est audité. Un rapport ne part qu'une fois,
+même après un redémarrage, et demande le SMTP du serveur ; sans lui, il se lit dans l'app.
+
 ## Dépannage rapide
 
 | Symptôme | Que faire |
