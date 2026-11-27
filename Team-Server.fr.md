@@ -96,8 +96,12 @@ Un projet est un dépôt git que le serveur clone avec sa propre clé SSH
 
 La consommation de tokens de chacun par run et par job, les jours où il a utilisé le serveur, les
 connexions (refusées aussi, avec leur raison, jamais le mot de passe) et les jobs lancés. Jamais
-un prompt, du code, un texte tapé ni un nom de fichier. Consommation et présence s'effacent après
-`WORKPILOT_USAGE_RETENTION_DAYS` (365 jours par défaut, de 30 à 3650). La page pour votre registre
+un prompt, du code, un texte tapé ni un nom de fichier. L'**activité par page** (combien de fois
+chacun ouvre chaque page) reste désactivée tant qu'un administrateur de l'organisation ne l'active
+pas dans **Administration → Usage**, une fois les membres informés ; la désactiver efface les
+comptes. Chaque organisation règle combien de temps elle garde la consommation et la présence
+(365 jours par défaut, `WORKPILOT_USAGE_RETENTION_DAYS`) et l'activité par page (183 jours,
+`WORKPILOT_PAGE_ACTIVITY_RETENTION_DAYS`), de 30 à 3650 jours. La page pour votre registre
 RGPD : [docs/server-usage-data.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/server-usage-data.md).
 
 ## Dépannage rapide
