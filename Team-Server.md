@@ -101,6 +101,13 @@ presence (365 days by default, `WORKPILOT_USAGE_RETENTION_DAYS`) and page activi
 `WORKPILOT_PAGE_ACTIVITY_RETENTION_DAYS`), from 30 to 3650 days. The page for your GDPR register:
 [docs/server-usage-data.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/server-usage-data.md).
 
+**Administration → Usage → Figures** shows this data over a period and filters (person, group,
+project, provider, model): tokens, cost, share of the budget, active people, tables per person,
+model and project, the adoption funnel, failure causes and presence; each table exports as CSV,
+and a name opens that person's sheet. Each member is told once what is measured, and finds in
+**Settings → My usage** what administrators see of them, with a JSON export of everything kept.
+A platform administrator can erase an account: its totals stay, without a name.
+
 ## Quick troubleshooting
 
 | Symptom | What to do |

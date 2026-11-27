@@ -104,6 +104,14 @@ comptes. Chaque organisation règle combien de temps elle garde la consommation 
 `WORKPILOT_PAGE_ACTIVITY_RETENTION_DAYS`), de 30 à 3650 jours. La page pour votre registre
 RGPD : [docs/server-usage-data.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/server-usage-data.md).
 
+**Administration → Usage → Chiffres** montre ces données sur une période et des filtres
+(personne, groupe, projet, provider, modèle) : tokens, coût, part du budget, personnes actives,
+tables par personne, modèle et projet, entonnoir d'adoption, causes d'échec, présence ; chaque
+table s'exporte en CSV, un nom ouvre la fiche de la personne. Chaque membre est informé une fois
+de ce qui est mesuré, et retrouve dans **Paramètres → Mon usage** ce que les administrateurs
+voient de lui, avec un export JSON de tout ce qui est gardé. Un administrateur de la plateforme
+peut effacer un compte : ses totaux restent, sans nom.
+
 ## Dépannage rapide
 
 | Symptôme | Que faire |
