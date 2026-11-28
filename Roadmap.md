@@ -29,7 +29,15 @@ Together, these pieces mean the Roadmap isn't just a planning artifact — it's 
 
 ## Recent releases
 
-### v1.6.0 — current stable (November 28, 2026)
+### v1.6.1 — current stable (November 28, 2026)
+
+- **Plan a sprint**: the Plan view shows a capacity gauge in points against the velocity of the last 3 sprints (or a target for a first sprint) and the team's availability in %; tasks move by drag and drop or the keyboard, the last move can be undone, the backlog has quick filters (urgent, bugs, not estimated) and « Estimate », carried-over and waiting tasks are marked, and a planned sprint starts from the view
+- **Propose the sprint**: from the sprint banner, the Plan view or a new sprint, set the goal, the capacity and the intent (Balanced, Safer, Bugs first, Around the goal); rules rank the backlog and add blockers first, the selected provider's model composes the sprint with a reason per task, the best that do not fit are shown under the capacity line, variants and a suggested goal, then one undoable « Add N tasks »; rules propose alone without a model, and the model only reads titles, the start of descriptions, priority, type, points, labels and dependencies
+- **The active sprint above the Kanban**: dates, days left, progress, its tasks only, plan, start or close it
+- **Dates in the app's language**: 28/11/2026 and 14:30 in French, 11/28/2026 and 02:30 PM in English, calendars starting on Monday in French, on the desktop and the phone, no raw dates left
+- **Fixes**: a task's Docker microVM reaches only the task's allowlist, a command stopped at its timeout stops inside the VM, sbx starts without the host's credentials; the release builds ask for a Node.js the pinned REA accepts
+
+### v1.6.0 — November 28, 2026
 
 - **Agile Kanban, as in Jira**: Failed and Abandoned columns with the reason, the Blocked flag, sprints with points, swimlanes, Board / List / Timeline layouts, reports (burndown, velocity, cumulative flow, cycle time, throughput), labels, quick filters, saved views and auto-archive, in local and server mode
 - **Ask the board** in any language: every related ticket, roadmap item, idea and merged change, ranked by meaning with a local embeddings model first, and « Check an idea » for a planned feature; on the desktop, a team server and the phone

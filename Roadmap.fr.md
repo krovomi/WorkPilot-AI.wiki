@@ -20,7 +20,32 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.6.0 — Stable actuelle (28 novembre 2026)
+### v1.6.1 — Stable actuelle (28 novembre 2026)
+
+*Planifier et proposer un sprint avec l'IA, et des dates dans la langue de l'app.* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+- **Planifier un sprint** : la vue Planifier montre une jauge de capacité en points face à la
+  vélocité des 3 derniers sprints (ou une cible pour un premier sprint) et la disponibilité de
+  l'équipe en % ; les tâches se glissent ou s'envoient au clavier, le dernier déplacement s'annule,
+  le backlog a des filtres rapides (urgentes, bugs, non estimées) et « Estimer », les tâches
+  reportées et en attente sont marquées, et un sprint planifié démarre depuis la vue
+- **Proposer le sprint** : depuis le bandeau du sprint, la vue Planifier ou un nouveau sprint, on
+  règle l'objectif, la capacité et l'intention (Équilibré, Plus prudent, Bugs d'abord, Autour du
+  but) ; des règles classent le backlog et ajoutent d'abord ce qu'une tâche attend, le modèle du
+  provider choisi compose le sprint avec une raison par tâche, les meilleures qui n'y tiennent pas
+  restent sous la ligne de capacité, avec des variantes et un objectif proposé, puis « Ajouter
+  N tâches », annulable ; sans modèle, les règles proposent seules
+- **Le sprint en cours au-dessus du Kanban** : dates, jours restants, avancement, ses tâches seules,
+  le planifier, le démarrer ou le terminer
+- **Des dates dans la langue de l'app** : 28/11/2026 et 14:30 en français, 11/28/2026 et 02:30 PM en
+  anglais, calendrier qui commence le lundi en français, sur le bureau et le mobile, plus aucune date
+  brute
+- **Corrections** : la microVM Docker d'une tâche n'atteint que l'allowlist de la tâche, une commande
+  arrêtée au délai s'arrête aussi dans la VM, sbx démarre sans les identifiants de l'hôte ; les builds
+  de release demandent un Node.js accepté par le REA épinglé
+
+### v1.6.0 — 28 novembre 2026
 
 *Un Kanban agile qu'on interroge, plusieurs comptes par IA et par forge, et des suites longues placées là où elles tiennent.* Détail dans le
 [CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
