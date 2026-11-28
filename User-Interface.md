@@ -50,6 +50,8 @@ Since 1.4.0, every module and every Settings page share **one UI charter**, take
 | **AI Review** | QA and the independent review pass |
 | **Human Review** | Results ready for your review |
 | **Done** | Merged or PR created |
+| **Failed** | Tasks that ended in error or with a failed review, with the reason |
+| **Abandoned** | Tasks set aside, with why (duplicate, won't do, PR closed without merge…); resume one to work on it again |
 | **Red Build** | Shown when the project's CI has run on a task branch: a red run moves the card here and starts an automatic repair, up to three times |
 
 The toolbar holds on one line from 1,280 px wide: refresh, search, filters, saved views and the quick command. Its « ⋯ » menu holds **Multi-repo** (one change across several repositories, one card per repository) and **Purge** (frees the disk space held by the worktrees of finished cards), each with a sentence saying what it does. While a task runs, the red **Stop all agents** button at the foot of the rail (Ctrl+Shift+.) pauses every running task.
@@ -59,6 +61,23 @@ The toolbar holds on one line from 1,280 px wide: refresh, search, filters, save
 A task too big for one small PR splits itself after planning into « Part k/N » cards (see [Advanced features](Advanced-Features)). The parts of one task share a colour and a written mark; a click on the mark shows only that group, and the toolbar chip shows everything again.
 
 ![Task detail](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-detail.png)
+
+### Agile board (as in Jira)
+
+- **Blocked**: flag a task with what blocks it; it stays in its column with a red banner, and its own lane when lanes are on.
+- **Sprints** (toolbar « Sprints »): plan, start, close (unfinished tasks carried over). Points come from Smart Estimation, never a duration. ([sprints](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md))
+- **Swimlanes**: cut the board by sprint, sub-project, priority, type, source or parent; dragging a task to another lane changes that field. ([swimlanes](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-swimlanes.md))
+- **Board, List, Timeline**: the toggle next to « Sprints ». The list sorts by any column; the timeline draws each task from its start to its end (or today), with the sprints along the top. Saved views keep the layout. ([list](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-list-view.md), [timeline](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-timeline.md))
+- **Reports**: burndown, velocity, cumulative flow, cycle time, throughput and unsuccessful ends, measured from the status history. ([reports](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-reports.md))
+- **Labels and quick filters**: « Labels… » in a task's menu; Blocked, Changed this week and, on a team server, My tasks. Settings → Display can archive finished tasks after 7, 14 or 30 days. ([labels](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-labels.md), [auto-archive](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-auto-archive.md))
+
+![Swimlanes by sprint](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-lanes.png)
+
+![List view](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-list.png)
+
+![Timeline](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-timeline.png)
+
+![Reports](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-reports.png)
 
 ### Actions available on a card
 

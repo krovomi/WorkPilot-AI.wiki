@@ -55,6 +55,8 @@ Depuis la 1.4.0, tous les modules et toutes les pages de paramètres partagent *
 | **Revue IA** | QA et passe de revue indépendante |
 | **Revue humaine** | Résultats prêts pour votre revue |
 | **Terminé** | Fusionné ou PR créée |
+| **Échec** | Tâches finies sur une erreur ou une revue en échec, avec la raison |
+| **Abandonnée** | Tâches mises de côté, avec la raison (doublon, ne sera pas fait, PR fermée sans fusion…) ; on la reprend pour y retravailler |
 | **Build rouge** | Visible quand la CI du projet a tourné sur une branche de tâche : un run rouge y déplace la carte et lance une réparation automatique, jusqu'à trois fois |
 
 La barre d'outils tient sur une ligne dès 1 280 px de large : rafraîchir, recherche, filtres, vues enregistrées et commande rapide. Son menu « ⋯ » contient **Multi-dépôts** (un changement sur plusieurs dépôts, une carte par dépôt) et **Purger** (libère la place prise par les worktrees des cartes terminées), chacun avec une phrase qui dit à quoi il sert. Tant qu'une tâche tourne, le bouton rouge **Arrêter tous les agents** au pied du rail (Ctrl+Maj+.) met en pause chaque tâche en cours.
@@ -64,6 +66,23 @@ La barre d'outils tient sur une ligne dès 1 280 px de large : rafraîchir, rech
 Une tâche trop grosse pour une petite PR se découpe d'elle-même après la planification en cartes « Partie k/N » (voir [Fonctionnalités avancées](Advanced-Features.fr)). Les parties d'une même tâche partagent une couleur et une marque écrite ; un clic sur la marque n'affiche que ce groupe, et la pastille de la barre d'outils réaffiche tout.
 
 ![Détail d'une tâche](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-detail.png)
+
+### Tableau agile (comme Jira)
+
+- **Bloquée** : on marque une tâche avec ce qui la bloque ; elle reste dans sa colonne avec un bandeau rouge, et dans son propre couloir quand les couloirs sont actifs.
+- **Sprints** (« Sprints » dans la barre d'outils) : planifier, démarrer, clôturer (les tâches non finies sont reportées). Les points viennent de Smart Estimation, jamais une durée. ([sprints](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md))
+- **Couloirs** : couper le tableau par sprint, sous-projet, priorité, type, source ou tâche parente ; glisser une tâche dans un autre couloir change ce champ. ([couloirs](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-swimlanes.md))
+- **Tableau, Liste, Frise** : la bascule à côté de « Sprints ». La liste se trie sur chaque colonne ; la frise trace chaque tâche de son début à sa fin (ou à aujourd'hui), les sprints en tête. Les vues enregistrées gardent l'affichage. ([liste](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-list-view.md), [frise](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-timeline.md))
+- **Rapports** : burndown, vélocité, flux cumulé, temps de cycle, débit et fins non abouties, mesurés sur l'historique des statuts. ([rapports](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-reports.md))
+- **Étiquettes et filtres rapides** : « Étiquettes… » dans le menu d'une tâche ; Bloquées, Modifiées cette semaine et, sur un serveur d'équipe, Mes tâches. Paramètres → Affichage peut archiver les tâches terminées après 7, 14 ou 30 jours. ([étiquettes](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-labels.md), [archivage auto](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-auto-archive.md))
+
+![Couloirs par sprint](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-lanes.png)
+
+![Vue liste](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-list.png)
+
+![Frise](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-timeline.png)
+
+![Rapports](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-reports.png)
 
 ### Actions disponibles sur une carte
 
