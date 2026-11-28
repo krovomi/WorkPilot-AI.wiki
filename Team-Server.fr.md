@@ -130,6 +130,14 @@ qui bloque ses nouveaux runs une fois épuisé ou alerte seulement ; chaque budg
 l'organisation compris, alerte une fois par mois à 80 % et une fois à 100 %, aux destinataires
 du rapport.
 
+## Surveiller le serveur
+
+`GET /admin/platform/health` (administrateurs de la plateforme) dit pourquoi le serveur va bien ou
+non : base et révision du schéma, espace disque, file des runs, version, isolation des runs et
+tâches périodiques. `GET /metrics` sert les mêmes chiffres au format Prometheus à un collecteur qui
+envoie `WORKPILOT_METRICS_TOKEN`, et avec `AUTO_CLAUDE_OTEL_ENDPOINT` chaque requête devient un span
+OpenTelemetry nommé d'après sa route. Aucun ne nomme une personne, un projet ni un chemin.
+
 ## Dépannage rapide
 
 | Symptôme | Que faire |
