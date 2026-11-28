@@ -5,26 +5,26 @@
 Upcoming features, in-flight work, and the long-term vision.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Looking at the source documents, the Roadmap feature is described in the README under "A tour of the app" and the "Understand and plan" section. I'll write a narrative section based strictly on those mentions.
+Based solely on the README's Roadmap feature description, here's the wiki section:
 
 ## Roadmap
 
-WorkPilot AI includes a built-in Roadmap view for tracking product direction without leaving the app. It presents the plan as a Kanban-style board of features, letting the team see at a glance what's being considered, prioritized, and delivered.
+WorkPilot AI includes a built-in **Roadmap** view, part of the app's planning toolkit alongside Insights and Ideation. It presents the product vision as a Kanban of features, giving teams a structured way to see what's planned and why.
 
-Each feature on the roadmap carries the context needed to make a decision about it:
+Each roadmap item carries:
 
 | Element | Purpose |
 |---|---|
-| Phases | Where a feature sits in the delivery timeline |
-| MoSCoW priorities | Must-have, Should-have, Could-have, Won't-have classification |
-| Competitors | Comparative context against similar tools |
-| Votes | Team input on what matters most |
+| **Phases** | Groups features by stage of delivery |
+| **MoSCoW priorities** | Classifies items as Must, Should, Could, or Won't have |
+| **Competitors** | Tracks comparable features elsewhere |
+| **Votes** | Surfaces team or stakeholder interest in an item |
 
-The roadmap is not a static document — it is tied directly to the build pipeline. Any feature on the board can become an actionable task with a single **Build** click, which hands it off to the same agent chain (spec → planner → coder → QA reviewer → QA fixer → human review → merge) that powers the rest of WorkPilot AI's Kanban board. This means product planning and execution stay in the same tool: an idea captured on the roadmap can move straight into a task worktree, get implemented, validated, and opened as a pull request, without re-entering requirements elsewhere.
+The Roadmap connects directly to execution: any feature on it can become an actionable Kanban task with a single **Build** action, moving it straight into the same agent-driven pipeline (spec → planner → coder → QA reviewer → QA fixer → human review → merge) that powers the rest of WorkPilot AI's task board.
 
-The Roadmap is also available in the mobile app (iOS and Android) when connected to a team server, alongside the shared Kanban board, dashboard, and Insights — so anyone on the team can review priorities, check competitor context, or cast a vote from their phone, even if they aren't at a desktop.
+It also integrates with **Ask the board**, which can search across roadmap items, ideas, and merged changes by meaning (not just keywords) to answer questions like whether a planned feature already exists — including a dedicated "Check an idea" function that verifies whether a proposed feature is already represented on the roadmap. This works whether you're using a local board, a team server's board from the desktop, or the mobile app.
 
-Together with Insights (which can turn a codebase finding into a task) and Ideation (which surfaces improvement ideas by type), the Roadmap rounds out WorkPilot AI's "understand and plan" layer: a path from product vision down to a concrete, buildable task.
+Together, these pieces mean the Roadmap isn't just a planning artifact — it's a live, queryable part of the same system that ships the code, keeping product vision and execution in the same loop rather than in separate tools.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Recent releases

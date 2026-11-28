@@ -160,36 +160,30 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:MODULES:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Architecture at a glance:
+## Architecture
 
-```
-renderer React (not trusted)
-   │ typed IPC: preload + contextBridge
-main Electron ──spawn──► backend Python (127.0.0.1:9000, WebSocket :8765)
-                            │ create_client() + PreToolUse hooks
-                            ▼
-                         LLM agent ──► tools (Bash, Write, Read, MCP) ──► task worktree
-```
+WorkPilot AI runs as a desktop app (Windows, macOS, Linux) built with Electron and React/TypeScript, paired with a Python engine that drives the agent pipeline and exposes a local API (`127.0.0.1:9000`) and WebSocket (`:8765`). An optional team server extends the same features to a shared board, with a mobile app (iOS/Android, Expo) as its client.
 
-WorkPilot AI is a desktop app (Windows, macOS, Linux) built on an Electron + React + TypeScript frontend and a Python backend. The frontend runs across three processes — main, preload, and renderer — with the renderer never touching the filesystem or system directly; all access goes through typed IPC exposed by the preload layer and revalidated on the main side. The backend hosts the agent pipeline (spec → planner → coder → QA reviewer → QA fixer → human review → merge) behind a local API and WebSocket, and every LLM call funnels through a single client factory (`core.client`) so tool rights, authentication, and safety hooks apply uniformly across providers.
+The core workflow — spec → planner → coder → QA reviewer → QA fixer → human review → merge — executes against the user's own git repository, with **each task running in its own isolated git worktree** under `.workpilot/worktrees/tasks/<spec>/`. This keeps the main branch untouched until a human reviews and merges the diff; the worktree is removed once the task's pull request lands. The Python engine talks outward to AI providers, forges (GitHub, GitLab, Azure DevOps, Bitbucket), issue trackers (Jira, Linear) and other AI clients, while all LLM calls funnel through a single client factory (`create_client()` / `create_agent_client()` in `core/client.py`) rather than calling provider SDKs directly.
 
-Each task runs in its own isolated git worktree, keeping the main branch untouched until a human reviews and merges the resulting pull request. An optional team server extends the same board and features to a server-hosted deployment, which a mobile app (iOS/Android, Expo) can connect to as a client.
-
-| Folder | Role |
+| Folder | What it holds |
 |---|---|
 | `apps/backend/` | Python agents, specs, QA, local API, server mode |
 | `apps/frontend/` | Electron desktop app (React + TypeScript) |
-| `apps/mobile/` | iOS/Android client for server mode |
+| `apps/mobile/` | iOS and Android app (Expo), client of server mode |
 | `src/` | Shared Python connectors (Jira, Azure DevOps…) |
-| `capabilities/` | Declared provider/harness capabilities |
+| `capabilities/` | What each provider and harness can do |
+| `config/` | Provider list shown in Settings |
 | `workflows/` | One declarative workflow per task kind |
-| `skills/` | Skill packs source |
+| `skills/` | Skill packs (`.agents/skills/` is generated) |
 | `deploy/` | Server image and docker-compose |
 | `docs/` | Rules, design rationale, guides |
+| `tests/` | Python tests (frontend tests sit next to the code) |
+| `scripts/` | Build, release and maintenance scripts |
 
-The app works with any stack (.NET, Java, Go, Rust, Python, Node/TypeScript frameworks, PHP, Ruby, Flutter, Swift, and more) and supports a wide range of AI providers — Anthropic Claude, OpenAI, Google Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, local models (Ollama, LM Studio), and agent CLIs — selectable per task, even mid-task, according to capabilities declared in `capabilities/providers.yaml`.
+Within Electron, the architecture enforces a strict separation between the untrusted renderer (React UI), a typed IPC layer (preload + contextBridge), and the main process, which alone touches the filesystem, git and worktrees. On the backend, agents are confined to the tools declared for their type, enforced uniformly across every supported AI provider.
 
-A command-line interface mirrors the desktop workflow for headless or CI use, driving the same spec → build → QA → merge pipeline through `spec_runner.py` and `run.py`.
+A command-line interface mirrors the same pipeline for headless or CI use (`spec_runner.py`, `run.py --spec`), letting specs be created, built, reviewed and merged without the desktop UI.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

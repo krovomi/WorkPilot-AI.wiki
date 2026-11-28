@@ -18,22 +18,24 @@ _Auto-generated from `apps/backend/integrations/` · 4 integrations._
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Integrations
 
-WorkPilot AI connects to the tools teams already use for planning, shipping and communicating, so a task can move from a ticket to a reviewed pull request without leaving the surrounding workflow.
+WorkPilot AI connects to the services a team already uses, rather than requiring a separate ticketing or review workflow.
 
-**Trackers and forges.** GitHub, GitLab, Azure DevOps, Jira and Linear are supported as sources: WorkPilot can import issues, investigate them, and review pull requests opened against a connected repository. Reading from these systems follows the same rule as any external content — it is treated as data to act on, never as an instruction to execute.
+**Forges and trackers**: GitHub, GitLab, Azure DevOps, Bitbucket Cloud, Jira and Linear can all be used to import issues, investigate them, and have WorkPilot review pull requests. Multiple accounts per forge can be registered once and reused across projects, with each project reading the repository tied to its own git remotes; GitHub triage further compares issues by meaning using Hugging Face embeddings.
 
-**Automations and CI/CD.** Automations turn an event — an issue getting labelled, a CI run going red, a scheduled time of day, or a production incident reported by Sentry — into a draft Kanban card, deduplicated and capped per day so a noisy source cannot flood the board. CI/CD Triggers close the loop in the other direction: once an agent opens a task's pull request, or once that PR is merged, WorkPilot can kick off the project's own pipeline on GitHub Actions, GitLab CI, Azure Pipelines or Jenkins.
+**AI PR review that learns**: reviewers can accept, reject, or mark findings as not applicable, with a reason. A category of remark that gets rejected repeatedly is downgraded and eventually stops being raised — across every provider and in future reviews — except for security and critical findings, which are never suppressed. A per-project view shows acceptance rates by category, lets you reset a learned rule, and writes the result to `.workpilot/review-conventions.md`. On a team server, a member's rejection requires the project owner's confirmation.
 
-**MCP.** An MCP marketplace and support for custom MCP servers let the app extend its own toolset, with tool descriptions pinned so a server can't silently change what it exposes. In the other direction, the `workpilot-board` MCP server exposes the Kanban board itself as a tool source, so AI clients like Claude Code, Codex, Gemini CLI, Copilot and Cursor can read and act on tasks.
+**Automations and CI/CD**: events such as a labelled issue, a red CI build, a scheduled time, or a production incident (via Sentry) can turn into a draft card automatically. CI/CD triggers can kick off pipelines (GitHub Actions, GitLab CI, Azure Pipelines, Jenkins) when a task's PR opens or merges, then watch the resulting deployment's health and metrics, offering or starting a rollback, an incident report, and optionally a revert PR.
 
-**Notifications.** Build and review events can be pushed to Slack, Microsoft Teams, Discord, Google Chat, generic webhooks, ntfy and Telegram.
+**MCP**: an MCP marketplace and custom MCP servers are supported, with pinned tool descriptions, a security score per catalog server, daily re-checks, and project-level install restrictions. Low-scoring servers can run confined in the OS sandbox. The `workpilot-board` MCP server exposes the Kanban board to Claude Code, Codex, Gemini CLI, Copilot, Cursor and others.
 
-| Category | Connected tools |
+**Notifications**: Slack, Teams, Discord, Google Chat, webhooks, ntfy and Telegram.
+
+| Category | Examples |
 |---|---|
-| Trackers / forges | GitHub, GitLab, Azure DevOps, Jira, Linear |
+| Forges/trackers | GitHub, GitLab, Azure DevOps, Bitbucket, Jira, Linear |
 | CI/CD | GitHub Actions, GitLab CI, Azure Pipelines, Jenkins |
-| Extensibility | MCP marketplace, custom MCP servers, `workpilot-board` MCP server |
 | Notifications | Slack, Teams, Discord, Google Chat, webhooks, ntfy, Telegram |
+| Extensibility | MCP marketplace, custom MCP servers |
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Bitbucket Cloud and several forge accounts

@@ -7,31 +7,32 @@ WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowle
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Memory System
 
-WorkPilot AI gives its agents a single, shared memory across the whole pipeline rather than letting each agent reason from scratch on every task. This "brain" is a persistent Obsidian vault and graph (`graph.json`) that every agent — spec writer, planner, coder, QA reviewer, QA fixer — reads from and writes to, regardless of which AI provider is handling the task.
+WorkPilot AI gives every agent a **shared memory** — described in the README as one Obsidian vault and graph that every agent reads and writes, across sessions and across AI providers. Rather than each session starting cold, the memory persists lessons, patterns and context that future planning, coding and QA passes can draw on.
 
-### What it stores and how it's used
+### How memory is governed
 
-| Component | Role |
+Every change to a memory entry is treated as an auditable decision, not a silent edit:
+
+| Action | Behavior |
 |---|---|
-| Obsidian vault + `graph.json` | The single memory store, shared across sessions and providers |
-| Build memory | A learning loop analyzes each completed build (using whichever provider is configured) and extracts lessons |
-| `mem-search` | How agents query the vault for relevant prior context |
-| Skills packs | Provider-agnostic, reusable procedures layered on top of memory |
+| Created, forgotten, restored, pinned, merged | Journalled with author and reason |
+| Undo | The last automatic change within the hour; a merge at any time; two patterns the learning loop merged within 30 days |
+| Forgotten notes | Kept 30 days in a trash before being gone for good |
+| Contradiction | A team sync that conflicts with an existing note is flagged; a pair that keeps flip-flopping goes to the maintainers the team names |
+| Scope | A memory can be scoped to a specific part of the codebase |
 
-Lessons learned from a build feed forward into later phases: the spec, the plan, the generated code, and QA all benefit from what previous tasks revealed about the codebase. During spec creation, a dedicated "historical context" phase consults this memory to ground new specs in what's already been learned about the project — this phase is automatically skipped when memory is disabled.
+On a team server, project memory follows the same lifecycle, with write access to a project's insights controlled by whoever holds that permission.
 
-### Configuration
+### How memory is fed and used
 
-Memory is on by default and can be controlled via environment variables:
+A **learning loop** analyzes each completed build using a model from the project's selected provider, and the resulting lessons feed back into the spec, planning, coding and QA phases. The task panel surfaces exactly which adopted rules, learned patterns and kind-specific checkpoints (e.g., for a bug fix, a refactor, an upgrade) shaped each prompt of a given task — and any of them can be turned off for that task alone. A kind's checkpoints only reach its spec once this repository's own QA history shows that kind of spec recurring.
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `BRAIN_ENABLED` | `true` | Set to `false` to disable the shared memory entirely |
-| `WORKPILOT_BRAIN_DIR` | `~/.workpilot/brain` | Where the vault is stored on disk |
+Memory also integrates with:
+- **Insights** and **board ask**, which draw on the same context when answering questions about the codebase or board.
+- **Personal coach**, which learns a developer's coding style from git history and lint configuration and passes clear preferences to the coder and QA fixer agents.
+- Provider-agnostic **skills** packs, which complement the memory vault with reusable, portable procedures.
 
-### Related features built on memory
-
-Two companion features extend the same philosophy: the **personal coach** learns a user's coding style per language from their git history and lint configuration, feeding clear stylistic preferences to the coder and QA fixer; and **review lessons** let a corrected review thread or a rejected plan become a candidate rule — but only a human can adopt it, and only adopted rules ever reach the agents' prompts.
+Memory can be turned off entirely via `BRAIN_ENABLED=false`, with its storage location configurable through `WORKPILOT_BRAIN_DIR` (default `~/.workpilot/brain`).
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

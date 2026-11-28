@@ -20,26 +20,25 @@ WorkPilot AI is multi-provider by design. The table below is regenerated automat
 <!-- AUTOGEN:NARRATIVE:START -->
 ## AI Providers
 
-WorkPilot AI is provider-agnostic: every task can run on a different AI engine, and the provider, model and effort level can be changed per task — even mid-task. What each provider is capable of is declared centrally in `capabilities/providers.yaml`, so the app always knows which features a given engine can support.
+WorkPilot AI does not lock you into a single model vendor. Each task — or even each phase of a task — can run on a different provider, model and effort level, and you can switch mid-task. What each provider supports is declared in `capabilities/providers.yaml`.
 
 | Provider | Sign-in |
 |----------|---------|
-| **Anthropic Claude** | Claude Code sign-in (subscription), or an API profile (base URL + token) |
-| **OpenAI** | API key, or the signed-in Codex CLI |
-| **Google Gemini** | API key, or Gemini CLI via the Agent Client Protocol |
-| **Grok (xAI)**, **Mistral**, **DeepSeek** | API key |
-| **GitHub Copilot** | GitHub sign-in (Copilot subscription) |
-| **Windsurf** | API key, or the key of the installed Windsurf IDE |
-| **Local models** | Ollama, LM Studio or llama.cpp — no key needed |
-| **Agent CLIs** | Codex, OpenCode, Antigravity, pi, Hermes — installed and updated in one click from the CLI Tools sidebar |
+| Anthropic Claude | Claude Code sign-in (subscription), or an API profile (base URL + token) |
+| OpenAI | API key, or the signed-in Codex CLI |
+| Google Gemini | API key, or Gemini CLI via the Agent Client Protocol |
+| Grok (xAI), Mistral, DeepSeek | API key |
+| GitHub Copilot | GitHub sign-in (Copilot subscription) |
+| Windsurf | API key, or the key of the installed Windsurf IDE |
+| OpenRouter, Hugging Face | API key — hundreds of models behind one gateway, filtered to tool-calling models, with price and context read from the gateway |
+| Local models | Ollama, LM Studio or llama.cpp, no key needed |
+| Agent CLIs | Codex, OpenCode, Antigravity, pi, Hermes — installed and updated in one click from the CLI Tools sidebar |
 
-Multiple accounts can be registered per provider; when one hits its rate limit, the app automatically switches to the next. Credentials are stored in the OS keyring and only ever shown masked — the interface never receives the actual key value.
+You can register several accounts per provider: multiple API keys for key-based providers (OpenAI, Google, Mistral, DeepSeek, Grok, Meta, OpenRouter, Hugging Face, Cursor, Windsurf; AWS as a key pair and region), several Claude sign-in profiles, and one sign-in per account for Copilot, Codex CLI and Gemini CLI. Each provider has a switchable default account, an optional monthly budget shown against actual spend, and a project or even a single Kanban card can pin its own account.
 
-Meta, AWS and Cursor can be configured in Settings but have no agent client yet: tasks assigned to them fall back to running on Claude, and the task card says so explicitly.
+With automatic failover enabled, a task interrupted by a rate limit, a spent quota, a refused key or a dropped connection resumes automatically — first on another account of the same provider, then on the next entry in a failover chain you order yourself (for example: Claude accounts, API profiles, Copilot, OpenAI, Mistral, Ollama…) — picking up at the exact phase where it stopped.
 
-Beyond single-provider runs, the app supports **Best-of-N** (building a task 2–4 times on different engines and keeping the best result, with an arbiter when variants disagree), **cross review** (a second engine reviews the first's diff against the spec), and comparison tools like **Arena**, **Bounty Board** and **Repo bench** for measuring providers against each other on real or past tasks.
-
-A first-run wizard walks through setting up any provider and reports honestly which ones are actually connected. Full configuration details, variables and defaults live in `docs/CONFIGURATION.md`.
+Keys are encrypted in the OS keyring and only ever shown masked; the interface never receives their raw value. Meta, AWS and Cursor can be configured today but have no agent client yet, so their builds run on Claude instead, with the task saying so explicitly.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

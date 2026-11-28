@@ -13,34 +13,23 @@ Source: `docs/CLI-USAGE.md`
 <!-- AUTOGEN:NARRATIVE:START -->
 ## CLI Usage
 
-WorkPilot AI's full pipeline — spec, plan, code, QA, review, merge — is also reachable from the terminal, which is useful on headless servers or in scripts and CI/CD. The desktop app remains the recommended path for most users since it adds visual task tracking and automatic Python setup, but the CLI exposes the same underlying engine.
+WorkPilot AI exposes the same spec → plan → code → QA pipeline from the terminal for headless servers, scripted workflows, and CI/CD integration, as an alternative to the desktop UI.
 
-### Setup
+**Setup** requires Python 3.12+ (`run.py` refuses older versions) and, for the Claude provider, the Claude Code CLI. From `apps/backend/`, create the virtual environment with `pnpm run install:backend` (or `uv pip install -r requirements.lock`), then configure `.env-files/.env` at the repository root — not under `apps/backend/` — with provider credentials such as `CLAUDE_CODE_OAUTH_TOKEN`.
 
-The backend requires Python 3.12+ and lives in `apps/backend/`. After installing dependencies (`pnpm run install:backend` or `uv pip install -r requirements.lock`), credentials go in `.env-files/.env` at the repository root — for Claude, either `claude setup-token` or a browser sign-in via the Claude Code CLI; other providers just need their own key or CLI.
+**Creating specs** with `runners/spec_runner.py` (`--interactive`, `--task "..."`, `--complexity`, or `--continue <spec>`) automatically assesses complexity into three tiers:
 
-### Core workflow
+| Tier | Phases | Typical scope |
+|------|--------|----------------|
+| SIMPLE | 4 | 1–2 files, no integrations |
+| STANDARD | 7–8 | 3–10 files, 1–2 services |
+| COMPLEX | 9 | 10+ files, multiple services, external integrations |
 
-| Step | Command |
-|------|---------|
-| Create a spec | `python runners/spec_runner.py --interactive` (or `--task "..."`) |
-| List specs | `python run.py --list` |
-| Run a build | `python run.py --spec 001` |
-| Review changes | `python run.py --spec 001 --review` |
-| Merge | `python run.py --spec 001 --merge` |
-| Discard | `python run.py --spec 001 --discard` |
+**Running and managing builds** goes through `run.py`: `--list` to see specs, `--spec <id>` to run, `--max-iterations` to cap iterations, `--qa`/`--qa-status` for QA validation, `--steer "..."` to redirect a running task without pausing it, and `--review`, `--merge` or `--discard` once a build finishes. Each spec runs in its own isolated git worktree under `.workpilot/worktrees/tasks/<spec>/`, so the project's own base branch stays untouched until merge.
 
-Specs are automatically assessed into **SIMPLE**, **STANDARD**, or **COMPLEX** complexity tiers, each running a different set of planning phases.
+The QA loop alternates a reviewer and a fixer against acceptance criteria, within an iteration budget set by the QA phase's effort (from 3 passes at `none` up to 20 at `ultrathink`, overridable via `WORKPILOT_QA_MAX_ITERATIONS`); a recurring issue escalates to a human via `QA_ESCALATION.md`.
 
-### QA, steering, and control
-
-QA validation runs automatically after a build, looping between a QA reviewer and QA fixer within a budget set by the QA phase's effort (it can also be run manually with `--qa`, or skipped with `--skip-qa`). A running task can be steered without pausing it via `python run.py --spec 001 --steer "..."`, or paused interactively (`Ctrl+C`) or by creating a `PAUSE` file in the spec directory.
-
-### Workspace isolation
-
-Every spec builds in its own git worktree under `.workpilot/worktrees/tasks/<spec>/`, so the task can be run and tested there directly before merging into the main project.
-
-Environment variables (provider selection, model routing, integrations, memory) are configured in `.env-files/.env` or the shell, with the full reference in `docs/CONFIGURATION.md`.
+Running tasks can be paused interactively (`Ctrl+C`) or via a `PAUSE` file and steered with a `HUMAN_INPUT.md` file, which WorkPilot archives with a timestamp after it's read. Full environment variable reference lives in `docs/CONFIGURATION.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

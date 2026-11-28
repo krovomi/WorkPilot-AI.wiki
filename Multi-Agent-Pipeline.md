@@ -7,28 +7,23 @@ The pipeline chains specialized agents: **Spec Creator → Planner → Coder →
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Multi Agent Pipeline
 
-WorkPilot AI turns a plain-language task description into a reviewed pull request through a fixed chain of specialized agents, each running in its own git worktree so the main branch stays untouched until a human merges:
+Every task in WorkPilot AI runs through a fixed chain of specialized agents rather than a single model call: **spec → planner → coder → QA reviewer → QA fixer → human review → merge**. Each stage has a narrow job, and the coder stage can itself launch subagents for focused sub-work.
 
 | Stage | Role |
 |---|---|
-| Spec | Turns the description into a specification, with clarification points flagged where needed |
-| Planner | Breaks the spec into subtasks and files to touch; a human may approve the plan |
-| Coder | Implements the plan, and can launch its own subagents for parts of the work |
-| QA reviewer | Checks the result against acceptance criteria |
-| QA fixer | Applies fixes until QA approves, within an iteration budget tied to the task's effort level |
-| Human review | A person reviews the diff before anything reaches the real project |
-| Merge | Changes land only via a pull request |
+| Spec | Turns a described goal into a written specification, scoped by complexity (simple, standard, complex) |
+| Planner | Breaks the spec into an implementation plan, split into subtasks |
+| Coder | Implements the plan, may launch subagents for parts of the work |
+| QA Reviewer | Checks the result against acceptance criteria, writes a fix request if needed |
+| QA Fixer | Applies fixes; the reviewer/fixer loop repeats within a budget tied to the QA phase's effort setting |
+| Human review | A pull request is opened for the user to review the diff |
+| Merge | Changes land once approved |
 
-Each task can run on a different AI provider, model and effort level — even changed mid-task — since what a provider can do is declared in `capabilities/providers.yaml`. A task larger than its review ceiling is split automatically into several small, stacked pull requests rather than one large diff.
+Each task executes in its own isolated git worktree, so the main branch stays untouched until a pull request is reviewed and merged; the worktree is removed afterward. The pipeline is provider-agnostic — the AI provider, model and effort level can be chosen or changed per task, even mid-task — and the same chain underlies related modes like **Swarm mode** (building independent subtasks in parallel worktrees, merged wave by wave), **automatic task splitting** into small pull requests, and **Best-of-N** (building a task multiple times across engines and keeping the best result).
 
-Beyond the core chain, the pipeline supports:
+QA validation itself loops: the reviewer checks acceptance criteria, writes `QA_FIX_REQUEST.md` on failure, and the fixer applies corrections until approval, bounded by an iteration budget that scales with the configured QA effort (from 3 passes at `none` up to 20 at `ultrathink`). An issue that recurs past that budget escalates to a human via `QA_ESCALATION.md` rather than looping indefinitely.
 
-- **Best-of-N**: building the same task multiple times on different engines, with an arbiter when the results diverge, and a human making the final choice — nothing is merged automatically.
-- **Multi-repo tasks**: changes propagate across dependent repositories, one Kanban card per repo, each starting only after the previous one passes QA.
-- **Proof over opinion**: after QA, the changed app is actually started and exercised (web, Electron, mobile emulator, API, or Windows desktop), with hard gates checking for invented dependencies and tests that don't really test anything.
-- **PR follow-through**: a red CI check or a review comment on the task's pull request is routed back to the QA fixer automatically, never force-pushed or merged without review.
-
-Specialized agents beyond the core pipeline — test generation, refactoring, accessibility, i18n, documentation drift, migrations, and more — always commit their output to a reviewable branch rather than writing directly into the user's project folder.
+Agent behavior throughout the pipeline is constrained by declared tool permissions per agent type, enforced across every supported AI provider, and all LLM calls route through a single client factory rather than calling provider SDKs directly.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

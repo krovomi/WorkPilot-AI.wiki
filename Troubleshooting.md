@@ -7,27 +7,24 @@ Common issues, diagnostic commands, log locations, and how to open a good bug re
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Troubleshooting
 
-WorkPilot AI ships with a few built-in paths for diagnosing problems before escalating.
+WorkPilot AI ships several built-in channels for diagnosing problems, rather than a single troubleshooting page, and they differ by where the issue shows up.
 
-**Installation and setup.** Step-by-step install instructions, provider connection issues, and Windows-specific notes are collected in [docs/INSTALLATION.md](../docs/INSTALLATION.md). If a provider shows as disconnected, check the first-run wizard's connection status first — it reports honestly which providers are actually reachable rather than assuming configuration succeeded.
+**Installation and setup.** The authoritative source is [docs/INSTALLATION.md](docs/INSTALLATION.md), which covers requirements, install methods, provider setup, Windows-specific notes and troubleshooting steps (currently in French). The [CLI usage guide](docs/CLI-USAGE.md) also lists prerequisites — Python 3.12+ is required and `run.py` refuses to start on an older version — and the Claude provider needs the Claude Code CLI installed and signed in via `claude setup-token`.
 
-**Build and task issues.** For a task stuck or behaving unexpectedly, the CLI exposes inspection and control points: `python run.py --spec 001 --review` shows what changed, `--qa-status` shows where QA validation stands, and `--discard` abandons a build cleanly. A task can be paused (`Ctrl+C` once, or a `PAUSE` file in the spec directory) and resumed without re-running completed phases.
+**Running tasks.** A task stopped by a rate limit, a spent quota, a refused key or a lost connection resumes automatically on another account if automatic failover is enabled; otherwise, check **AI accounts** in Settings to see which providers are connected, their usage and key age. The **circuit breaker** pauses an agent that repeats the same tool call with the same result, and **"Stop all agents"** (sidebar button, Ctrl+Shift+.) halts every running task so it can be resumed from its card.
 
-**Workspace state.** Because every task runs in its own git worktree under `.workpilot/worktrees/tasks/<spec>/`, a broken or stale workspace can usually be isolated and discarded without touching the main branch. The Kanban's **Purge** function reclaims disk space held by worktrees of finished cards.
+**Build and CI issues.** A **Red Build** column on the Kanban board surfaces tasks whose CI failed on their branch. Self-healing agents can bisect a CI failure in a temporary worktree to name the first bad commit, and flaky tests are flagged by a dedicated detective agent with a proposed fix card.
 
-**CI failures.** A red build on a task branch surfaces in its own Kanban column (**Red Build**), and a red check or review thread on an opened PR is routed back to the QA fixer automatically rather than requiring manual intervention.
-
-**Verification before reporting success.** `pnpm verify` runs the same checks as CI (lint, formatting, targeted tests, typecheck) locally before pushing, which is the fastest way to confirm whether a failure is environmental or a real regression.
+**Policy or governance blocks.** An invalid `workpilot.policy.yaml` pauses every task; the Guardrails audit trail in Settings (exportable as CSV/JSON) records every decision, including circuit-breaker trips, to help identify why a run was blocked.
 
 | Symptom | Where to look |
 |---|---|
-| Provider won't connect | First-run wizard / Settings > Accounts |
-| Install or platform issue | `docs/INSTALLATION.md` |
-| Task stuck or unclear state | `run.py --spec <id> --review` / `--qa-status` |
-| CI red on a task branch | **Red Build** column on the Kanban |
-| Local check before pushing | `pnpm verify` |
+| Can't install / provider won't connect | [docs/INSTALLATION.md](docs/INSTALLATION.md) |
+| Task stuck or stopped mid-run | AI accounts, failover chain, circuit breaker |
+| CI fails on a task branch | Red Build column, self-healing bisect |
+| All tasks paused unexpectedly | `workpilot.policy.yaml` validity, Guardrails audit trail |
 
-To report a security vulnerability, never use a public issue — follow the process in `docs/SECURITY.md`.
+To report a security vulnerability, never open a public issue — follow [docs/SECURITY.md](docs/SECURITY.md) instead.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

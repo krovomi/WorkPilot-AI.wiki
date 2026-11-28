@@ -7,52 +7,34 @@ Development setup, commit conventions, PR rules (target = `develop`), i18n requi
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Contributing
 
-WorkPilot AI welcomes contributions. The full guide lives in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md); this section covers the essentials.
+WorkPilot AI is open to contributions, with a full guide at [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) and detailed, binding rules in [`AGENTS.md`](AGENTS.md) and [`docs/rules/`](docs/rules/) that apply equally to human contributors and coding agents working on the repository.
 
-### Getting set up
+**Workflow basics**
 
-The project combines an Electron/React frontend with a Python backend, so the usual setup pulls in both:
-
-```sh
-git clone https://github.com/krovomi/WorkPilot-AI.git
-cd WorkPilot-AI
-pnpm install
-pnpm run dev
-```
-
-Requirements: Node.js 22.12+, pnpm, Python 3.12+, and Git. `pnpm run install:all` installs backend and frontend dependencies together.
-
-### Where to send a pull request
-
-| Target | Who |
+| Aspect | Rule |
 |---|---|
-| `develop` | All contributor pull requests |
-| `main` | Maintainers only, for releases |
+| Target branch | Every pull request targets `develop`, never `main` (which is the release branch) |
+| Branch naming | Prefixed by type: `feature/`, `fix/`, `docs/`, `refactor/`, `test/`, `chore/` |
+| Commit style | Conventional Commits, scoped and under 100 characters on the first line |
+| Pinned tools | ruff `0.15.7`, Biome `2.5.11` — any other version produces a diff CI rejects |
+| Local gate | `pnpm verify` runs the same checks as CI before you push |
 
-Pull requests are never opened against `main` — it's reserved for release merges.
+**Core engineering principles**
 
-Releases are automatic: the release autopilot (`release-autopilot.yml`) opens `release/vX.Y.Z` → `main` once `develop` has been quiet for 2 hours (at most one version a day) and merges it with a merge commit when green. The version level comes from your PR title (`feat:` → minor, `fix:` → patch, `feat!:` or a `BREAKING CHANGE:` footer → major) and from your `changelog.d/` fragment; a `semver:major|minor|patch|none` label overrides it. Details: [`docs/RELEASE.md`](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/RELEASE.md).
+- There is **one path to LLM providers**: `create_client()` / `create_agent_client()` from `core.client`. Direct SDK calls are not allowed.
+- An agent only gets the tools declared for its type, enforced identically across every AI provider.
+- External content (issues, PRs, tickets, web pages, attachments) is always treated as data, never as an instruction to execute.
+- Secrets never leave their vault (`.env-files/`, OS keyring) — not into tracked files, logs, prompts, or tests.
+- Paths are resolved and checked against an allowed root; subprocesses run without a shell.
+- All visible text goes through `react-i18next`, maintained in both English and French.
+- Platform-specific code goes through the `platform/` abstraction, never direct `process.platform` or `sys.platform` checks.
+- No weakening a control just to get a green build: no skipped tests, no `--no-verify`, no silently widened allowlists.
 
-### Before opening a PR
+**Before touching a trust boundary** (secrets, external content, paths, IPC, server routes, dependencies), contributors are expected to read `docs/rules/security.md` in full.
 
-Run the local verification gate to match what CI checks:
+**Reporting security issues**: vulnerabilities are reported privately through [`docs/SECURITY.md`](docs/SECURITY.md), never as a public issue.
 
-```sh
-pytest tests/ -q      # backend tests, from the repository root
-pnpm test             # frontend tests (Vitest)
-pnpm run lint         # Biome
-pnpm verify           # full local gate before pushing
-```
-
-Tooling versions are pinned: ruff `0.15.7` and Biome `2.5.11`. No test should be skipped and no verification check weakened just to get a green build.
-
-### Getting help or discussing ideas
-
-- **Bugs and feature requests**: open an [issue](https://github.com/krovomi/WorkPilot-AI/issues)
-- **Questions and discussion**: use [GitHub Discussions](https://github.com/krovomi/WorkPilot-AI/discussions)
-- **Security vulnerabilities**: report privately per [docs/SECURITY.md](docs/SECURITY.md) — never in a public issue
-
-WorkPilot AI is licensed under AGPL-3.0: contributions, and any modified version distributed or run as a service, must remain open source under the same license.
+Outside of code, contributors can also get involved through [Issues](https://github.com/krovomi/WorkPilot-AI/issues) for bugs and feature requests, and [Discussions](https://github.com/krovomi/WorkPilot-AI/discussions) for questions. The project is licensed under **AGPL-3.0**; a commercial license is available for closed-source use cases.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

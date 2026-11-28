@@ -7,23 +7,28 @@ Mission Control, Arena Mode, Self-Healing, Voice Control, Batch Review Wizard, M
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Advanced Features
 
-WorkPilot AI's build pipeline goes well beyond a single plan-then-code loop. Large tasks split themselves automatically into small, grouped pull requests, and **stacked tasks** let dependent work queue on top of a parent card. **Best-of-N** builds the same task on two to four engines and keeps the strongest result, calling in an arbiter when the variants disagree. **Multi-repo** changes can run across several repositories, each on the provider, model and effort you choose per task.
+Beyond the core plan-code-review-merge loop, WorkPilot AI offers several ways to scale and sharpen how tasks get built.
 
-Before anything is built, **plan rehearsal** replays the spec's plan against the base branch; after QA, a **red team** agent actively tries to break what was built, and a **migration guard** checks what the task's database migrations would do in production, across every stack. **Goal mode** treats a task as done only when a command you specify exits successfully, and **cross review** has a second AI provider independently check the diff against the spec.
+**Orchestration at scale.** Mission Control runs several agents toward one goal, with auto-compose suggesting a crew from a description, spec or session template, mixing providers and models within a budget. Execution waves group backlog specs that touch no shared files and run them in merge order with no model calls involved. Swarm mode builds a plan's subtasks side by side, each in its own worktree. Agent terminals let up to 12 sessions run by hand in parallel, and Arena, Bounty Board and Repo bench compare engines on real or past tasks.
 
-Verification is proof-based, not opinion-based: runtime checks capture videos and compare behavior against the base branch, while hard gates catch invented packages, toothless tests, and unproven claims. Once merged, **PR follow-through** routes red CI checks or review threads back to the fixer — nothing is force-pushed or merged automatically. Every change carries **provenance**: which lines the AI wrote and with which model, a dependency SBOM, and requirement-to-test traceability.
+**Build quality controls.**
 
-| Capability | What it does |
+| Feature | What it does |
 |---|---|
-| Automatic split / stacked tasks | Breaks big tasks into small, dependent PRs |
-| Best-of-N | Builds a task on multiple engines, keeps the best |
-| Multi-repo | Coordinates changes across several repositories |
-| Red team / migration guard | Attacks the build; checks migration safety |
-| Goal mode | Done when a command confirms it |
-| Cross review | A second AI engine reviews the diff |
-| Provenance | Tracks AI-written lines, dependencies, and test coverage |
+| Best-of-N | Builds a task 2–4 times on different engines, keeps the best (arbiter if variants diverge) |
+| Plan rehearsal | Replays a spec's plan over the base branch before building |
+| Red team | Tries to break what the task built, after QA |
+| Migration guard | Predicts what a task's database migrations would do in production |
+| Cross review | A second engine reviews the first's work |
+| Goal mode | Task is "done" when a given command exits 0 |
 
-On top of this, **guardrails as code** enforce a versioned, layered policy that agents cannot bypass — even inside isolated task worktrees — and every tool result is scanned for prompt injection before an agent ever reads it.
+**Split and ship.** Large tasks split automatically into small, grouped pull requests, which can stack when they depend on each other; multi-repo changes span several repositories from one task.
+
+**Verification.** Runtime verification produces proof videos and compares results against the base branch. Hard gates catch invented packages, toothless tests and check formal proofs. REA inspects what a build exposes without running it, and on .NET flags broken public APIs.
+
+**Specialized agents and self-healing.** Dedicated agents handle test generation, flaky-test detection, refactoring, docs drift, accessibility, i18n, API contracts, compliance evidence, notebooks, migrations and technical debt — their fixes land only on review branches. Self-healing tracks per-file risk trends, groups production errors across monitoring tools into single incidents, and bisects CI failures to the first bad commit.
+
+**Device and browser coverage.** The App Emulator's device matrix renders a page across multiple devices at once, under throttled network/CPU conditions, flagging common responsive bugs. The Browser Agent recorder turns a manually driven session into a Playwright, Cypress, Selenium or WebdriverIO test.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

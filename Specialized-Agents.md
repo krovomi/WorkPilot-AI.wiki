@@ -63,29 +63,26 @@ _Auto-generated from `apps/backend/prompts/` · 49 agents._
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Specialized Agents
 
-Beyond the core pipeline (spec → planner → coder → QA reviewer → QA fixer), WorkPilot AI runs a set of specialized agents that handle narrower, well-defined jobs. Each one writes its output to a review branch rather than directly into your project folder, so nothing reaches your repository without passing through a pull request you review.
+Beyond the core spec → planner → coder → QA pipeline, WorkPilot AI ships a set of specialized agents that focus on a single concern across the codebase, regardless of which AI provider is doing the work. Each one produces a fix on its own review branch rather than writing directly into the project, so nothing reaches the repository outside the usual pull-request review.
 
 | Agent | What it does |
 |---|---|
-| Test generator | Finds coverage gaps and writes unit, E2E, or TDD tests in the framework matching the file's own stack |
-| Flaky test detective | Diagnoses unstable tests, reports the likely cause, and proposes a fix card |
-| Refactorer | Suggests and applies refactoring improvements |
-| Docs and drift | Flags stale documentation and outdated code examples across languages |
-| Accessibility agent | Scores pages against WCAG 2.2 and proposes fixes |
-| i18n agent | Manages translation keys, orphaned strings, pluralization, and RTL concerns |
-| API contract watcher | Compares OpenAPI/GraphQL/protobuf definitions against the base branch to catch breaking changes |
-| Compliance evidence | Gathers dated evidence (tasks, git history, configuration) against compliance controls |
-| Notebook agent | Understands cell dependencies in notebooks and runs them in a fresh kernel |
-| Migration guard | Assesses what a task's database migrations would do in production |
-| Self-healing | Reacts to CI failures and attempts fixes |
-| Technical debt tracker | Tracks and surfaces technical debt across the codebase |
+| Test generator | Writes tests to close coverage gaps |
+| Flaky test detective | Finds the cause of a flaky test and proposes a fix card |
+| Refactorer | Restructures code without changing behavior |
+| Docs and drift | Keeps documentation aligned with the code |
+| Accessibility | Scores WCAG 2.2 compliance and proposes fixes |
+| i18n | Finds and fixes missing or hardcoded translations |
+| API contract watcher | Flags breaking changes to API contracts |
+| Compliance evidence | Gathers evidence for compliance requirements |
+| Notebooks | Checks cell dependencies and fresh-kernel runs |
+| Migration | Helps carry out framework, version or language migrations |
+| Self-healing on CI failures | Reacts to a red build (see below) |
+| Technical debt tracker | Tracks and surfaces accumulating technical debt |
 
-Two related capabilities sit alongside these agents:
+**Self-healing goes beyond the last commit.** It tracks per-file risk trends across scans (a hot list of fast-rising files, directories degrading together), groups production errors from multiple monitoring tools into one incident per bug with its suspect commits, and bisects a CI failure in a temporary worktree to name the first bad commit for the fixer.
 
-- **Release Train** deploys your services in dependency order, running health and smoke checks between stages, with a manual click required per production service.
-- **Git history surgeon** rewrites a branch's commit history (fix-ups, convention, splitting) onto a new branch with identical resulting code, without ever pushing on its own.
-
-A **personal coach** agent complements this set by learning your coding style per language from git history and lint configuration, then feeding your preferences into the coder and QA fixer prompts. All of these agents read and write to the same **shared memory** (an Obsidian vault and graph), so lessons learned in one session carry over across providers and future builds.
+These agents complement the broader orchestration layer: **Mission Control** can run several agents at once toward one goal, **auto-compose** assembles a crew from a description or session template and can move a stuck agent to another provider or model mid-run, and **Repo bench** / **Arena** / **Bounty Board** let you compare how different engines perform on the same work. All of this respects the same tool and path restrictions as the main pipeline — a specialized agent only has the tools declared for its type, on every provider.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
