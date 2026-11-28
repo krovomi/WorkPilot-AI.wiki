@@ -84,6 +84,20 @@ Une tâche trop grosse pour une petite PR se découpe d'elle-même après la pla
 
 ![Rapports](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-reports.png)
 
+### Planifier un sprint
+
+« Planifier » sur un sprint ouvre le backlog et le sprint côte à côte.
+
+- **Jauge de capacité** : les points du sprint face à la vélocité des 3 derniers sprints clôturés, avec leurs barres à côté. Une équipe moins disponible ce sprint règle sa disponibilité en %. Un premier sprint, encore sans historique, vise 20 points. Des points seulement, jamais une durée.
+- **Déplacer les tâches** : les glisser d'un côté à l'autre (les tâches cochées partent ensemble), ou appuyer sur → / ← sur un titre ; « Annuler » ou Ctrl+Z reprend le dernier déplacement. Le backlog a des filtres rapides (urgentes, bugs, non estimées), et « Estimer » lance Smart Estimation sur une tâche sans points.
+- **Côté sprint**, une tâche reportée du sprint précédent le dit, et une tâche qui attend une tâche restée au backlog affiche « Attend… » avec « L'ajouter aussi ». Un sprint planifié démarre depuis la vue.
+- **Proposer le sprint** (sur le bandeau du sprint et dans la vue Planifier) : les règles classent le backlog (priorité, bugs, ce qu'une tâche débloque, but du sprint, âge), puis le modèle du provider choisi compose le sprint jusqu'à sa capacité et donne une raison pour chaque tâche, dans la langue de l'app. Ce qu'une tâche attend entre avant elle, et les meilleures tâches qui ne tiennent pas sont montrées sous la ligne. Quatre variantes : Équilibré, Plus prudent (80 % de la capacité), Bugs d'abord, Autour du but. Quand le sprint n'a pas de but, un but est suggéré. Rien ne bouge avant « Ajouter N tâches », qui s'annule. Sans modèle, les règles proposent seules.
+- **Confidentialité** : le modèle ne lit que le titre d'une tâche, le début de sa description, sa priorité, son type, ses points, ses étiquettes et ses dépendances, jamais qui travaille dessus.
+
+Conception : [kanban-sprints.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md), [sprint-proposal.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/sprint-proposal.md).
+
+![Proposer le sprint : les tâches proposées en pointillés violets avec leur raison, la ligne de capacité et ce qui passe dessous](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sprint-proposal.png)
+
 ### Travailler vite sur le tableau
 
 - **Couleurs des cartes** : chaque carte prend la couleur de son type (14 types en 5 familles : fonctionnalité, correction, refactorisation, sécurité…), lu depuis son genre, sa catégorie, sa sévérité et son origine, sans rien à remplir ; un aperçu s'ouvre après 700 ms de survol. Une carte terminée montre le temps des agents, les tokens et le coût, qui l'a créée et qui l'a lancée.
