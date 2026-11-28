@@ -5,25 +5,35 @@
 The pipeline chains specialized agents: **Spec Creator → Planner → Coder → QA Reviewer → QA Fixer**. This page details each phase, the data they exchange, and tier-based phase counts.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Multi Agent Pipeline
+Based on the source documents, here's the content for the Multi Agent Pipeline section:
 
-Every task in WorkPilot AI runs through a fixed chain of specialized agents rather than a single model call: **spec → planner → coder → QA reviewer → QA fixer → human review → merge**. Each stage has a narrow job, and the coder stage can itself launch subagents for focused sub-work.
+Every task in WorkPilot AI runs through a chain of specialized agents, each isolated in its own git worktree so the main branch stays untouched until a human reviews and merges the result.
 
-| Stage | Role |
+## The pipeline
+
+| Stage | What happens |
 |---|---|
-| Spec | Turns a described goal into a written specification, scoped by complexity (simple, standard, complex) |
-| Planner | Breaks the spec into an implementation plan, split into subtasks |
-| Coder | Implements the plan, may launch subagents for parts of the work |
-| QA Reviewer | Checks the result against acceptance criteria, writes a fix request if needed |
-| QA Fixer | Applies fixes; the reviewer/fixer loop repeats within a budget tied to the QA phase's effort setting |
-| Human review | A pull request is opened for the user to review the diff |
-| Merge | Changes land once approved |
+| Spec | The task description becomes a structured spec (complexity-tiered: simple, standard, complex) |
+| Planner | The spec is broken into an implementation plan |
+| Coder | Implements the plan; may launch its own subagents |
+| QA reviewer | Checks the result against acceptance criteria |
+| QA fixer | Applies fixes until QA approves |
+| Human review | A pull request is opened for review |
+| Merge | Approved changes land in the target branch |
 
-Each task executes in its own isolated git worktree, so the main branch stays untouched until a pull request is reviewed and merged; the worktree is removed afterward. The pipeline is provider-agnostic — the AI provider, model and effort level can be chosen or changed per task, even mid-task — and the same chain underlies related modes like **Swarm mode** (building independent subtasks in parallel worktrees, merged wave by wave), **automatic task splitting** into small pull requests, and **Best-of-N** (building a task multiple times across engines and keeping the best result).
+The QA reviewer/fixer loop repeats within a budget set by the QA phase's effort (3 passes at `none` up to 20 at `ultrathink`, configurable via `WORKPILOT_QA_MAX_ITERATIONS`). An issue that keeps recurring escalates to a human via `QA_ESCALATION.md` before the budget is exhausted.
 
-QA validation itself loops: the reviewer checks acceptance criteria, writes `QA_FIX_REQUEST.md` on failure, and the fixer applies corrections until approval, bounded by an iteration budget that scales with the configured QA effort (from 3 passes at `none` up to 20 at `ultrathink`). An issue that recurs past that budget escalates to a human via `QA_ESCALATION.md` rather than looping indefinitely.
+## Orchestration features
 
-Agent behavior throughout the pipeline is constrained by declared tool permissions per agent type, enforced across every supported AI provider, and all LLM calls route through a single client factory rather than calling provider SDKs directly.
+- **Any engine, per task**: provider, model and effort can be changed per task, even mid-task, with capabilities declared in `capabilities/providers.yaml`.
+- **Swarm mode**: builds the subtasks a plan allows side by side, each in its own worktree, merged into the task's branch after each wave.
+- **Execution waves (Mission Control)**: backlog specs are grouped into waves that share no files, then run wave after wave in merge order.
+- **Automatic split**: tasks too large for review limits split into small, grouped pull requests, including stacked tasks that depend on each other.
+- **Best-of-N**: builds a task 2–4 times on different engines and keeps the best, with an arbiter when variants diverge.
+- **Steering**: a running task can receive a message that reaches the next coding or QA session without pausing it.
+- **Interactive controls**: pause, resume, or inject instructions via `PAUSE` and `HUMAN_INPUT.md` files, applied once and archived with a timestamp.
+
+The CLI (`run.py`, `spec_runner.py`) exposes the same pipeline for headless or CI use, with full reference in `docs/CLI-USAGE.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

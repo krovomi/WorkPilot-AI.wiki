@@ -7,28 +7,24 @@ Mission Control, Arena Mode, Self-Healing, Voice Control, Batch Review Wizard, M
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Advanced Features
 
-Beyond the core plan-code-review-merge loop, WorkPilot AI offers several ways to scale and sharpen how tasks get built.
+WorkPilot AI goes beyond a simple code-generation loop with features aimed at teams running many agents across real production workflows.
 
-**Orchestration at scale.** Mission Control runs several agents toward one goal, with auto-compose suggesting a crew from a description, spec or session template, mixing providers and models within a budget. Execution waves group backlog specs that touch no shared files and run them in merge order with no model calls involved. Swarm mode builds a plan's subtasks side by side, each in its own worktree. Agent terminals let up to 12 sessions run by hand in parallel, and Arena, Bounty Board and Repo bench compare engines on real or past tasks.
+**Scaling and orchestration.** Mission Control groups queued specs into *execution waves* that share no files, computed from plans, worktrees, git history and cross-imports — no model is called for this. It can also auto-compose a crew of agents from a description or session template, mixing providers and models, reassigning stuck agents to bigger models or helper agents on the fly. Swarm mode builds a plan's subtasks in parallel worktrees, merging each wave into the task branch. Large tasks split automatically into small, stacked pull requests, and Best-of-N builds a task on 2–4 engines and keeps the best result.
 
-**Build quality controls.**
+**Verification beyond the happy path.** Plan rehearsal replays a spec's plan before building; after QA, a red-team agent tries to break the result, and a migration guard checks what database migrations would do in production. Runtime verification produces proof videos compared against the base branch, hard gates catch invented packages and toothless tests, and REA inspects the built artifact for exposed APIs without running it.
 
-| Feature | What it does |
+**Specialized agents** handle test generation, flaky-test detection, refactoring, docs drift, accessibility (WCAG 2.2), i18n, API contracts, compliance evidence, notebooks, and self-healing on CI failures — each proposing fixes on a review branch only.
+
+| Feature | Purpose |
 |---|---|
-| Best-of-N | Builds a task 2–4 times on different engines, keeps the best (arbiter if variants diverge) |
-| Plan rehearsal | Replays a spec's plan over the base branch before building |
-| Red team | Tries to break what the task built, after QA |
-| Migration guard | Predicts what a task's database migrations would do in production |
-| Cross review | A second engine reviews the first's work |
-| Goal mode | Task is "done" when a given command exits 0 |
+| Mission Control | Parallel multi-agent execution in conflict-free waves |
+| Swarm mode | Parallel subtask builds merged wave by wave |
+| Best-of-N | Multiple engine attempts, best kept |
+| Red team / migration guard | Adversarial and data-safety checks post-QA |
+| Shared memory (Obsidian vault) | Cross-session, cross-provider learning with full audit history |
+| Pixel Office / Agent Replay | Visualizing agent work and sharing recorded sessions |
 
-**Split and ship.** Large tasks split automatically into small, grouped pull requests, which can stack when they depend on each other; multi-repo changes span several repositories from one task.
-
-**Verification.** Runtime verification produces proof videos and compares results against the base branch. Hard gates catch invented packages, toothless tests and check formal proofs. REA inspects what a build exposes without running it, and on .NET flags broken public APIs.
-
-**Specialized agents and self-healing.** Dedicated agents handle test generation, flaky-test detection, refactoring, docs drift, accessibility, i18n, API contracts, compliance evidence, notebooks, migrations and technical debt — their fixes land only on review branches. Self-healing tracks per-file risk trends, groups production errors across monitoring tools into single incidents, and bisects CI failures to the first bad commit.
-
-**Device and browser coverage.** The App Emulator's device matrix renders a page across multiple devices at once, under throttled network/CPU conditions, flagging common responsive bugs. The Browser Agent recorder turns a manually driven session into a Playwright, Cypress, Selenium or WebdriverIO test.
+**Shared memory** keeps a project-wide vault that every agent reads and writes, with every change to it journaled, reversible, and reviewable — feeding lessons back into specs, plans, code and QA over time.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

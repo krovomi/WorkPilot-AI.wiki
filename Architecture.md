@@ -162,9 +162,9 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Architecture
 
-WorkPilot AI runs as a desktop app (Windows, macOS, Linux) built with Electron and React/TypeScript, paired with a Python engine that drives the agent pipeline and exposes a local API (`127.0.0.1:9000`) and WebSocket (`:8765`). An optional team server extends the same features to a shared board, with a mobile app (iOS/Android, Expo) as its client.
+WorkPilot AI runs as a desktop app (Electron + React/TypeScript) paired with a Python engine, with optional server and mobile clients. On your machine, the desktop app and the Python backend operate directly on your git repository: each task gets its own git worktree, so your main branch stays untouched until a pull request is reviewed and merged, and the worktree is removed once that happens. The backend talks outward to AI providers, code forges (GitHub, GitLab, Azure DevOps, Bitbucket), issue trackers (Jira, Linear) and other AI clients over MCP. An optional team server extends this to a shared Kanban board consumed live by both the desktop app and the iOS/Android mobile app.
 
-The core workflow — spec → planner → coder → QA reviewer → QA fixer → human review → merge — executes against the user's own git repository, with **each task running in its own isolated git worktree** under `.workpilot/worktrees/tasks/<spec>/`. This keeps the main branch untouched until a human reviews and merges the diff; the worktree is removed once the task's pull request lands. The Python engine talks outward to AI providers, forges (GitHub, GitLab, Azure DevOps, Bitbucket), issue trackers (Jira, Linear) and other AI clients, while all LLM calls funnel through a single client factory (`create_client()` / `create_agent_client()` in `core/client.py`) rather than calling provider SDKs directly.
+The pipeline behind every task is fixed: **spec → planner → coder (which may launch subagents) → QA reviewer → QA fixer → human review → merge**, with one declarative workflow per kind of task (bug fix, refactor, hotfix, investigation…).
 
 | Folder | What it holds |
 |---|---|
@@ -181,9 +181,7 @@ The core workflow — spec → planner → coder → QA reviewer → QA fixer �
 | `tests/` | Python tests (frontend tests sit next to the code) |
 | `scripts/` | Build, release and maintenance scripts |
 
-Within Electron, the architecture enforces a strict separation between the untrusted renderer (React UI), a typed IPC layer (preload + contextBridge), and the main process, which alone touches the filesystem, git and worktrees. On the backend, agents are confined to the tools declared for their type, enforced uniformly across every supported AI provider.
-
-A command-line interface mirrors the same pipeline for headless or CI use (`spec_runner.py`, `run.py --spec`), letting specs be created, built, reviewed and merged without the desktop UI.
+The backend can also be driven headless from the command line (`spec_runner.py`, `run.py --spec`), making it usable on CI or a server without the desktop UI. Deeper rationale — how agents, subagents, workflows, state and security layers fit together — lives in `docs/ARCHITECTURE.md`, with one file per feature in `docs/architecture/` explaining why it's built that way.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

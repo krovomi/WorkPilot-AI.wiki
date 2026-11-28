@@ -7,28 +7,27 @@ A **spec** is the self-contained contract that tells agents what to build. This 
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Creating a Spec
 
-A spec is the plan WorkPilot AI builds from before any code gets written. You start it from the Kanban board by adding a card and describing, in plain language, what you want — or from the command line with the spec runner. Either way, an agent chain turns that description into a structured spec before coding begins.
+Every task in WorkPilot AI begins as a **spec**: a structured artifact that captures what should be built before any code is written. A spec is created either from the Kanban board (describe a task and let the pipeline take over) or from the command line with `python runners/spec_runner.py`, run from `apps/backend/` with the backend's virtual environment active.
 
-From the CLI, specs are created with `spec_runner.py`:
+When creating a spec from the CLI, you can work interactively, from a one-line task description, or resume a spec that was interrupted:
 
 ```bash
-cd apps/backend
-python runners/spec_runner.py --interactive        # answer prompts step by step
+python runners/spec_runner.py --interactive
 python runners/spec_runner.py --task "Add user authentication with OAuth"
-python runners/spec_runner.py --continue 001-feature # resume an interrupted spec
+python runners/spec_runner.py --continue 001-feature
 ```
 
-The runner first assesses how complex the task is, then routes it through a matching set of phases — you can also force a tier with `--complexity`:
+The spec runner assesses how complex the task is and routes it through one of three phase sets:
 
 | Tier | Phases | Typical scope |
 |------|--------|---------------|
-| **SIMPLE** | 4: discovery, historical context, quick spec, validation | 1–2 files, single service, no integrations |
-| **STANDARD** | 7–8: discovery, historical context, requirements, context, spec writing, planning, validation (+research) | 3–10 files, 1–2 services |
-| **COMPLEX** | 9: the standard set plus research and self-critique | 10+ files, multiple services, external integrations |
+| **Simple** | 4 — discovery, historical context, quick spec, validation | 1–2 files, single service, no integrations |
+| **Standard** | 7 (8 with research) — discovery, historical context, requirements, context, spec writing, planning, validation | 3–10 files, 1–2 services, minimal integrations |
+| **Complex** | 9 — the standard set plus research and self-critique | 10+ files, multiple services, external integrations |
 
-The historical context phase consults the shared memory (brain) and is skipped if memory is disabled.
+The historical context phase draws on the shared memory vault (the "brain") and is skipped automatically when memory is turned off. Complexity can also be forced explicitly, e.g. `--task "Fix button color" --complexity simple`.
 
-Each spec lives in its own directory, `.workpilot/specs/XXX-name/`, holding `spec.md`, `requirements.json`, `context.json`, `implementation_plan.json`, and later the QA artifacts. On the Kanban board, before a card starts its first run, a short AI pre-check reads it and may ask up to three clarifying questions, but never blocks the start. You can approve the resulting plan before the coder begins, and the task runs afterward in its own isolated git worktree so your main branch stays untouched until review and merge.
+Everything a spec produces — `spec.md`, `requirements.json`, `context.json`, `implementation_plan.json` and later QA artifacts — lives under `.workpilot/specs/<id>-<name>/` in the target project, which git ignores. Once a spec is ready, it moves into the build pipeline: `python run.py --spec <id>` runs it autonomously, with `--review`, `--qa` and `--merge` covering the steps that follow, each in its own isolated git worktree under `.workpilot/worktrees/tasks/<spec>/`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

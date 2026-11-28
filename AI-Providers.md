@@ -18,27 +18,31 @@ WorkPilot AI is multi-provider by design. The table below is regenerated automat
 <!-- AUTOGEN:PROVIDERS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## AI Providers
+AI Providers
 
-WorkPilot AI does not lock you into a single model vendor. Each task — or even each phase of a task — can run on a different provider, model and effort level, and you can switch mid-task. What each provider supports is declared in `capabilities/providers.yaml`.
+WorkPilot AI is provider-agnostic: a task's code can be planned, written and reviewed by whichever AI engine fits the job, and the choice can change per task, per phase, or even mid-task. What each provider supports is declared in `capabilities/providers.yaml`, so the app only offers capabilities a given provider actually has.
+
+## Supported providers
 
 | Provider | Sign-in |
 |----------|---------|
 | Anthropic Claude | Claude Code sign-in (subscription), or an API profile (base URL + token) |
 | OpenAI | API key, or the signed-in Codex CLI |
-| Google Gemini | API key, or Gemini CLI via the Agent Client Protocol |
+| Google Gemini | API key, or Gemini CLI through the Agent Client Protocol |
 | Grok (xAI), Mistral, DeepSeek | API key |
 | GitHub Copilot | GitHub sign-in (Copilot subscription) |
 | Windsurf | API key, or the key of the installed Windsurf IDE |
-| OpenRouter, Hugging Face | API key — hundreds of models behind one gateway, filtered to tool-calling models, with price and context read from the gateway |
+| OpenRouter, Hugging Face | API key — hundreds of models behind one gateway |
 | Local models | Ollama, LM Studio or llama.cpp, no key needed |
 | Agent CLIs | Codex, OpenCode, Antigravity, pi, Hermes — installed and updated in one click from the CLI Tools sidebar |
 
-You can register several accounts per provider: multiple API keys for key-based providers (OpenAI, Google, Mistral, DeepSeek, Grok, Meta, OpenRouter, Hugging Face, Cursor, Windsurf; AWS as a key pair and region), several Claude sign-in profiles, and one sign-in per account for Copilot, Codex CLI and Gemini CLI. Each provider has a switchable default account, an optional monthly budget shown against actual spend, and a project or even a single Kanban card can pin its own account.
+## Accounts and failover
 
-With automatic failover enabled, a task interrupted by a rate limit, a spent quota, a refused key or a dropped connection resumes automatically — first on another account of the same provider, then on the next entry in a failover chain you order yourself (for example: Claude accounts, API profiles, Copilot, OpenAI, Mistral, Ollama…) — picking up at the exact phase where it stopped.
+Several accounts can be registered per provider: multiple API keys for key-based providers, Claude sign-in profiles, and one sign-in per account for Copilot, Codex CLI and Gemini CLI. Each provider has a default account, and a project or a single Kanban card can pin its own. Every account tracks its spend against an optional monthly budget.
 
-Keys are encrypted in the OS keyring and only ever shown masked; the interface never receives their raw value. Meta, AWS and Cursor can be configured today but have no agent client yet, so their builds run on Claude instead, with the task saying so explicitly.
+With automatic failover enabled, a task interrupted by a rate limit, a spent quota, a refused key or a lost connection resumes on another account of the same provider, then moves down an ordered chain of providers (Claude, API profiles, Copilot, OpenAI, Mistral, Ollama, and so on), picking up exactly at the phase where it stopped.
+
+Keys are stored in the OS keyring and only ever shown masked — the interface never receives their real value. Meta, AWS and Cursor can be configured but have no agent client yet, so their tasks run on Claude, and the task clearly says so.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

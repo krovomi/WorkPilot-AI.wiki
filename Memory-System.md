@@ -7,32 +7,18 @@ WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowle
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Memory System
 
-WorkPilot AI gives every agent a **shared memory** — described in the README as one Obsidian vault and graph that every agent reads and writes, across sessions and across AI providers. Rather than each session starting cold, the memory persists lessons, patterns and context that future planning, coding and QA passes can draw on.
+WorkPilot AI gives its agents a persistent, shared memory rather than treating every build as a blank slate. The memory lives in a single vault — modeled as an Obsidian vault and graph — that every agent reads and writes, across sessions and across AI providers. After each build, a learning loop analyzes what happened using the selected provider's model, and the resulting lessons feed forward into the spec, the plan, the coding phase and QA for future tasks.
 
-### How memory is governed
+Every change to a memory note is journalled with its author and reason, and most changes can be undone: an automatic edit within the last hour, a merge at any time, or two similar patterns the learning loop merged within 30 days. Forgotten notes aren't deleted outright — they sit in a trash for 30 days before being purged for good. A memory entry can also be scoped to a specific part of the codebase rather than applying globally, and if a team sync contradicts an existing note, it's flagged; a note that keeps flip-flopping is escalated to the maintainers the team has designated.
 
-Every change to a memory entry is treated as an auditable decision, not a silent edit:
-
-| Action | Behavior |
+| Setting | Purpose |
 |---|---|
-| Created, forgotten, restored, pinned, merged | Journalled with author and reason |
-| Undo | The last automatic change within the hour; a merge at any time; two patterns the learning loop merged within 30 days |
-| Forgotten notes | Kept 30 days in a trash before being gone for good |
-| Contradiction | A team sync that conflicts with an existing note is flagged; a pair that keeps flip-flopping goes to the maintainers the team names |
-| Scope | A memory can be scoped to a specific part of the codebase |
+| `BRAIN_ENABLED` | Turns memory off entirely (on by default) |
+| `WORKPILOT_BRAIN_DIR` | Location of the vault (defaults to `~/.workpilot/brain`) |
 
-On a team server, project memory follows the same lifecycle, with write access to a project's insights controlled by whoever holds that permission.
+On a team server, project memory follows the same lifecycle, but write access is governed by whoever is allowed to author the project's insights. From the mobile app, a team member can pin, forget, or restore a memory note directly from a task card.
 
-### How memory is fed and used
-
-A **learning loop** analyzes each completed build using a model from the project's selected provider, and the resulting lessons feed back into the spec, planning, coding and QA phases. The task panel surfaces exactly which adopted rules, learned patterns and kind-specific checkpoints (e.g., for a bug fix, a refactor, an upgrade) shaped each prompt of a given task — and any of them can be turned off for that task alone. A kind's checkpoints only reach its spec once this repository's own QA history shows that kind of spec recurring.
-
-Memory also integrates with:
-- **Insights** and **board ask**, which draw on the same context when answering questions about the codebase or board.
-- **Personal coach**, which learns a developer's coding style from git history and lint configuration and passes clear preferences to the coder and QA fixer agents.
-- Provider-agnostic **skills** packs, which complement the memory vault with reusable, portable procedures.
-
-Memory can be turned off entirely via `BRAIN_ENABLED=false`, with its storage location configurable through `WORKPILOT_BRAIN_DIR` (default `~/.workpilot/brain`).
+At the task level, each card's panel lists the specific rules, learned patterns, and task-kind checkpoints (e.g., for a bug fix, refactor, or upgrade) that were pulled into that task's prompts — any of which can be disabled for that task alone. A kind's checkpoints only get surfaced once QA history shows that kind of spec repeatedly running into the same issue. Provider-agnostic **skill packs** complement this memory, carrying reusable procedures that aren't tied to any single AI provider.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

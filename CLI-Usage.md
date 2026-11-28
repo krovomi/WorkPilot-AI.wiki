@@ -13,23 +13,33 @@ Source: `docs/CLI-USAGE.md`
 <!-- AUTOGEN:NARRATIVE:START -->
 ## CLI Usage
 
-WorkPilot AI exposes the same spec → plan → code → QA pipeline from the terminal for headless servers, scripted workflows, and CI/CD integration, as an alternative to the desktop UI.
+WorkPilot AI's full pipeline — spec → planner → coder → QA reviewer → QA fixer → human review → merge — can run entirely headless from the terminal, driven by the Python backend in `apps/backend/`. This suits terminal-first workflows, headless servers, and CI/CD integration; the desktop UI remains the recommended path for visual task tracking.
 
-**Setup** requires Python 3.12+ (`run.py` refuses older versions) and, for the Claude provider, the Claude Code CLI. From `apps/backend/`, create the virtual environment with `pnpm run install:backend` (or `uv pip install -r requirements.lock`), then configure `.env-files/.env` at the repository root — not under `apps/backend/` — with provider credentials such as `CLAUDE_CODE_OAUTH_TOKEN`.
+### Setup
 
-**Creating specs** with `runners/spec_runner.py` (`--interactive`, `--task "..."`, `--complexity`, or `--continue <spec>`) automatically assesses complexity into three tiers:
+After installing Python 3.12+ and the provider's CLI (Claude Code, Codex, etc.), set up the backend environment with `pnpm run install:backend` (or `uv venv && uv pip install -r requirements.lock` by hand from `apps/backend/`). Credentials live in `.env-files/.env` at the repository root — not under `apps/backend/`.
 
-| Tier | Phases | Typical scope |
-|------|--------|----------------|
-| SIMPLE | 4 | 1–2 files, no integrations |
-| STANDARD | 7–8 | 3–10 files, 1–2 services |
-| COMPLEX | 9 | 10+ files, multiple services, external integrations |
+### Core workflow
 
-**Running and managing builds** goes through `run.py`: `--list` to see specs, `--spec <id>` to run, `--max-iterations` to cap iterations, `--qa`/`--qa-status` for QA validation, `--steer "..."` to redirect a running task without pausing it, and `--review`, `--merge` or `--discard` once a build finishes. Each spec runs in its own isolated git worktree under `.workpilot/worktrees/tasks/<spec>/`, so the project's own base branch stays untouched until merge.
+| Step | Command |
+|------|---------|
+| Create a spec | `python runners/spec_runner.py --interactive` or `--task "..."` |
+| List specs | `python run.py --list` |
+| Run a build | `python run.py --spec 001` |
+| Review changes | `python run.py --spec 001 --review` |
+| Run/check QA | `python run.py --spec 001 --qa` / `--qa-status` |
+| Merge | `python run.py --spec 001 --merge` |
+| Discard | `python run.py --spec 001 --discard` |
 
-The QA loop alternates a reviewer and a fixer against acceptance criteria, within an iteration budget set by the QA phase's effort (from 3 passes at `none` up to 20 at `ultrathink`, overridable via `WORKPILOT_QA_MAX_ITERATIONS`); a recurring issue escalates to a human via `QA_ESCALATION.md`.
+The spec runner assesses task complexity automatically (Simple, Standard, or Complex), choosing how many planning phases to run. Each spec builds in its own isolated git worktree under `.workpilot/worktrees/tasks/<spec>/`, so you can run and test the project there directly before merging.
 
-Running tasks can be paused interactively (`Ctrl+C`) or via a `PAUSE` file and steered with a `HUMAN_INPUT.md` file, which WorkPilot archives with a timestamp after it's read. Full environment variable reference lives in `docs/CONFIGURATION.md`.
+### Steering and control
+
+A running task can be steered without pausing it (`python run.py --spec 001 --steer "..."`, optionally scoped to a subtask), or paused interactively (`Ctrl+C`) or via a `PAUSE` file, with instructions dropped into `HUMAN_INPUT.md` for the next session to pick up.
+
+### Configuration
+
+Environment variables control the default provider, model routing, integrations (Linear, GitLab) and the shared memory ("brain") store; the full list is documented in `docs/CONFIGURATION.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -7,22 +7,20 @@ WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, d
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Security
 
-WorkPilot AI runs AI agents that write code and execute commands on the user's machine, so the platform applies several layers of defense before, during and after each agent session.
+WorkPilot AI runs AI agents that execute commands and write code on behalf of the user, so the design assumes every layer of trust must be checked, not just the one closest to the user interface. Protection is layered around four mechanisms:
 
-**Execution isolation.** Agent commands run inside an OS sandbox — bubblewrap on Linux, Seatbelt on macOS — and the task card flags any run that proceeds without one. An optional, off-by-default **Docker Sandboxes** mode runs each task in a dedicated microVM with its own kernel and Docker engine, mounting only the task's worktree and closing the network to an allowlist; on Windows 11 this is what provides command isolation. Every task also runs in its own git worktree, so the main branch stays untouched until a human reviews and merges the pull request.
-
-**Runtime guardrails.** Filesystem writes are restricted to the project directory, and a dynamic command allowlist permits only the commands relevant to the detected stack. Before each agent session, the task's worktree is snapshotted as a hidden git commit. Every session starts with a trust score of 100 that drops on anomalies; if it falls below a threshold, the session stops and the snapshot is restored. Restricted write modes and per-session limits are configurable under Settings > Sandbox, and any snapshot can be restored manually from the task card.
-
-| Layer | Mechanism |
+| Layer | What it does |
 |---|---|
-| Process isolation | bubblewrap / Seatbelt, optional Docker microVM per task |
-| Filesystem | Confined to the project directory |
-| Commands | Dynamic allowlist scoped to the project's stack |
-| Session integrity | Pre-session snapshot + trust score with auto-restore |
+| **OS sandbox** | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS); the card flags any task run without a sandbox. An optional, off-by-default Docker Sandboxes microVM per task adds its own kernel and engine, mounts only the task's worktree, limits network access to that task's allowlist, and enforces command timeouts inside the VM — this is also what isolates commands on Windows 11. |
+| **Filesystem restrictions** | Agent operations are confined to the project directory. |
+| **Dynamic command allowlist** | Only commands belonging to the detected stack are permitted. |
+| **Snapshots and trust score** | Before each agent session, the task's worktree is saved as a hidden git commit. Each session starts with a trust score of 100 that anomalies lower; crossing a threshold pauses the task or stops the session and restores its snapshot. Restricted write mode and per-session limits live in Settings > Sandbox, and a snapshot can be restored directly from the card. |
 
-**Credentials and supply chain.** API keys and tokens are encrypted at rest via the OS keyring, and Settings > Accounts flags keys older than 90 days for renewal. Every release publishes SHA256 checksums, a CycloneDX SBOM and a per-file build provenance attestation, so downloaded binaries can be independently verified.
+Credentials are handled with the same care: API keys and tokens are encrypted at rest using the OS keyring, and Settings > Accounts shows how long ago each key was saved, suggesting renewal after 90 days.
 
-**Reporting.** Vulnerabilities must be reported through the process in `docs/SECURITY.md`, never as a public issue; the detailed rules followed by contributors and coding agents live in `docs/rules/security.md`.
+Supply-chain integrity is addressed at release time — every release ships SHA256 checksums, a CycloneDX SBOM, and a build provenance attestation for each file, so downloads can be verified independently.
+
+Vulnerabilities must be reported privately through the process in `docs/SECURITY.md`, never through a public issue. The detailed rules that contributors and coding agents follow when touching a trust boundary (secrets, external content, paths, IPC, server routes, dependencies) are documented in `docs/rules/security.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

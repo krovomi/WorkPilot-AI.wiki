@@ -5,32 +5,32 @@
 Themes, languages, command palette, keyboard shortcuts, and custom layouts.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Customization
+Customization
 
-WorkPilot AI's customization spans how the app looks, how the build pipeline behaves, and which AI engine does the work — all configurable per project or per task.
+WorkPilot AI lets teams adapt both how the app looks and how agents behave, without touching code.
 
-**Appearance and interface**
-Seven light/dark color themes plus a theme editor cover the whole UI. The menu rail is personal: drag pages between spaces, reorder pins, or use "Customize the menu" from the keyboard, and resize it with the mouse. The command palette (`Ctrl+K` or `/`) finds any page by name, group or keyword. The interface is fully bilingual (English/French) via `react-i18next`.
+## Interface
 
-**AI providers, per project or per task**
-Provider, model and reasoning effort can be changed per task, even mid-task. Multiple accounts can be registered per provider, with a default account and per-project or per-card pinning, plus an ordered automatic-failover chain across accounts and providers.
+The desktop app follows one UI charter across every module, with seven color themes available in light and dark variants plus a built-in theme editor. The interface is fully available in English and French, and dates, times and date pickers follow the app's chosen language rather than the OS region (e.g. `28/11/2026, 14:30` in French vs. `11/28/2026, 02:30 PM` in English).
 
-| Provider | Sign-in |
+Navigation is personal: the sidebar is a rail of spaces, and pages can be dragged onto a different space, pinned, or reordered either directly or via a "Customize the menu" keyboard action. The menu itself is resizable, and a "My menu" view keeps pinned and recent pages together. Experimental views (marked with a flask icon) live in a separate **Labo** area that can be hidden entirely with one button. A command palette (Ctrl+K or `/`) finds any page by name, group or keyword.
+
+## Agents and AI providers
+
+Behavior is configurable per task, not just globally:
+
+| Customization | Scope |
 |---|---|
-| Anthropic Claude | Claude Code sign-in or API profile |
-| OpenAI | API key or signed-in Codex CLI |
-| Google Gemini | API key or Gemini CLI |
-| Grok, Mistral, DeepSeek | API key |
-| GitHub Copilot | GitHub sign-in |
-| OpenRouter, Hugging Face | API key (gateway to many models) |
-| Local models | Ollama, LM Studio, llama.cpp |
-| Agent CLIs | Codex, OpenCode, Antigravity, pi, Hermes |
+| Provider, model, effort | Per task, changeable even mid-task |
+| AI account | Per project or per Kanban card |
+| Guardrails (`workpilot.policy.yaml`) | Allowed hours, forbidden/review-required files, token budgets |
+| Learned preferences | Coding style, rejected review findings, memory notes |
 
-**Governance and policy**
-`workpilot.policy.yaml` is a versioned, layered policy: allowed working hours in a given time zone, forbidden or review-required files, token budgets per hour and per task, and circuit-breaker limits — enforced for every agent on every provider. Approval tiers (N0–N3) determine which pull requests merge automatically versus waiting for human review, and this policy can only be tightened by a project, never loosened silently.
+The **Personal coach** learns a developer's coding style from git history and lint configuration and feeds those preferences to the coder and QA fixer. The **AI PR review** downgrades, then stops raising, categories of findings a project repeatedly rejects — except security and critical findings, which are never suppressed. Shared memory (the Obsidian-based vault) lets lessons be pinned, forgotten or restored, and provider-agnostic **skills** packs extend what agents know how to do.
 
-**Agent memory and learned conventions**
-A shared Obsidian-vault memory lets agents learn and apply project-specific lessons, and a personal coach learns individual coding style from git history. Review feedback (accept/reject findings) teaches the PR reviewer which kinds of remarks to stop raising for a given project.
+## Policy and governance
+
+`workpilot.policy.yaml` is the versioned, code-reviewed source of truth for guardrails — allowed hours, sensitive paths and budgets — enforced identically across every provider and Swarm wave; an invalid policy file pauses every task rather than failing open.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
