@@ -125,6 +125,11 @@ fournisseurs et modèles, les causes des échecs et les alertes de budget à 80 
 rapports hebdomadaire ou mensuel ; chaque changement est audité. Un rapport ne part qu'une fois,
 même après un redémarrage, et demande le SMTP du serveur ; sans lui, il se lit dans l'app.
 
+**Usage → Budgets** ajoute un budget mensuel de tokens à une personne, un groupe ou un projet,
+qui bloque ses nouveaux runs une fois épuisé ou alerte seulement ; chaque budget, celui de
+l'organisation compris, alerte une fois par mois à 80 % et une fois à 100 %, aux destinataires
+du rapport.
+
 ## Dépannage rapide
 
 | Symptôme | Que faire |

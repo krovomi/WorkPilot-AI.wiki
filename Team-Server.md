@@ -120,6 +120,10 @@ time zone, the days, up to 20 addresses (one outside the organization is flagged
 names or not, and weekly or monthly reports; each change is audited. A report goes once, even
 across a restart, and needs the server's SMTP; without it, the report is read in the app.
 
+**Usage → Budgets** adds a monthly token budget to a person, a group or a project, blocking
+their new runs once spent or only alerting; each budget, the organization's included, alerts
+once a month at 80 % and once at 100 %, to the report's recipients.
+
 ## Quick troubleshooting
 
 | Symptom | What to do |
