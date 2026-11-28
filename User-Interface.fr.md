@@ -127,6 +127,8 @@ Fermer WorkPilot met en pause les tâches qui tournent (la même pause que le bo
 
 Chaque reprise suit le chemin du bouton Reprendre : le backend reprend la phase depuis le dossier de la spec, continue la sous-tâche en cours et rouvre la session Claude quand il y en a une, sur tous les providers. Conception : [pause-resume.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/pause-resume.md).
 
+**Avec un serveur d'équipe.** Un run qui tournait quand le serveur d'équipe a redémarré s'affiche **Interrompu**, pas échoué, et la même invite le liste : dans l'app de bureau au démarrage ou à la connexion, et dans l'app mobile une fois connecté. Vos runs sont cochés ; un propriétaire du projet voit aussi ceux de l'équipe, décochés, avec qui les a lancés. Reprendre relance la même phase avec le même modèle et les mêmes droits que Démarrer (un build parti approuvé garde son approbation) ; Plus tard les met de côté sur le serveur, donc aucun autre appareil ne les repropose.
+
 ![Au démarrage : les tâches interrompues, chacune avec son moteur, sa façon de s'arrêter et l'étape où elle repart](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/interrupted-tasks.png)
 
 ### Actions disponibles sur une carte

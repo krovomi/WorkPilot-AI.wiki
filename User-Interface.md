@@ -122,6 +122,8 @@ Closing WorkPilot pauses the builds that run (the Pause button's own pause, in e
 
 Every resume takes the Resume button's path: the backend re-enters the phase from the spec folder, continues the subtask the build was on and reopens the Claude session when there is one, on every provider. Design: [pause-resume.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/pause-resume.md).
 
+**With a team server.** A run that was going when the team server restarted reads **Interrupted**, not failed, and the same prompt lists it: in the desktop app at launch or at sign-in, and in the mobile app once signed in. Your own runs are ticked; a project owner also sees the team's, unticked, with who started them. Resume starts the same phase with the same model and the same rights as Start (a build that started approved keeps its approval); Later sets them aside on the server, so no other device offers them again.
+
 ![At launch: the interrupted tasks, each with its engine, how it stopped and the step it resumes at](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/interrupted-tasks.png)
 
 ### Actions available on a card
