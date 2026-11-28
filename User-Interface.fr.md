@@ -116,6 +116,19 @@ Posez une question dans n'importe quelle langue (« l'export CSV a-t-il déjà �
 
 Avant une revue QA complète, l'app décide sans modèle où tourne la suite complète du projet : sur cette machine, sur la CI de la forge depuis la branche de la tâche poussée sans PR (GitHub Actions, Azure Pipelines, GitLab CI, Bitbucket Pipelines, Jenkins), ou sur le serveur WorkPilot, d'après le CPU, la RAM, le GPU et la VRAM libres et la charge mesurée de la suite ; sans place, la suite attend son tour, elle n'est jamais sautée. Les tests touchés passent d'abord, le choix d'une carte l'emporte sur celui du projet, la fusion attend pendant que la CI tourne, et après une fusion les autres cartes vertes reprennent la nouvelle base et repartent. Conception : [test-placement.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/test-placement.md), [suite-base-refresh.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/suite-base-refresh.md).
 
+### Reprendre après une fermeture ou un plantage
+
+Fermer WorkPilot met en pause les tâches qui tournent (la même pause que le bouton Pause, dans chaque copie de la spec), et le démarrage suivant demande lesquelles reprendre. Chaque tâche montre son projet, son provider et son modèle, la façon dont elle s'est arrêtée (WorkPilot fermé, WorkPilot arrêté sans se fermer, ou « Arrêter tous les agents ») et où elle repartira : Spec, Plan, Code n/m avec la prochaine sous-tâche, ou QA.
+
+- **Cochées par défaut** : ce que l'app a interrompu. Un « Arrêter tous les agents » ou un « stop » à l'assistant vocal est listé décoché, et une tâche dont la reprise échouerait tout de suite (connexion Claude expirée pour une tâche sur Claude, dossier de spec disparu) est décochée avec la raison et un lien « Se reconnecter ».
+- **Limite « En cours »** : celle de chaque projet est respectée ; au-delà, une tâche attend et part quand une place se libère.
+- **Plus tard** (ou Échap) : les tâches restent en pause et ne sont pas reproposées au démarrage suivant. Leur carte affiche **Interrompue**, avec comment et quand dans l'infobulle, et un bouton Reprendre ; une carte en pause n'est jamais lue comme « Bloqué », donc la récupération ne remet jamais à zéro la sous-tâche où elle s'était arrêtée. « N tâches interrompues · Reprendre… » dans la barre du Kanban rouvre la liste.
+- **Paramètres > Paramètres d'agent** : Me demander (par défaut), Tout reprendre (ce que l'app a interrompu, sans vos propres arrêts) ou Ne rien reprendre. « La prochaine fois » dans le dialogue enregistre le même choix.
+
+Chaque reprise suit le chemin du bouton Reprendre : le backend reprend la phase depuis le dossier de la spec, continue la sous-tâche en cours et rouvre la session Claude quand il y en a une, sur tous les providers. Conception : [pause-resume.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/pause-resume.md).
+
+![Au démarrage : les tâches interrompues, chacune avec son moteur, sa façon de s'arrêter et l'étape où elle repart](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/interrupted-tasks.png)
+
 ### Actions disponibles sur une carte
 
 - **Preview** (icône écran) — lance l'app dans l'**App Emulator** intégré
