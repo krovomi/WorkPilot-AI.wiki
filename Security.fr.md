@@ -285,6 +285,14 @@ Réglages : **Sécurité et performance → Détection d'anomalies** (seuils et 
 
 ![Réglages du bac à sable](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sandbox.png)
 
+### Une microVM par tâche (en option)
+
+Coupée par défaut, dans **Paramètres → Sandbox** : chaque tâche peut tourner dans une microVM Docker Sandboxes (`sbx`) avec son propre noyau et son moteur Docker, seul son worktree monté et le réseau fermé à la liste autorisée. Les CLI d'agent y tournent avec les clés propres à sbx, les Paramètres montrent l'état de sbx, et la VM est purgée avec le worktree. C'est aussi ce qui isole les commandes d'un agent sous Windows 11. Conception : [os-sandbox.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/os-sandbox.md).
+
+### Niveaux d'approbation des pull requests
+
+Chaque pull request reçoit un niveau lu sans modèle, d'après son type, les couches et chemins sensibles touchés, sa taille, sa CI et la revue croisée : **N0** et **N1** fusionnent seules une fois tout vert, **N2** et **N3** attendent une personne. Les niveaux commencent en observation ; la section `approvals` de `workpilot.policy.yaml` ne peut que les durcir, et le bac à sable de la tâche et les hôtes refusés comptent parmi les faits. Les PR Dependabot et Renovate passent par une **voie express** du même moteur, sans tâche ni modèle : une PR N0 verte fusionne à la tête jugée, seulement quand l'interrupteur est mis. Conception : [approval-tiers.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/approval-tiers.md), [express-lane.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/express-lane.md).
+
 ---
 
 ## 🎛 Paramètres de sécurité

@@ -29,7 +29,20 @@ Together with Insights (which can turn a codebase finding into a task) and Ideat
 
 ## Recent releases
 
-### v1.5.0 — current stable (November 10, 2026)
+### v1.6.0 — current stable (November 28, 2026)
+
+- **Agile Kanban, as in Jira**: Failed and Abandoned columns with the reason, the Blocked flag, sprints with points, swimlanes, Board / List / Timeline layouts, reports (burndown, velocity, cumulative flow, cycle time, throughput), labels, quick filters, saved views and auto-archive, in local and server mode
+- **Ask the board** in any language: every related ticket, roadmap item, idea and merged change, ranked by meaning with a local embeddings model first, and « Check an idea » for a planned feature; on the desktop, a team server and the phone
+- **Faster board**: cards coloured by type with a preview on hover, quick add, right-click menus, Ctrl/Shift selection with bulk actions and Ctrl+Z, column bands with a capacity gauge, run facts on finished cards, a short AI check before the first start
+- **Several accounts per AI provider and per forge**: a default, a spend and monthly budget per account, one pinned per project or Kanban card, failover first to the same provider's other accounts; Copilot, Codex CLI and Gemini CLI with several sign-ins; each member's own accounts on a team server
+- **New providers and forges**: OpenRouter and Hugging Face as first-class providers, Bitbucket Cloud as a forge
+- **Where the long suites run**: here, on the forge's CI from a branch pushed without a PR, or on the server, from the machine's free resources; touched tests first, other green cards rebased after a merge
+- **Approval tiers** N0 to N3 on every pull request, an express lane for dependency PRs; **code mode** (`run_script`, Claude Code's REPL); an optional **Docker Sandboxes microVM** per task
+- **Team server**: usage measured within the GDPR (my usage, export, erasure, page activity off by default), a daily report by email, monthly token budgets per person, group and project, a health page and Prometheus metrics, a forgotten password reset, any OpenID Connect provider, a configurable install for a VPS, the local network or one computer
+- **Mobile app** redesigned: project tabs, a « For you » inbox, board search and quick actions, a tablet layout, team chat, ask the board, the organization's overview
+- Also: execution waves, Pixel Office seasons, replay sharing and video export, device matrix, Browser Agent recorder, deploy watch and rollback, review feedback that learns, memory lifecycle, governance policy, WinDev, REA and many fixes
+
+### v1.5.0 — November 10, 2026
 
 - **Guardrails as code**: a versioned, layered policy that agents cannot get around, enforced in task worktrees too; every tool result is scanned for prompt injection before the agent reads it
 - **Red team**: after QA, an agent tries to break what the task built, judged by WorkPilot's own run

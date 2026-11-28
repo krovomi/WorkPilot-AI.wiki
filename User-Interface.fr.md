@@ -84,6 +84,24 @@ Une tâche trop grosse pour une petite PR se découpe d'elle-même après la pla
 
 ![Rapports](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/kanban-reports.png)
 
+### Travailler vite sur le tableau
+
+- **Couleurs des cartes** : chaque carte prend la couleur de son type (14 types en 5 familles : fonctionnalité, correction, refactorisation, sécurité…), lu depuis son genre, sa catégorie, sa sévérité et son origine, sans rien à remplir ; un aperçu s'ouvre après 700 ms de survol. Une carte terminée montre le temps des agents, les tokens et le coût, qui l'a créée et qui l'a lancée.
+- **Ajout rapide** depuis Planification, File d'attente et En cours : une carte par ligne collée ; « + » dans En cours crée la carte et la démarre.
+- **Clic droit** sur une carte ou une colonne : les mêmes actions que « ⋮ » (Type ▸, Priorité ▸, Modifier…). Le clic avec **Ctrl/Maj** et Ctrl+A sélectionnent plusieurs cartes pour des actions en masse, et une sélection entière se glisse d'un coup ; une suppression attend quelques secondes et Ctrl+Z la reprend ; F2 renomme en place, les flèches passent d'une carte à l'autre et Ctrl+/ montre les touches.
+- **Bandeaux de colonne** : chaque en-tête est teinté de la couleur de la colonne, avec un gros compteur, une jauge de capacité (créneaux d'En cours, limite WIP) qui passe à l'ambre et une ligne de résumé masquable.
+- **Avant le premier démarrage**, la machine est vérifiée (git, un premier commit, le compte) et une carte courte est relue une fois par l'IA, qui peut poser jusqu'à trois questions ; elle ne bloque jamais le départ.
+
+Conception : [kanban-quick-edit.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-quick-edit.md), [kanban-card-colors.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-card-colors.md), [kanban-columns.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-columns.md), [task-readiness.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/task-readiness.md).
+
+### Interroger le tableau
+
+Posez une question dans n'importe quelle langue (« l'export CSV a-t-il déjà été fait ? ») et obtenez tous les tickets liés, avec la feuille de route, les idées et les changements fusionnés. Le modèle du provider choisi traduit la question vers les langues du tableau, les mots (BM25) et le sens (un modèle d'embeddings, local d'abord) classent les candidats, et le modèle juge ce que la réponse couvre ; sans modèle, le classement répond seul. « Vérifier une idée » dit à un product owner si une fonctionnalité prévue existe déjà. Cela marche sur un tableau local, sur celui d'un serveur d'équipe depuis le bureau, et dans l'app mobile. Conception : [board-ask.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/board-ask.md).
+
+### Où tournent les longues suites
+
+Avant une revue QA complète, l'app décide sans modèle où tourne la suite complète du projet : sur cette machine, sur la CI de la forge depuis la branche de la tâche poussée sans PR (GitHub Actions, Azure Pipelines, GitLab CI, Bitbucket Pipelines, Jenkins), ou sur le serveur WorkPilot, d'après le CPU, la RAM, le GPU et la VRAM libres et la charge mesurée de la suite ; sans place, la suite attend son tour, elle n'est jamais sautée. Les tests touchés passent d'abord, le choix d'une carte l'emporte sur celui du projet, la fusion attend pendant que la CI tourne, et après une fusion les autres cartes vertes reprennent la nouvelle base et repartent. Conception : [test-placement.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/test-placement.md), [suite-base-refresh.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/suite-base-refresh.md).
+
 ### Actions disponibles sur une carte
 
 - **Preview** (icône écran) — lance l'app dans l'**App Emulator** intégré

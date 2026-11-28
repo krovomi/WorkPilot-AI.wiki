@@ -71,6 +71,9 @@ C'est une des fonctionnalités les plus appréciées : **enregistrer plusieurs c
 ### Comment la bascule fonctionne
 L'onglet **Basculement auto** ordonne une chaîne : chaque compte Claude, chaque profil API, et chaque provider sans compte à lui ici (Copilot par `gh`, une clé dans les réglages, Ollama, un CLI d'agent). Une tâche arrêtée par une limite ou une connexion perdue reprend sur l'entrée utilisable suivante, par le même chemin que « Reprendre avec… », à la phase où elle s'est arrêtée ; le journal de la tâche dit d'où vers où elle est passée. Une entrée déjà essayée pour cette tâche est sautée pendant 6 heures, une entrée retirée de la chaîne garde sa place, et une tâche change au plus 6 fois. Conception : [provider-failover.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/provider-failover.md).
 
+### Plusieurs comptes par provider
+Un provider à clé d'API (OpenAI, Google, Mistral, DeepSeek, Grok, Meta, OpenRouter, Hugging Face, Cursor, Windsurf ; AWS en paire de clés et région) peut garder plusieurs clés, chiffrées dans le processus principal de l'app, dont une par défaut donnée aux tâches ; Claude garde ses profils OAuth, et Copilot, Codex CLI et Gemini CLI ont un dossier de connexion par compte. La popin du provider change le compte par défaut, chaque compte montre sa dépense face à un budget mensuel facultatif, et un projet ou une seule carte Kanban peut épingler son propre compte. Quand une tâche reçoit un 401, un 429 ou un quota épuisé, la bascule essaie d'abord les autres comptes du même provider, puis le reste de la chaîne ; seul le compte change. Sur un serveur d'équipe, chaque membre y garde ses propres comptes. Conception : [ai-accounts.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/ai-accounts.md).
+
 ### Nom du forfait
 La répartition de l'utilisation affiche le forfait de chaque compte tel que le fournisseur l'indique : Claude Pro, Max 5x ou Max 20x (lu dans la connexion de Claude Code), ChatGPT Plus ou Pro (Codex CLI), Copilot Free, Pro, Pro+, Business ou Enterprise, Windsurf, Cursor. Un compte facturé par clé d'API dit « Clé API · à l'usage » ; un fournisseur qui ne nomme pas son forfait affiche « Abonnement ». Rien n'est deviné et aucun appel réseau n'est ajouté.
 
@@ -157,6 +160,12 @@ OLLAMA_BASE_URL=http://localhost:11434
 4. Dans WorkPilot AI, créez un profil Ollama et pointez vers le modèle
 
 > ⚠️ La qualité des modèles locaux est généralement inférieure aux modèles cloud de pointe. Ollama est idéal pour des tâches simples ou pour expérimenter.
+
+---
+
+## 🌐 Passerelles de modèles : OpenRouter et Hugging Face
+
+OpenRouter et Hugging Face Inference Providers sont des providers à part entière, menés par le client compatible OpenAI comme Mistral, DeepSeek et Grok : une clé (`OPENROUTER_API_KEY`, `HUGGINGFACE_API_KEY` ou `HF_TOKEN`), des centaines de modèles. La liste des modèles est lue en direct, sans clé, et ne garde que ceux qui appellent des outils ; le prix et la fenêtre de contexte viennent de la passerelle, l'effort passe par `reasoning.effort`, et la clé est testée sur le compte, jamais sur la liste. OpenRouter ajoute des modèles de repli, un ordre des fournisseurs et un réglage de confidentialité ; un modèle du Hub peut être essayé dans le cloud avant d'être choisi. Le tri des issues GitHub peut comparer les issues par le sens avec des embeddings Hugging Face. Conception : [gateway-providers.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/gateway-providers.md).
 
 ---
 

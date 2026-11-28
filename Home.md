@@ -6,11 +6,11 @@
 
 ---
 
-## 🆕 What's new in 1.5.0 / Nouveautés de la 1.5.0
+## 🆕 What's new in 1.6.0 / Nouveautés de la 1.6.0
 
-Agent rules become a versioned policy they cannot get around, every tool result is scanned for prompt injection before the agent reads it, and a red team agent attacks what each task built. A plan rehearsal replays the spec's plan before the build, and the migration guard says what a task's migrations would do to a production database. The quality agents (accessibility with a WCAG 2.2 score, i18n, API contract watcher, doc drift, flaky tests, compliance evidence, notebooks) cover every stack and fix on a review branch. The Release Train now deploys your services itself, the Git history surgeon cleans up a branch, Best-of-N gets an arbiter, the carbon profiler a monthly budget, production incidents from Sentry become bug-fix cards, and the coach learns your coding style and gives it to the agents. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
+The Kanban becomes an agile board: Failed and Abandoned columns, sprints, swimlanes, list and timeline views, reports, labels and quick filters, cards coloured by type, quick add, right-click menus and multi-select, and a board you can ask questions in any language. Each AI provider and each forge takes several accounts (a default, a monthly budget, one pinned per project or card, failover to the same provider's other accounts first); OpenRouter, Hugging Face and Bitbucket Cloud join the list. The app now decides where a task's long test suites run (here, on the forge's CI or on the server), pull requests get approval tiers N0 to N3, code mode lets agents run one script instead of many calls, and a task can run in its own microVM. The team server measures usage within the GDPR, sends a daily report and enforces monthly token budgets, and the mobile app is redesigned. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
 
-Garde-fous en code, red team et agents qualité pour toutes les stacks.
+Un Kanban agile qu'on interroge, plusieurs comptes par IA et par forge, et des suites longues placées là où elles tiennent.
 
 ---
 

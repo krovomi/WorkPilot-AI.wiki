@@ -69,6 +69,14 @@ Intégration pour les **Work Items** et **Pull Requests** Azure.
 
 ---
 
+## 🪣 Bitbucket Cloud et plusieurs comptes de forge
+
+**Bitbucket Cloud** est une forge comme les autres pour un projet local : vues des issues et des pull requests, Bitbucket Pipelines dans la boucle de CI, et la PR de la tâche ouverte par le backend. Son jeton est chiffré dans `.workpilot/.env`, masqué à l'interface, et n'est envoyé qu'à api.bitbucket.org. Conception : [bitbucket.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/bitbucket.md).
+
+**Plusieurs comptes par forge** : les comptes GitHub, GitLab, Azure DevOps et Bitbucket sont enregistrés une fois pour l'app, jetons chiffrés dans le processus principal, et chaque projet nomme le sien dans son `.workpilot/.env`. Chaque projet lit ses issues, PR et pipelines dans le dépôt de ses propres remotes git ; un dépôt vide, ou qui n'est aucun des remotes, est signalé avec le bon à un clic. Conception : [forge-accounts.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/forge-accounts.md), [forge-repositories.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/forge-repositories.md).
+
+---
+
 ## 📐 Linear
 
 Import **en masse** des tickets Linear avec filtres :

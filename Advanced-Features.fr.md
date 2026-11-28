@@ -336,6 +336,12 @@ Reprenez la main sur une tâche **pendant** son exécution.
 
 ---
 
+## 🧮 Mode code
+
+Au lieu d'un appel d'outil par tour, un agent peut écrire un court script. Pour les providers de la boucle WorkPilot, `run_script` lance un seul script JavaScript sous Node (sans `process`, `require`, `fetch` ni `eval`) et chaque appel qu'il fait repasse par les mêmes contrôles qu'un appel direct. Pour une tâche Claude, dans son worktree et dans les terminaux d'agent, le REPL de Claude Code peut être activé. Coupé par défaut ; les Paramètres proposent coupé, auto ou activé, et une tâche ou une seule phase peut choisir. Conception : [code-mode.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/code-mode.md).
+
+---
+
 ## ⚖️ Consensus Arbiter
 
 Quand plusieurs agents émettent des avis divergents (par ex. un scan **sécurité** vs une revue **QA**), l'arbitre de consensus les **réconcilie en un verdict unique** et met en évidence les conflits fichier par fichier, plutôt que de laisser l'utilisateur trancher à l'aveugle.

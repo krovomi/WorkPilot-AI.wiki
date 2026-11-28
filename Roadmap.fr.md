@@ -20,7 +20,47 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.5.0 — Stable actuelle (10 novembre 2026)
+### v1.6.0 — Stable actuelle (28 novembre 2026)
+
+*Un Kanban agile qu'on interroge, plusieurs comptes par IA et par forge, et des suites longues placées là où elles tiennent.* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+- **Kanban agile, comme Jira** : colonnes Échec et Abandonnée avec la raison, drapeau Bloquée,
+  sprints avec points, couloirs, affichages Tableau / Liste / Frise, rapports (burndown, vélocité,
+  flux cumulé, temps de cycle, débit), étiquettes, filtres rapides, vues enregistrées et archivage
+  auto, en local comme en mode serveur
+- **Interroger le tableau** dans n'importe quelle langue : tous les tickets, éléments de feuille de
+  route, idées et changements fusionnés liés, classés par le sens avec un modèle d'embeddings local
+  d'abord, et « Vérifier une idée » pour une fonctionnalité prévue ; sur le bureau, un serveur
+  d'équipe et le téléphone
+- **Un tableau plus rapide** : cartes colorées par type avec aperçu au survol, ajout rapide, clic
+  droit, sélection Ctrl/Maj avec actions en masse et Ctrl+Z, bandeaux de colonne avec jauge de
+  capacité, faits d'exécution sur les cartes terminées, courte vérification par l'IA avant le départ
+- **Plusieurs comptes par provider IA et par forge** : un compte par défaut, dépense et budget
+  mensuel par compte, un compte épinglé par projet ou par carte, bascule d'abord vers les autres
+  comptes du même provider ; Copilot, Codex CLI et Gemini CLI avec plusieurs connexions ; les comptes
+  de chaque membre sur un serveur d'équipe
+- **Nouveaux providers et forges** : OpenRouter et Hugging Face comme providers à part entière,
+  Bitbucket Cloud comme forge
+- **Où tournent les longues suites** : ici, sur la CI de la forge depuis une branche poussée sans PR,
+  ou sur le serveur, d'après les ressources libres de la machine ; tests touchés d'abord, autres
+  cartes vertes remises sur la nouvelle base après une fusion
+- **Niveaux d'approbation** N0 à N3 sur chaque pull request, voie express pour les PR de
+  dépendances ; **mode code** (`run_script`, REPL de Claude Code) ; une **microVM Docker Sandboxes**
+  par tâche, en option
+- **Serveur d'équipe** : usage mesuré dans le cadre du RGPD (mon utilisation, export, effacement,
+  activité des pages coupée par défaut), rapport quotidien par e-mail, budgets mensuels de jetons par
+  personne, groupe et projet, page de santé et métriques Prometheus, mot de passe oublié, tout
+  fournisseur OpenID Connect, installation configurable pour un VPS, le réseau local ou un seul poste
+- **App mobile** refaite : onglets par projet, boîte « Pour vous », recherche et actions rapides sur
+  le tableau, mise en page tablette, chat d'équipe, interroger le tableau, vue d'ensemble de
+  l'organisation
+- Aussi : vagues d'exécution, saisons du Pixel Office, partage et export vidéo des replays, matrice
+  d'appareils, enregistreur du Browser Agent, surveillance et rollback des déploiements, revue de PR
+  qui apprend, cycle de vie de la mémoire, politique de gouvernance, WinDev, REA et de nombreuses
+  corrections
+
+### v1.5.0 — 10 novembre 2026
 
 *Garde-fous en code, red team et agents qualité pour toutes les stacks.* Détail dans le
 [CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
