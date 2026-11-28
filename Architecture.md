@@ -25,6 +25,7 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 | `backend/audit_trail` | [apps/backend/audit_trail](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/audit_trail) |
 | `backend/bench` | [apps/backend/bench](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/bench) |
 | `backend/best_of_n` | [apps/backend/best_of_n](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/best_of_n) |
+| `backend/board_ask` | [apps/backend/board_ask](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/board_ask) |
 | `backend/board_mcp` | [apps/backend/board_mcp](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/board_mcp) |
 | `backend/bounty_board` | [apps/backend/bounty_board](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/bounty_board) |
 | `backend/brain` | [apps/backend/brain](https://github.com/krovomi/WorkPilot-AI/blob/develop/apps/backend/brain) |
