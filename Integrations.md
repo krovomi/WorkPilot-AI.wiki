@@ -44,6 +44,22 @@ WorkPilot AI connects to the services a team already uses, both to pull work in 
 
 **Several accounts per forge**: GitHub, GitLab, Azure DevOps and Bitbucket accounts are registered once for the app, tokens encrypted in the main process, and each project names its own in its `.workpilot/.env`. Each project reads its issues, PRs and pipelines from the repository of its own git remotes; an empty repository, or one that is none of the remotes, is flagged with the right one a click away. Design: [forge-accounts.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/forge-accounts.md), [forge-repositories.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/forge-repositories.md).
 
+## Jira end to end and linked tickets
+
+**Jira Cloud, Data Center and Server.** A Jira account is saved once in Settings > Forge and Jira accounts (an API token with its Atlassian email, a scoped API token, which goes through Atlassian's gateway, or a Data Center personal access token) and each project picks its own, as for the forges; the token stays encrypted on the computer and only serves Jira calls.
+
+**Import.** The Jira panel beside the board lets Jira run the search: your words, type and status, « My tickets », « Current sprint », « Unfinished », your own JQL and « Load more ». An imported ticket keeps its story points (used by sprints when the card has no estimate), its sprint (the card joins the board's sprint of that name, created as planned if missing), its epic and parent, its labels and first component; images attached to it come along. A ticket already on the board reads « Imported » and is never imported twice, and « Refresh from Jira » reads a card's ticket again without moving the card.
+
+![Jira import panel](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/jira-import.png)
+
+**Write-back.** When the PR of a card imported from Jira opens, the ticket gets the PR's link, a comment (can be turned off) and the status you chose, read from the project's Jira workflows; at the merge, the merge status. Agents given « jira » get an MCP server built from the project's Jira settings (Atlassian's own server for Cloud, mcp-atlassian for Data Center), read-only unless the settings allow agents to change Jira.
+
+**Linked tickets.** Any Kanban task can be linked by hand to a Jira ticket, an Azure DevOps work item or a GitHub or GitLab issue: « Link a ticket » in the task's detail or the card's menu takes a key, a number or an address, reads the ticket before the link, and can write a comment on it that names the task (removed when you unlink). The card shows a badge per ticket and the board's search finds it by key.
+
+![Link a ticket](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/tracker-link.png)
+
+**Team server and phone.** A server project describes its Jira once (Cloud site or Data Center host allowed by `WORKPILOT_JIRA_HOSTS`, project key); each member searches, imports, links and writes back with their own token, and the server's runs follow the PR to Jira. The mobile app searches Jira, imports up to 20 tickets at a time and shows and edits a task's linked tickets. Design: [jira-integration.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/jira-integration.md), [tracker-links.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/tracker-links.md).
+
 ---
 
 ➡️ Continue: [AI providers](AI-Providers)

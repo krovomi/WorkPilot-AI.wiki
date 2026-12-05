@@ -169,6 +169,12 @@ OpenRouter et Hugging Face Inference Providers sont des providers à part entiè
 
 ---
 
+## ☁️ Azure OpenAI
+
+Azure OpenAI est un provider à part entière : dans Paramètres > Comptes IA > Azure OpenAI, saisir l'endpoint de la ressource, sa clé et les noms de ses déploiements (une clé d'API ne peut pas les lister). « Tester » essaie la clé et le premier déploiement, et les déploiements apparaissent dans tous les choix de modèles. Un compte par ressource : celui par défaut, ou celui épinglé sur un projet ou une carte, sert aux tâches, et une clé ne part que vers l'endpoint pour lequel elle a été saisie ; changer l'endpoint redemande la clé. Variables : `AZURE_OPENAI_BASE_URL`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENTS`. Sur un serveur d'équipe, chaque membre enregistre ses propres comptes Azure OpenAI, depuis le bureau ou le téléphone. Conception : [azure-openai.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/azure-openai.md).
+
+---
+
 ## 🔌 Endpoint custom OpenAI-compatible
 
 Vous pouvez utiliser **n'importe quel service** qui expose une API compatible OpenAI :

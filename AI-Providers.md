@@ -63,6 +63,10 @@ The **Auto failover** tab orders a chain of entries: each Claude account, each A
 
 OpenRouter and Hugging Face Inference Providers are providers of their own, driven by the OpenAI-compatible client like Mistral, DeepSeek and Grok: one key (`OPENROUTER_API_KEY`, `HUGGINGFACE_API_KEY` or `HF_TOKEN`), hundreds of models. The model list is read live, without a key, and keeps only the models that call tools; price and context window come from the gateway, effort goes through `reasoning.effort`, and the key is tested on the account, never on the list. OpenRouter adds fallbacks, a provider order and a privacy setting; a Hub model can be tried in the cloud before it is picked. GitHub issue triage can compare issues by meaning with Hugging Face embeddings. Design: [gateway-providers.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/gateway-providers.md).
 
+## Azure OpenAI
+
+Azure OpenAI is a provider of its own: in Settings > AI accounts > Azure OpenAI, enter the resource's endpoint, its key and the names of its deployments (an API key cannot list them). « Test » tries the key and the first deployment, and the deployments appear in every model choice. One account per resource: the default one, or the one pinned on a project or a card, serves the tasks, and a key only ever travels to the endpoint it was saved for, so changing the endpoint asks for the key again. Variables: `AZURE_OPENAI_BASE_URL`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENTS`. On a team server, each member saves their own Azure OpenAI accounts, from the desktop or the phone. Design: [azure-openai.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/azure-openai.md).
+
 ---
 
 ➡️ Continue: [Memory system](Memory-System)

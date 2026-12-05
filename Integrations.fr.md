@@ -97,11 +97,19 @@ Chaque ticket importé devient une tâche du Kanban avec lien bidirectionnel.
 
 ## 🎫 Jira
 
-Gestion des issues Jira Cloud et Jira Server/Data Center :
-- Import avec JQL custom
-- Mise à jour du statut lors du changement de colonne Kanban
-- Ajout de commentaires sur ticket depuis WorkPilot AI
-- Liaison automatique PR ↔ ticket Jira
+**Jira Cloud, Data Center et Server.** Un compte Jira s'enregistre une fois dans Paramètres > Comptes des forges et Jira (un jeton d'API avec son e-mail Atlassian, un jeton d'API à portées, qui passe par la passerelle d'Atlassian, ou un jeton d'accès personnel Data Center) et chaque projet choisit le sien, comme pour les forges ; le jeton reste chiffré sur l'ordinateur et ne sert qu'aux appels Jira.
+
+**Import.** Le panneau Jira à côté du tableau laisse Jira faire la recherche : vos mots, le type et le statut, « Mes tickets », « Sprint en cours », « Non terminés », votre propre JQL et « Charger plus ». Un ticket importé garde ses story points (utilisés par les sprints quand la carte n'a pas d'estimation), son sprint (la carte rejoint le sprint du tableau du même nom, créé « planifié » s'il manque), son épopée et son parent, ses étiquettes et son premier composant ; ses images jointes suivent. Un ticket déjà sur le tableau porte « Importé » et n'est jamais importé deux fois, et « Actualiser depuis Jira » relit le ticket d'une carte sans la changer de colonne.
+
+![Panneau d'import Jira](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/jira-import.png)
+
+**Retour vers Jira.** Quand la PR d'une carte importée de Jira s'ouvre, le ticket reçoit le lien de la PR, un commentaire (désactivable) et le statut choisi, lu dans les workflows du projet Jira ; à la fusion, le statut de fusion. Les agents à qui l'on donne « jira » reçoivent un serveur MCP construit depuis les réglages Jira du projet (le serveur d'Atlassian pour Cloud, mcp-atlassian pour Data Center), en lecture seule sauf si les réglages autorisent les agents à modifier Jira.
+
+**Tickets liés.** Toute tâche du Kanban se lie à la main à un ticket Jira, un work item Azure DevOps ou une issue GitHub ou GitLab : « Lier un ticket » dans le détail de la tâche ou le menu de la carte prend une clé, un numéro ou une adresse, lit le ticket avant de lier, et peut y écrire un commentaire qui nomme la tâche (retiré quand on délie). La carte porte un badge par ticket et la recherche du tableau la retrouve par sa clé.
+
+![Lier un ticket](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/tracker-link.png)
+
+**Serveur d'équipe et téléphone.** Un projet du serveur décrit son Jira une fois (site Cloud, ou hôte Data Center autorisé par `WORKPILOT_JIRA_HOSTS`, clé de projet) ; chaque membre cherche, importe, lie et renvoie l'avancement avec son propre jeton, et les runs du serveur suivent la PR jusque dans Jira. L'app mobile cherche dans Jira, importe jusqu'à 20 tickets à la fois et montre et modifie les tickets liés d'une tâche. Conception : [jira-integration.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/jira-integration.md), [tracker-links.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/tracker-links.md).
 
 ---
 

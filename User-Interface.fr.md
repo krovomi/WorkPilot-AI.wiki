@@ -321,6 +321,19 @@ Avant chaque session d'agent, le worktree de la tâche est enregistré comme un 
 
 ![Bac à sable](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sandbox.png)
 
+### En ce moment
+
+Pendant qu'une tâche tourne, son onglet Avancement s'ouvre sur « En ce moment » : la phase et depuis quand, ce que traite l'agent, les sous-tâches terminées, et un accès à ses logs ou à « Guider l'agent ». Ses tickets liés sont juste en dessous.
+
+![En ce moment](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-now.png)
+
+### Planification
+
+Paramètres > Planification liste les tâches planifiées de tous les projets : des jours et une heure, ou une expression cron à cinq champs avec ses trois prochains passages ; chacune s'y modifie, se met en pause ou se supprime. Une tâche planifiée peut créer une **chaîne de cartes** (Lint, puis Test, puis Build…) où chaque carte attend la précédente, et la page montre l'avancement de la chaîne. Le planificateur démarre avec l'app ou à la main et regarde l'horloge toutes les 5 à 120 secondes (30 par défaut) ; les plannings d'un projet d'équipe sont tenus par le serveur. Conception : [automations.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/automations.md).
+
+![Planification](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/scheduler.png)
+
+
 ---
 
 ## 🧭 Onboarding guidé

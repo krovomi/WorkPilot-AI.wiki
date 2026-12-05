@@ -316,6 +316,19 @@ Before each agent session the task's worktree is saved as a hidden git commit; a
 
 ![Sandbox](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sandbox.png)
 
+### Right now
+
+While a task runs, its Overview opens on « Right now »: the phase and since when, what the agent is working on, the subtasks done, and a way to its logs or to « Guide the agent ». Its linked tickets sit below.
+
+![Right now](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-now.png)
+
+### Scheduling
+
+Settings > Scheduling lists the scheduled tasks of every project: days and a time, or a five-field cron expression with its next three runs; each can be edited, paused or deleted there. A scheduled task can create a **chain of cards** (Lint, then Test, then Build…) where each card waits for the previous one, and the page shows the chain's progress. The scheduler can start with the app or by hand and checks the clock every 5 to 120 seconds (30 by default); a team project's schedules are run by the server. Design: [automations.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/automations.md).
+
+![Scheduling](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/scheduler.png)
+
+
 ---
 
 ## Next step
