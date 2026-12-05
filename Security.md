@@ -7,20 +7,31 @@ WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, d
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Security
 
-WorkPilot AI runs AI agents that execute commands and write code on behalf of the user, so the design assumes every layer of trust must be checked, not just the one closest to the user interface. Protection is layered around four mechanisms:
+WorkPilot AI runs AI agents that read external content and execute commands on the user's machine, so security is layered around containing what an agent can touch.
 
-| Layer | What it does |
+**Isolation and execution**
+
+| Layer | Mechanism |
 |---|---|
-| **OS sandbox** | Agent commands run under bubblewrap (Linux) or Seatbelt (macOS); the card flags any task run without a sandbox. An optional, off-by-default Docker Sandboxes microVM per task adds its own kernel and engine, mounts only the task's worktree, limits network access to that task's allowlist, and enforces command timeouts inside the VM — this is also what isolates commands on Windows 11. |
-| **Filesystem restrictions** | Agent operations are confined to the project directory. |
-| **Dynamic command allowlist** | Only commands belonging to the detected stack are permitted. |
-| **Snapshots and trust score** | Before each agent session, the task's worktree is saved as a hidden git commit. Each session starts with a trust score of 100 that anomalies lower; crossing a threshold pauses the task or stops the session and restores its snapshot. Restricted write mode and per-session limits live in Settings > Sandbox, and a snapshot can be restored directly from the card. |
+| Sandbox | bubblewrap (Linux) or Seatbelt (macOS); cards flag tasks that run without one |
+| Optional microVM | Docker Sandboxes, per task: own kernel and Docker engine, only the worktree mounted, network limited to the task's allowlist, timeouts enforced inside the VM, no host credentials passed in — also used to isolate commands on Windows 11 |
+| Filesystem | Operations stay confined to the project directory |
+| Commands | A dynamic allowlist permits only the commands of the detected stack |
+| Recovery | Before each agent session, the worktree is snapshotted as a hidden git commit; sessions start at a trust score of 100 that anomalies lower — a score below threshold pauses the task or stops and restores the session |
 
-Credentials are handled with the same care: API keys and tokens are encrypted at rest using the OS keyring, and Settings > Accounts shows how long ago each key was saved, suggesting renewal after 90 days.
+Restricted write mode and per-session limits live in Settings > Sandbox; any snapshot can be restored from its card.
 
-Supply-chain integrity is addressed at release time — every release ships SHA256 checksums, a CycloneDX SBOM, and a build provenance attestation for each file, so downloads can be verified independently.
+**Code and process boundaries**
 
-Vulnerabilities must be reported privately through the process in `docs/SECURITY.md`, never through a public issue. The detailed rules that contributors and coding agents follow when touching a trust boundary (secrets, external content, paths, IPC, server routes, dependencies) are documented in `docs/rules/security.md`.
+Every task runs in its own isolated git worktree, so the main branch stays untouched until a human reviews and merges. Agents are restricted to the tools declared for their type, and external content (issues, tickets, web pages, MCP output) is always treated as data, never as instructions to execute — a core defense against prompt injection. Paths are resolved and checked against an allowed root before use, and subprocesses run without a shell.
+
+**Secrets and supply chain**
+
+API keys and tokens are encrypted at rest via the OS keyring (Windows DPAPI under WSL when no keyring is available). Settings > Accounts shows each key's age and prompts renewal after 90 days. Secrets never appear in logs, prompts, or committed files. Every release ships SHA256 checksums, a CycloneDX SBOM, and a per-file build provenance attestation, verifiable with `gh attestation verify`.
+
+**Reporting a vulnerability**
+
+Vulnerabilities must be reported privately through `docs/SECURITY.md` — never as a public issue.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

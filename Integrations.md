@@ -16,26 +16,28 @@ _Auto-generated from `apps/backend/integrations/` · 4 integrations._
 <!-- AUTOGEN:INTEGRATIONS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Integrations
+Integrations
 
-WorkPilot AI connects to the services a team already uses, both to pull work in and to push results back out.
+WorkPilot AI connects to the tools teams already use for planning, code hosting, and communication, letting agents work with existing tickets and pipelines rather than a closed system.
 
-**Forges and trackers.** GitHub, GitLab, Azure DevOps, Bitbucket Cloud, Jira and Linear are supported for importing issues, investigating them, and reviewing pull requests. Several accounts per forge can be registered once, with each project choosing its own and reading the repository of its own git remotes. GitHub triage compares issues by meaning using Hugging Face embeddings.
+**Issue trackers and forges**
 
-**PR review that learns.** Findings from AI PR review can be accepted, rejected or marked not applicable, with a reason. A category of remark the project keeps rejecting is downgraded and eventually stops being raised, across every provider — security and critical findings are the exception and are never suppressed. A per-project view shows acceptance rate by category and can reset a learned rule; on a server project, a member's rejection waits for the project owner's confirmation.
+- **Jira** (Cloud, Data Center, and Server) is the deepest integration: accounts are saved once and picked per project, authenticated with an API token, scoped token, or personal access token. The import panel uses Jira's own search (keywords, "My tickets," current sprint, JQL) and imported tickets keep their points, sprint, epic, parent, labels, and component. "Refresh from Jira" re-syncs a ticket, and opening or merging a task's pull request writes the PR link, an optional comment, and a status change back to Jira. Agents given Jira access get it as a read-only (or, if configured, writable) MCP server.
+- **Linked tickets** let any task be connected by hand to a Jira ticket, an Azure DevOps work item, or a GitHub/GitLab issue — read before linking, with a comment naming the task that is removed on unlink.
+- **GitHub, GitLab, Azure DevOps, Bitbucket Cloud, and Linear** support importing issues, investigating them, and reviewing pull requests, with multiple accounts per forge and GitHub triage comparing issues by meaning.
 
-**Automations and CI/CD.** Events such as a labelled issue, a red CI run, a time of day, or a production incident can be turned into a draft Kanban card. CI/CD Triggers can start a pipeline (GitHub Actions, GitLab CI, Azure Pipelines, Jenkins) when a task's PR opens or merges, then watch the deployment's health and metrics, offering or starting a rollback, an incident report, a notification, and on request a revert PR.
+**Review and automation**
 
-**MCP.** An MCP marketplace and custom MCP servers are supported, with pinned tool descriptions and a daily-rechecked security score per catalog server; low-score servers can run confined in the OS sandbox. The `workpilot-board` MCP server exposes the Kanban to Claude Code, Codex, Gemini CLI, Copilot, Cursor and others.
+AI PR review learns from feedback: rejected finding categories are downgraded and eventually stop being raised, except for security and critical issues. Automations turn events — a labelled issue, a red CI build, a schedule, or a production incident — into draft or chained cards. CI/CD triggers can kick off pipelines on PR open/merge, watch the resulting deployment, and offer a rollback or incident report.
 
-**Notifications.** Slack, Teams, Discord, Google Chat, webhooks, ntfy and Telegram are supported notification channels.
+**Extensibility and notifications**
 
-| Area | Examples |
+| Area | Support |
 |---|---|
-| Forges/trackers | GitHub, GitLab, Azure DevOps, Bitbucket, Jira, Linear |
-| CI/CD | GitHub Actions, GitLab CI, Azure Pipelines, Jenkins |
-| MCP | Marketplace, custom servers, `workpilot-board` |
+| MCP | Marketplace with security-scored servers, custom MCP servers, sandboxed low-score servers |
 | Notifications | Slack, Teams, Discord, Google Chat, webhooks, ntfy, Telegram |
+
+These integrations are available identically from the desktop app, a team server, and the mobile app.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Bitbucket Cloud and several forge accounts

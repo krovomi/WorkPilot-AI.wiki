@@ -161,28 +161,50 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:MODULES:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Architecture
+Architecture
 
-WorkPilot AI runs as a desktop app (Electron + React/TypeScript) paired with a Python engine, with optional server and mobile clients. On your machine, the desktop app and the Python backend operate directly on your git repository: each task gets its own git worktree, so your main branch stays untouched until a pull request is reviewed and merged, and the worktree is removed once that happens. The backend talks outward to AI providers, code forges (GitHub, GitLab, Azure DevOps, Bitbucket), issue trackers (Jira, Linear) and other AI clients over MCP. An optional team server extends this to a shared Kanban board consumed live by both the desktop app and the iOS/Android mobile app.
+WorkPilot AI is organized as a desktop application with a Python backend engine, both running locally on the user's machine, with optional server and mobile components for teams.
 
-The pipeline behind every task is fixed: **spec → planner → coder (which may launch subagents) → QA reviewer → QA fixer → human review → merge**, with one declarative workflow per kind of task (bug fix, refactor, hotfix, investigation…).
+## Local components
 
-| Folder | What it holds |
+| Component | Role |
+|---|---|
+| Electron desktop app (`apps/frontend/`, React + TypeScript) | UI, Kanban board, settings, task panels |
+| Python engine (`apps/backend/`) | Agents, specs, QA, local API (127.0.0.1:9000), WebSocket (:8765) |
+| Shared connectors (`src/`) | Jira, Azure DevOps and other integrations used across the backend |
+
+The desktop app and the Python engine work together on the user's own git repository. Every task runs in its own git worktree, so the main branch stays untouched until a human reviews and merges the result.
+
+## External connections
+
+The backend talks outward to several categories of systems:
+
+- **AI providers** — Anthropic Claude, OpenAI, Google Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, Windsurf, OpenRouter, Hugging Face, Azure OpenAI, local models (Ollama, LM Studio), and agent CLIs (Codex, OpenCode, Antigravity, pi, Hermes).
+- **Forges and trackers** — GitHub, GitLab, Azure DevOps, Bitbucket, Jira, Linear.
+- **Other AI clients** — via the `workpilot-board` MCP server, exposing the Kanban to tools like Claude Code, Codex, Gemini CLI, Copilot and Cursor.
+
+## Team server and mobile
+
+An optional team server shares the Kanban board live across a team (organizations, roles, JWT/OIDC sign-in, per-project quotas) and is consumed by the iOS/Android mobile app, which acts as its client.
+
+## Repository layout
+
+| Folder | Contents |
 |---|---|
 | `apps/backend/` | Python agents, specs, QA, local API, server mode |
 | `apps/frontend/` | Electron desktop app (React + TypeScript) |
-| `apps/mobile/` | iOS and Android app (Expo), client of server mode |
-| `src/` | Shared Python connectors (Jira, Azure DevOps…) |
-| `capabilities/` | What each provider and harness can do |
-| `config/` | Provider list shown in Settings |
+| `apps/mobile/` | iOS/Android app (Expo), server-mode client |
+| `src/` | Shared Python connectors |
+| `capabilities/` | Provider/harness capability declarations |
+| `config/` | Provider list for Settings |
 | `workflows/` | One declarative workflow per task kind |
-| `skills/` | Skill packs (`.agents/skills/` is generated) |
+| `skills/` | Skill pack sources |
 | `deploy/` | Server image and docker-compose |
 | `docs/` | Rules, design rationale, guides |
-| `tests/` | Python tests (frontend tests sit next to the code) |
+| `tests/` | Backend and frontend tests |
 | `scripts/` | Build, release and maintenance scripts |
 
-The backend can also be driven headless from the command line (`spec_runner.py`, `run.py --spec`), making it usable on CI or a server without the desktop UI. Deeper rationale — how agents, subagents, workflows, state and security layers fit together — lives in `docs/ARCHITECTURE.md`, with one file per feature in `docs/architecture/` explaining why it's built that way.
+For the detailed pipeline (agents, subagents, workflows, state and security layers), see `docs/ARCHITECTURE.md`, and for design rationale behind individual features, `docs/architecture/`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

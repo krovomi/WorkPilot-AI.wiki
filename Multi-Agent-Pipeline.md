@@ -5,35 +5,29 @@
 The pipeline chains specialized agents: **Spec Creator → Planner → Coder → QA Reviewer → QA Fixer**. This page details each phase, the data they exchange, and tier-based phase counts.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Based on the source documents, here's the content for the Multi Agent Pipeline section:
+## Pipeline Stages
 
-Every task in WorkPilot AI runs through a chain of specialized agents, each isolated in its own git worktree so the main branch stays untouched until a human reviews and merges the result.
-
-## The pipeline
+Every task moves through a fixed chain of agents, each working inside its own isolated git worktree so the main branch stays untouched until a human merges the result:
 
 | Stage | What happens |
 |---|---|
-| Spec | The task description becomes a structured spec (complexity-tiered: simple, standard, complex) |
-| Planner | The spec is broken into an implementation plan |
-| Coder | Implements the plan; may launch its own subagents |
-| QA reviewer | Checks the result against acceptance criteria |
-| QA fixer | Applies fixes until QA approves |
-| Human review | A pull request is opened for review |
-| Merge | Approved changes land in the target branch |
+| **Spec** | The task description is turned into a spec (requirements, context, implementation plan), with complexity tiers (Simple, Standard, Complex) determining how many discovery phases run. |
+| **Planner** | Breaks the spec into subtasks and files to touch. |
+| **Coder** | Implements the plan, and may launch its own subagents for parts of the work. |
+| **QA reviewer / QA fixer** | The reviewer checks acceptance criteria; the fixer applies corrections in a loop, within an iteration budget tied to the QA phase's effort, escalating to a human if an issue keeps recurring. |
+| **Human review** | The diff is reviewed, with line comments routed back to the fixer. |
+| **Merge** | Changes land via a pull request; the worktree is removed once it merges. |
 
-The QA reviewer/fixer loop repeats within a budget set by the QA phase's effort (3 passes at `none` up to 20 at `ultrathink`, configurable via `WORKPILOT_QA_MAX_ITERATIONS`). An issue that keeps recurring escalates to a human via `QA_ESCALATION.md` before the budget is exhausted.
+## Orchestration
 
-## Orchestration features
+Beyond the single-task chain, WorkPilot AI can run several agents at once:
 
-- **Any engine, per task**: provider, model and effort can be changed per task, even mid-task, with capabilities declared in `capabilities/providers.yaml`.
-- **Swarm mode**: builds the subtasks a plan allows side by side, each in its own worktree, merged into the task's branch after each wave.
-- **Execution waves (Mission Control)**: backlog specs are grouped into waves that share no files, then run wave after wave in merge order.
-- **Automatic split**: tasks too large for review limits split into small, grouped pull requests, including stacked tasks that depend on each other.
-- **Best-of-N**: builds a task 2–4 times on different engines and keeps the best, with an arbiter when variants diverge.
-- **Steering**: a running task can receive a message that reaches the next coding or QA session without pausing it.
-- **Interactive controls**: pause, resume, or inject instructions via `PAUSE` and `HUMAN_INPUT.md` files, applied once and archived with a timestamp.
+- **Swarm mode** builds the subtasks a plan allows side by side, each in its own worktree, merging into the task's branch after each wave.
+- **Execution waves (Mission Control)** group queued specs into waves that share no files — determined from their plans, worktrees, git history and cross-imports — then run them wave by wave at the project's parallelism, with no model call needed and resumable after an interruption.
+- **Mission Control auto-compose** assembles a crew of agents from a description or session template, mixing providers and models under a budget, reassigning stuck agents to another provider or model as needed.
+- **Best-of-N** builds a task multiple times on different engines and keeps the best variant, with an arbiter when outcomes diverge; **cross review** adds a second engine's review pass.
 
-The CLI (`run.py`, `spec_runner.py`) exposes the same pipeline for headless or CI use, with full reference in `docs/CLI-USAGE.md`.
+Specialized agents (test generator, refactorer, docs, accessibility, i18n, migration, self-healing, and others) commit their work only to review branches, never directly to the user's folder.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -5,29 +5,31 @@
 A **spec** is the self-contained contract that tells agents what to build. This page walks through writing one from scratch, the fields it must contain, and how the Spec Creator agent expands a one-line request into a full plan.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Creating a Spec
+A spec is the starting point of WorkPilot's build pipeline — the written description of what an agent chain will plan, implement and validate. It can be created two ways: from the desktop app, by adding a card to the Kanban board and describing the goal, or from the command line with the spec runner.
 
-Every task in WorkPilot AI begins as a **spec**: a structured artifact that captures what should be built before any code is written. A spec is created either from the Kanban board (describe a task and let the pipeline take over) or from the command line with `python runners/spec_runner.py`, run from `apps/backend/` with the backend's virtual environment active.
+## From the Kanban board
 
-When creating a spec from the CLI, you can work interactively, from a one-line task description, or resume a spec that was interrupted:
+Creating a task from Planning, Queue or In Progress starts a spec for it. Before the card first runs, WorkPilot checks the machine (git, commit, account) and has the AI read the card once; it may ask up to three clarifying questions but never blocks the start. If the project requires it, the resulting plan waits for spec approval — by the card's author or, on a team server, by someone else, with as many approvers as the card's criticality needs — before moving on to the coder.
+
+## From the command line
+
+From `apps/backend/`, with the virtual environment active:
 
 ```bash
-python runners/spec_runner.py --interactive
-python runners/spec_runner.py --task "Add user authentication with OAuth"
-python runners/spec_runner.py --continue 001-feature
+python runners/spec_runner.py --interactive        # build the spec step by step
+python runners/spec_runner.py --task "..."          # build it from a task description
+python runners/spec_runner.py --continue 001-feature # resume an interrupted spec
 ```
 
-The spec runner assesses how complex the task is and routes it through one of three phase sets:
+The spec runner assesses how complex the task is and routes it through a matching set of phases:
 
-| Tier | Phases | Typical scope |
-|------|--------|---------------|
-| **Simple** | 4 — discovery, historical context, quick spec, validation | 1–2 files, single service, no integrations |
-| **Standard** | 7 (8 with research) — discovery, historical context, requirements, context, spec writing, planning, validation | 3–10 files, 1–2 services, minimal integrations |
-| **Complex** | 9 — the standard set plus research and self-critique | 10+ files, multiple services, external integrations |
+| Tier | Phases | Typical case |
+|------|--------|--------------|
+| **SIMPLE** | 4 (discovery, historical context, quick spec, validation) | 1–2 files, one service, no integrations |
+| **STANDARD** | 7–8 (adds requirements, context, planning, optionally research) | 3–10 files, 1–2 services, light integrations |
+| **COMPLEX** | 9 (adds research and self-critique) | 10+ files, several services, external integrations |
 
-The historical context phase draws on the shared memory vault (the "brain") and is skipped automatically when memory is turned off. Complexity can also be forced explicitly, e.g. `--task "Fix button color" --complexity simple`.
-
-Everything a spec produces — `spec.md`, `requirements.json`, `context.json`, `implementation_plan.json` and later QA artifacts — lives under `.workpilot/specs/<id>-<name>/` in the target project, which git ignores. Once a spec is ready, it moves into the build pipeline: `python run.py --spec <id>` runs it autonomously, with `--review`, `--qa` and `--merge` covering the steps that follow, each in its own isolated git worktree under `.workpilot/worktrees/tasks/<spec>/`.
+The historical context phase reads the project's shared memory and is skipped if memory is disabled. Once the spec is written, a build runs against it with `python run.py --spec <id>`, continuing the pipeline into planning, coding, and QA review.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

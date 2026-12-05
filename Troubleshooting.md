@@ -5,37 +5,29 @@
 Common issues, diagnostic commands, log locations, and how to open a good bug report.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Troubleshooting
+## Troubleshooting
 
-WorkPilot AI ships two layers of diagnostics: checks the app runs for you automatically, and documents to consult when something still doesn't work.
+WorkPilot AI treats most interruptions as recoverable states, not failures — a stopped build keeps its progress and tells you why it stopped rather than silently disappearing.
 
-## Before a task even starts
+**Interrupted builds.** Closing the app, a crash, or a team server restart pauses any build in progress. At the next launch (or sign-in, on a team server), WorkPilot lists what was interrupted: provider, model, how it stopped (closed, crashed, or stopped by you), and where it resumes. Builds the app can safely resume are ticked by default; a build that would fail immediately — an expired Claude sign-in, a missing spec folder — is unticked with the reason shown. Cards read **Interrupted**, never "Stuck," with a **Resume** button; Settings > Agent Settings controls whether this happens automatically (Ask me, Resume all, Resume none).
 
-Before a Kanban card first runs, the app checks the machine (git, commit state, account configuration) and has the AI read the card once, which may ask up to three clarifying questions — but this check never blocks the task from starting. If a provider isn't actually connected, the first-run wizard reports that honestly rather than letting you assume it's ready.
+**Stuck or runaway agents.** An agent that repeats the same tool call with the same result is paused automatically by the circuit breaker, on every provider. "Stop all agents" (Ctrl+Shift+.) pauses every running task at once, each resumable from its card.
 
-## While a task is running
+**Provider failures.** With automatic failover enabled, a task stopped by a rate limit, a spent quota, a refused key, or a lost connection resumes on the next account in your ordered chain, picking up at the phase where it stopped.
 
-| Mechanism | What it catches | What happens |
-|---|---|---|
-| Circuit breaker | An agent repeating the same tool call with the same result | Pauses the task, on any provider |
-| Trust score (Sandbox) | Anomalous agent behavior during a session | Session stops and its pre-session snapshot is restored, or the task pauses below a threshold |
-| Cost budgets | A task spending without progress, or hitting its budget | Task pauses, or steps down to a lighter model |
-| Automatic failover | Rate limits, spent quotas, refused keys, lost connections | Task resumes on another account or the next provider in your failover chain, at the phase where it stopped |
-| Red Build column | Project CI failing on a task's branch | Card surfaces in its own Kanban column |
-| "Stop all agents" | Need to halt everything | Sidebar button or Ctrl+Shift+. pauses every running task (and server-started runs) |
+**CI failures.** A task branch whose CI goes red surfaces in its own **Red Build** column on the Kanban board rather than silently blocking; self-healing and bisect agents can investigate from there.
 
-An invalid `workpilot.policy.yaml` pauses every task rather than silently ignoring the policy. Snapshots can also be restored manually from a card in Settings > Sandbox.
+| Symptom | Where to look |
+|---|---|
+| Build paused after a close/crash | Resume prompt at launch |
+| Server run interrupted | Desktop or mobile resume list |
+| Agent looping | Circuit breaker / Stop all agents |
+| Rate limit, bad key | Account failover chain |
+| CI red on a task branch | Red Build column |
+| Install/provider setup | [docs/INSTALLATION.md](../docs/INSTALLATION.md) |
+| Green on Linux, red on Windows | [docs/windows-development.md](../docs/windows-development.md) |
 
-## After a build, or when CI disagrees with your machine
-
-If local results differ from CI, especially on Windows, consult the Linux-vs-Windows pitfalls listed in the Windows development notes — local runs don't surface everything CI does. A red PR check or review thread on a task's own pull request is routed back to the QA fixer rather than merged or force-fixed.
-
-## Where to go next
-
-- **Installation issues** (setup, provider connection, Windows-specific problems): `docs/INSTALLATION.md`
-- **CLI/headless usage**: `docs/CLI-USAGE.md`
-- **Reporting a security vulnerability**: `docs/SECURITY.md` — never a public issue
-- **Everything else**: the [GitHub Discussions](https://github.com/krovomi/WorkPilot-AI/discussions) board or [Issues](https://github.com/krovomi/WorkPilot-AI/issues)
+Security vulnerabilities are reported through [docs/SECURITY.md](../docs/SECURITY.md), never as a public issue.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -7,18 +7,23 @@ WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowle
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Memory System
 
-WorkPilot AI gives its agents a persistent, shared memory rather than treating every build as a blank slate. The memory lives in a single vault — modeled as an Obsidian vault and graph — that every agent reads and writes, across sessions and across AI providers. After each build, a learning loop analyzes what happened using the selected provider's model, and the resulting lessons feed forward into the spec, the plan, the coding phase and QA for future tasks.
+WorkPilot AI gives its agents a persistent, shared memory layer rather than letting each session start cold. Memory lives in a single Obsidian vault and graph that every agent — across sessions and across providers — can read and write. A **learning loop** analyzes each completed build with a model from whichever provider is selected, and the lessons it draws feed forward into the spec, planning, coding and QA phases of future work.
 
-Every change to a memory note is journalled with its author and reason, and most changes can be undone: an automatic edit within the last hour, a merge at any time, or two similar patterns the learning loop merged within 30 days. Forgotten notes aren't deleted outright — they sit in a trash for 30 days before being purged for good. A memory entry can also be scoped to a specific part of the codebase rather than applying globally, and if a team sync contradicts an existing note, it's flagged; a note that keeps flip-flopping is escalated to the maintainers the team has designated.
+Every change to a memory note is journalled, not silent:
 
-| Setting | Purpose |
+| Action | Behavior |
 |---|---|
-| `BRAIN_ENABLED` | Turns memory off entirely (on by default) |
-| `WORKPILOT_BRAIN_DIR` | Location of the vault (defaults to `~/.workpilot/brain`) |
+| Created, forgotten, restored, pinned, merged | Logged with author and reason |
+| Undo | Automatic changes reversible within the hour; a merge reversible anytime; two patterns merged by the learning loop reversible within 30 days |
+| Forgotten notes | Kept 30 days in a trash before permanent removal |
+| Conflicting sync | Flagged; a pair of notes that repeatedly flip-flop escalates to the maintainers the team names |
+| Scope | A memory note can be scoped to a specific part of the codebase |
 
-On a team server, project memory follows the same lifecycle, but write access is governed by whoever is allowed to author the project's insights. From the mobile app, a team member can pin, forget, or restore a memory note directly from a task card.
+On a team server, project memory follows the same lifecycle, with write access governed by whoever is permitted to author the project's insights.
 
-At the task level, each card's panel lists the specific rules, learned patterns, and task-kind checkpoints (e.g., for a bug fix, refactor, or upgrade) that were pulled into that task's prompts — any of which can be disabled for that task alone. A kind's checkpoints only get surfaced once QA history shows that kind of spec repeatedly running into the same issue. Provider-agnostic **skill packs** complement this memory, carrying reusable procedures that aren't tied to any single AI provider.
+Beyond the general vault, memory surfaces concretely in day-to-day work: the task panel lists, per task, the adopted rules, learned patterns and kind-specific checkpoints (e.g., for a bug fix, refactor or upgrade) that were injected into that task's prompts — and any single one can be turned off for that task alone. A checkpoint for a given task kind only reaches the spec once this repository's own QA history shows that kind of spec recurring, so the system earns its checkpoints from evidence rather than assuming them upfront.
+
+Memory is optional: `BRAIN_ENABLED=false` turns it off, and `WORKPILOT_BRAIN_DIR` controls where the vault is stored (default `~/.workpilot/brain`). On the mobile app, a card's project memory can be pinned, forgotten or restored directly from the phone.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

@@ -7,24 +7,24 @@ Mission Control, Arena Mode, Self-Healing, Voice Control, Batch Review Wizard, M
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Advanced Features
 
-WorkPilot AI goes beyond a simple code-generation loop with features aimed at teams running many agents across real production workflows.
+Beyond planning and building tasks, WorkPilot AI layers several advanced capabilities onto the core pipeline for teams that need more control, scale or insight into how agents work.
 
-**Scaling and orchestration.** Mission Control groups queued specs into *execution waves* that share no files, computed from plans, worktrees, git history and cross-imports — no model is called for this. It can also auto-compose a crew of agents from a description or session template, mixing providers and models, reassigning stuck agents to bigger models or helper agents on the fly. Swarm mode builds a plan's subtasks in parallel worktrees, merging each wave into the task branch. Large tasks split automatically into small, stacked pull requests, and Best-of-N builds a task on 2–4 engines and keeps the best result.
+**Orchestration at scale.** Mission Control groups queued specs into *execution waves* that share no files, computed from plans, worktrees and git history, then runs them wave by wave with no model call needed. Auto-compose assembles a crew of agents from a description or template, mixing providers and models filtered by capability and cost, and reassigns stuck agents mid-run. **Swarm mode** builds a plan's subtasks in parallel worktrees, merging each wave into the task branch. **Best-of-N** builds a task 2–4 times on different engines and keeps the best result, with an arbiter for divergent outcomes.
 
-**Verification beyond the happy path.** Plan rehearsal replays a spec's plan before building; after QA, a red-team agent tries to break the result, and a migration guard checks what database migrations would do in production. Runtime verification produces proof videos compared against the base branch, hard gates catch invented packages and toothless tests, and REA inspects the built artifact for exposed APIs without running it.
+**Engine comparison and visibility.** Arena and Bounty Board compare engines head-to-head; Repo bench measures them against your own past tasks. **Agent Replay** records and shares sessions (as a `.wpreplay` bundle or a standalone HTML/video export), with secrets and reasoning optionally masked.
 
-**Specialized agents** handle test generation, flaky-test detection, refactoring, docs drift, accessibility (WCAG 2.2), i18n, API contracts, compliance evidence, notebooks, and self-healing on CI failures — each proposing fixes on a review branch only.
+**Resilience and safety.** Cost budgets, a circuit breaker, and a global kill switch stop runaway or repeating agents. Governance lives in `workpilot.policy.yaml` (allowed hours, forbidden paths, token budgets), enforced identically across every provider.
+
+**Self-improving agents.** A shared Obsidian-based memory vault, journalled and reversible, feeds lessons back into specs, plans, code and QA. A **personal coach** learns individual coding style from git history; self-healing agents bisect CI failures and group production incidents.
 
 | Feature | Purpose |
 |---|---|
-| Mission Control | Parallel multi-agent execution in conflict-free waves |
-| Swarm mode | Parallel subtask builds merged wave by wave |
-| Best-of-N | Multiple engine attempts, best kept |
-| Red team / migration guard | Adversarial and data-safety checks post-QA |
-| Shared memory (Obsidian vault) | Cross-session, cross-provider learning with full audit history |
-| Pixel Office / Agent Replay | Visualizing agent work and sharing recorded sessions |
-
-**Shared memory** keeps a project-wide vault that every agent reads and writes, with every change to it journaled, reversible, and reviewable — feeding lessons back into specs, plans, code and QA over time.
+| Mission Control | Parallel wave-based orchestration |
+| Swarm mode | Parallel subtask builds, merged per wave |
+| Best-of-N | Multiple engines, best result kept |
+| Agent Replay | Shareable recorded sessions |
+| Shared memory | Cross-session lessons learned |
+| Policy-as-code | Enforced guardrails across providers |
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
