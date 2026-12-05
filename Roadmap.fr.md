@@ -20,7 +20,43 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.6.1 — Stable actuelle (28 novembre 2026)
+### v1.7.0 — Stable actuelle (décembre 2026)
+
+*Jira de bout en bout, des tâches liées aux tickets, Azure OpenAI et des tâches planifiées.* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+- **Jira de bout en bout** : Jira Cloud, Data Center et Server (jeton d'API, jeton à portées ou jeton
+  d'accès personnel), un compte enregistré une fois dans Paramètres > Comptes des forges et Jira et
+  choisi par projet ; le panneau d'import laisse Jira faire la recherche (mots, mes tickets, sprint en
+  cours, non terminés, JQL, pages suivantes) ; un ticket importé garde ses points, son sprint, son
+  épopée, son parent, ses étiquettes et son composant, n'est jamais importé deux fois et s'actualise ;
+  le lien de la PR, un commentaire et un changement de statut repartent vers le ticket à l'ouverture
+  et à la fusion de la PR ; les agents reçoivent le Jira du projet en serveur MCP, en lecture seule
+  sauf autorisation ; la même chose sur un serveur d'équipe avec le jeton de chacun, et sur le téléphone
+- **Tickets liés** : lier à la main une tâche à un ticket Jira, un work item Azure DevOps ou une issue
+  GitHub ou GitLab, lu avant le lien, avec un commentaire sur le ticket qui nomme la tâche (retiré quand
+  on délie), un badge par ticket sur la carte et la recherche par clé ; sur le bureau, un serveur
+  d'équipe et le téléphone
+- **Azure OpenAI**, un vrai provider : endpoint, clé et déploiements, un compte par ressource, la clé
+  n'allant qu'à son propre endpoint, les comptes de chaque membre sur un serveur d'équipe et le téléphone
+- **Paramètres > Planification** : les tâches planifiées de tous les projets, des jours et une heure ou
+  une expression cron avec ses prochains passages, des chaînes de cartes qui démarrent l'une après
+  l'autre, et un planificateur qui démarre avec l'app ou à la main et regarde l'horloge toutes les 5 à
+  120 secondes
+- **« En ce moment »** en tête de l'onglet Avancement d'une tâche qui tourne : la phase, ce que traite
+  l'agent, les sous-tâches terminées, un accès aux logs et à « Guider l'agent »
+- **Captures dans la pull request** : une tâche qui change un écran en prend l'avant et l'après,
+  remplace les données personnelles par des fausses du même format et les montre dans sa PR sur
+  GitHub, GitLab, Azure DevOps et Bitbucket ; un onglet Captures dans la tâche, un appareil photo sur la
+  carte, relecture et publication depuis le téléphone
+- **Reprendre ce qui a été interrompu** : les tâches coupées par la fermeture de l'app ou un plantage,
+  et les runs coupés par un redémarrage du serveur d'équipe, affichent « Interrompue » et se reprennent
+  là où elles se sont arrêtées
+- **Qualité** : code mort retiré de toute la codebase, couverture de tests portée à 99,5 % (backend) et
+  96 % (interface) avec de nombreuses corrections trouvées en chemin, et durcissement de la sécurité du
+  serveur, de l'app de bureau et de l'app mobile
+
+### v1.6.1 — 28 novembre 2026
 
 *Planifier et proposer un sprint avec l'IA, et des dates dans la langue de l'app.* Détail dans le
 [CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).

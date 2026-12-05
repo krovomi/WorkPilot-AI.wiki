@@ -6,13 +6,13 @@
 
 ---
 
-## 🆕 What's new in 1.6.1 / Nouveautés de la 1.6.1
+## 🆕 What's new in 1.7.0 / Nouveautés de la 1.7.0
 
-A sprint's **Plan** view shows its capacity against the velocity of the last sprints and moves tasks by drag and drop or the keyboard, with undo, quick backlog filters and « Estimate ». **Propose the sprint** fills it up to its capacity: rules rank the backlog and add what a task waits on first, the selected provider's model picks among the best and gives a reason per task (rules alone without a model), with variants, a suggested goal and one undoable « Add N tasks ». Dates, times and date pickers now follow the app's language on the desktop and the phone, a task's microVM stays closed to its allowlist, and the release builds run on a Node.js REA accepts. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
+**Jira end to end**: Cloud, Data Center and Server, an account saved once and picked per project, Jira's own search in the import panel, imported tickets that keep their points, sprint and epic and follow their task's PR to the merge, an MCP server for the agents, on a team server and the phone too. Any task can be **linked by hand** to a Jira, Azure DevOps, GitHub or GitLab ticket, with a comment on it that names the task. **Azure OpenAI** is a real provider with one account per resource, **Settings > Scheduling** manages scheduled tasks (cron, chains of cards), a running task says **« Right now »** what it does, pull requests show **captures before and after**, and the tasks a close or a server restart interrupted are offered to resume. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
 
-Planifier et proposer un sprint avec l'IA, et des dates dans la langue de l'app.
+Jira de bout en bout, des tâches liées aux tickets, Azure OpenAI et des tâches planifiées.
 
-Before that, **1.6.0** made the Kanban an agile board you can ask questions, with several accounts per AI provider and per forge: see the [Roadmap](Roadmap).
+Before that, **1.6.1** added sprint planning and « Propose the sprint », and **1.6.0** made the Kanban an agile board you can ask questions: see the [Roadmap](Roadmap).
 
 ---
 

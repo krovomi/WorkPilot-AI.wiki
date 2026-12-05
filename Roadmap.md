@@ -24,7 +24,18 @@ Like the rest of the Kanban suite, the Roadmap view is available on the desktop 
 
 ## Recent releases
 
-### v1.6.1 — current stable (November 28, 2026)
+### v1.7.0 — current stable (December 2026)
+
+- **Jira end to end**: Jira Cloud, Data Center and Server (API token, scoped token or personal access token), an account saved once in Settings > Forge and Jira accounts and picked per project; the import panel lets Jira run the search (words, my tickets, current sprint, unfinished, JQL, more pages); an imported ticket keeps its points, sprint, epic, parent, labels and component, is never imported twice and can be refreshed; the PR's link, a comment and a status change go back to the ticket when the PR opens and merges; agents get the project's Jira as an MCP server, read-only unless allowed; the same on a team server with each member's token, and on the phone
+- **Linked tickets**: link a task by hand to a Jira ticket, an Azure DevOps work item or a GitHub or GitLab issue, read before the link, with a comment on the ticket that names the task (removed at unlink), a badge per ticket on the card and search by key; on the desktop, a team server and the phone
+- **Azure OpenAI** as a real provider: endpoint, key and deployments, one account per resource, the key only sent to its own endpoint, each member's own accounts on a team server and the phone
+- **Settings > Scheduling**: every project's scheduled tasks, days and a time or a cron expression with its next runs, chains of cards that start one after the other, and a scheduler that starts with the app or by hand and checks every 5 to 120 seconds
+- **« Right now »** at the top of a running task's Overview: the phase, what the agent works on, the subtasks done, a way to the logs and to « Guide the agent »
+- **Captures in the pull request**: a task that changes a screen takes its screens before and after, replaces personal data with fakes of the same format, and shows them in its PR on GitHub, GitLab, Azure DevOps and Bitbucket; a Captures tab in the task, a camera on the card, review and publish from the phone
+- **Resume what was interrupted**: tasks cut by closing the app or a crash, and runs cut by a team server restart, read « Interrupted » and are offered to resume where they stopped
+- **Quality**: dead code removed across the codebase, test coverage raised to 99.5 % (backend) and 96 % (interface) with many fixes found on the way, and security hardening of the server, the desktop app and the mobile app
+
+### v1.6.1 — November 28, 2026
 
 - **Plan a sprint**: the Plan view shows a capacity gauge in points against the velocity of the last 3 sprints (or a target for a first sprint) and the team's availability in %; tasks move by drag and drop or the keyboard, the last move can be undone, the backlog has quick filters (urgent, bugs, not estimated) and « Estimate », carried-over and waiting tasks are marked, and a planned sprint starts from the view
 - **Propose the sprint**: from the sprint banner, the Plan view or a new sprint, set the goal, the capacity and the intent (Balanced, Safer, Bugs first, Around the goal); rules rank the backlog and add blockers first, the selected provider's model composes the sprint with a reason per task, the best that do not fit are shown under the capacity line, variants and a suggested goal, then one undoable « Add N tasks »; rules propose alone without a model, and the model only reads titles, the start of descriptions, priority, type, points, labels and dependencies
