@@ -65,7 +65,7 @@ A task too big for one small PR splits itself after planning into « Part k/N »
 ### Agile board (as in Jira)
 
 - **Blocked**: flag a task with what blocks it; it stays in its column with a red banner, and its own lane when lanes are on.
-- **Sprints** (toolbar « Sprints »): plan, start, close (unfinished tasks carried over). Points come from Smart Estimation, never a duration. ([sprints](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md))
+- **Sprints** (toolbar « Sprints »): plan, start, close (unfinished tasks carried over). Points come from Smart Estimation and stay the sprint's unit; durations appear only as sourced ranges (see Time ruler). ([sprints](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md))
 - **Swimlanes**: cut the board by sprint, sub-project, priority, type, source or parent; dragging a task to another lane changes that field. ([swimlanes](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-swimlanes.md))
 - **Board, List, Timeline**: the toggle next to « Sprints ». The list sorts by any column; the timeline draws each task from its start to its end (or today), with the sprints along the top. Saved views keep the layout. ([list](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-list-view.md), [timeline](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-timeline.md))
 - **Reports**: burndown, velocity, cumulative flow, cycle time, throughput and unsuccessful ends, measured from the status history. ([reports](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-reports.md))
@@ -83,7 +83,7 @@ A task too big for one small PR splits itself after planning into « Part k/N »
 
 « Plan » on a sprint opens the backlog and the sprint side by side.
 
-- **Capacity gauge**: the sprint's points against the velocity of the last 3 closed sprints, with their bars beside it. A team that is short this sprint sets its availability in %. A first sprint, with no history yet, aims at 20 points. Points only, never a duration.
+- **Capacity gauge**: the sprint's points against the velocity of the last 3 closed sprints, with their bars beside it. A team that is short this sprint sets its availability in %. A first sprint, with no history yet, aims at 20 points. The « Points / Time » switch shows the sprint in time instead: the three ranges summed (probabilistically, not bound by bound), the time saved, and how often past ranges held.
 - **Moving tasks**: drag them from one side to the other (ticked tasks go together), or press → / ← on a title; « Undo » or Ctrl+Z takes the last move back. The backlog has quick filters (urgent, bugs, not estimated), and « Estimate » runs Smart Estimation on a task without points.
 - **On the sprint side**, a task carried over from the previous sprint says so, and a task waiting on one left in the backlog shows « Waits on… » with « Add it too ». A planned sprint starts from the view.
 - **Propose the sprint** (on the sprint banner and in the planning view): the rules rank the backlog (priority, bugs, what a task unblocks, the sprint goal, age), then the selected provider's model composes the sprint up to its capacity and gives a reason for each task, in the app's language. A task's blockers come in first, and the best tasks that don't fit are shown below the line. Four variants: Balanced, More careful (80 % of the capacity), Bugs first, Around the goal. When the sprint has no goal, one is suggested. Nothing moves until « Add N cards », which can be undone. Without a model, the rules propose on their own.
@@ -92,6 +92,21 @@ A task too big for one small PR splits itself after planning into « Part k/N »
 Design: [kanban-sprints.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md), [sprint-proposal.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/sprint-proposal.md).
 
 ![Propose the sprint: the cards offered in dashed violet with their reason, the capacity line and what falls below it](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sprint-proposal.png)
+
+### Time ruler
+
+Each estimated task shows three time ranges on one small ruler (log scale, 5 min to 3 weeks): **agents alone** (violet), a person **with AI help** (teal) and a person **without AI** (orange). Hover a card for each range's source and reliability; the task detail's « Estimated time » card adds the PR review, then, once the task is done, the agents' real time and the time saved.
+
+- **Agents**: calibrated without any model on the agents' working time (in progress and AI review) of the project's finished tasks, by points and type; starting values until 5 tasks are done.
+- **People**: the time logged on imported Jira issues, else the team's points-to-hours scale (Settings › Project › « Time estimates », which « Refine with AI » can adjust with any provider), else starting values. With AI help: times the team declares, else the scale times an AI-help factor (0.5 to 1 by default).
+- **Declaring time** is optional and off by default: a bracket (« 1–2 h ») kept on the task without anyone's name, read only in aggregate. On a team server an admin turns it on, members are told, and turning it off erases every declaration.
+- **Reports**: « Estimated vs actual » (did the agents' ranges hold, aimed at about 60 %) and « Time saved ».
+- **Privacy**: only the agents' machine time is measured; nothing is counted per person.
+- **Server and phone**: the desktop computes the same figures from the server's board; the phone app shows the ruler under each card and an « Estimated time » section on the card.
+
+Design: [task-time-ranges.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/task-time-ranges.md).
+
+![Estimated and real time of a finished task](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/time-ruler.png)
 
 ### Working fast on the board
 

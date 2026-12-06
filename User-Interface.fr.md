@@ -70,7 +70,7 @@ Une tâche trop grosse pour une petite PR se découpe d'elle-même après la pla
 ### Tableau agile (comme Jira)
 
 - **Bloquée** : on marque une tâche avec ce qui la bloque ; elle reste dans sa colonne avec un bandeau rouge, et dans son propre couloir quand les couloirs sont actifs.
-- **Sprints** (« Sprints » dans la barre d'outils) : planifier, démarrer, clôturer (les tâches non finies sont reportées). Les points viennent de Smart Estimation, jamais une durée. ([sprints](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md))
+- **Sprints** (« Sprints » dans la barre d'outils) : planifier, démarrer, clôturer (les tâches non finies sont reportées). Les points viennent de Smart Estimation et restent l'unité du sprint ; une durée n'apparaît qu'en fourchette sourcée (voir Règle des temps). ([sprints](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md))
 - **Couloirs** : couper le tableau par sprint, sous-projet, priorité, type, source ou tâche parente ; glisser une tâche dans un autre couloir change ce champ. ([couloirs](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-swimlanes.md))
 - **Tableau, Liste, Frise** : la bascule à côté de « Sprints ». La liste se trie sur chaque colonne ; la frise trace chaque tâche de son début à sa fin (ou à aujourd'hui), les sprints en tête. Les vues enregistrées gardent l'affichage. ([liste](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-list-view.md), [frise](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-timeline.md))
 - **Rapports** : burndown, vélocité, flux cumulé, temps de cycle, débit et fins non abouties, mesurés sur l'historique des statuts. ([rapports](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-reports.md))
@@ -88,7 +88,7 @@ Une tâche trop grosse pour une petite PR se découpe d'elle-même après la pla
 
 « Planifier » sur un sprint ouvre le backlog et le sprint côte à côte.
 
-- **Jauge de capacité** : les points du sprint face à la vélocité des 3 derniers sprints clôturés, avec leurs barres à côté. Une équipe moins disponible ce sprint règle sa disponibilité en %. Un premier sprint, encore sans historique, vise 20 points. Des points seulement, jamais une durée.
+- **Jauge de capacité** : les points du sprint face à la vélocité des 3 derniers sprints clôturés, avec leurs barres à côté. Une équipe moins disponible ce sprint règle sa disponibilité en %. Un premier sprint, encore sans historique, vise 20 points. La bascule « Points / Temps » montre le sprint en temps : les trois fourchettes additionnées (en probabilités, pas borne à borne), le temps gagné et la part des fourchettes passées qui ont tenu.
 - **Déplacer les tâches** : les glisser d'un côté à l'autre (les tâches cochées partent ensemble), ou appuyer sur → / ← sur un titre ; « Annuler » ou Ctrl+Z reprend le dernier déplacement. Le backlog a des filtres rapides (urgentes, bugs, non estimées), et « Estimer » lance Smart Estimation sur une tâche sans points.
 - **Côté sprint**, une tâche reportée du sprint précédent le dit, et une tâche qui attend une tâche restée au backlog affiche « Attend… » avec « L'ajouter aussi ». Un sprint planifié démarre depuis la vue.
 - **Proposer le sprint** (sur le bandeau du sprint et dans la vue Planifier) : les règles classent le backlog (priorité, bugs, ce qu'une tâche débloque, but du sprint, âge), puis le modèle du provider choisi compose le sprint jusqu'à sa capacité et donne une raison pour chaque tâche, dans la langue de l'app. Ce qu'une tâche attend entre avant elle, et les meilleures tâches qui ne tiennent pas sont montrées sous la ligne. Quatre variantes : Équilibré, Plus prudent (80 % de la capacité), Bugs d'abord, Autour du but. Quand le sprint n'a pas de but, un but est suggéré. Rien ne bouge avant « Ajouter N tâches », qui s'annule. Sans modèle, les règles proposent seules.
@@ -97,6 +97,21 @@ Une tâche trop grosse pour une petite PR se découpe d'elle-même après la pla
 Conception : [kanban-sprints.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/kanban-sprints.md), [sprint-proposal.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/sprint-proposal.md).
 
 ![Proposer le sprint : les tâches proposées en pointillés violets avec leur raison, la ligne de capacité et ce qui passe dessous](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/sprint-proposal.png)
+
+### Règle des temps
+
+Chaque tâche estimée montre trois fourchettes de temps sur une petite règle (échelle log, de 5 min à 3 semaines) : **agents seuls** (violet), une personne **aidée de l'IA** (sarcelle) et une personne **sans IA** (orange). Le survol d'une carte donne la source et la fiabilité de chaque fourchette ; la carte « Temps estimé » du détail ajoute la relecture de la PR puis, une fois la tâche finie, le temps réel des agents et le temps gagné.
+
+- **Agents** : calibrés sans modèle sur le temps de travail des agents (en cours et revue IA) des tâches finies du projet, par points et par type ; valeurs de départ tant que 5 tâches ne sont pas finies.
+- **Personnes** : le temps noté sur les tickets Jira importés, sinon le barème points → heures de l'équipe (Paramètres › Projet › « Temps estimés », qu'« Affiner avec l'IA » ajuste avec le fournisseur de son choix), sinon des valeurs de départ. Avec l'aide de l'IA : les temps déclarés par l'équipe, sinon le barème multiplié par un facteur d'aide (0,5 à 1 par défaut).
+- **Déclarer son temps** est facultatif et coupé par défaut : une tranche (« 1–2 h ») gardée sur la tâche sans aucun nom, lue seulement en agrégé. Sur un serveur d'équipe, un admin l'active, les membres en sont prévenus, et la couper efface toutes les déclarations.
+- **Rapports** : « Estimé contre réel » (les fourchettes des agents ont-elles tenu, visé : environ 60 %) et « Temps gagné ».
+- **Vie privée** : seul le temps machine des agents est mesuré ; rien n'est compté par personne.
+- **Serveur et téléphone** : le bureau calcule les mêmes chiffres depuis le tableau du serveur ; l'app mobile montre la règle sous chaque carte et une section « Temps estimé » sur la carte.
+
+Conception : [task-time-ranges.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/task-time-ranges.md).
+
+![Temps estimé et réel d'une tâche finie](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/time-ruler-light.png)
 
 ### Travailler vite sur le tableau
 
