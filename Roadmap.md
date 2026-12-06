@@ -7,21 +7,20 @@ Upcoming features, in-flight work, and the long-term vision.
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Roadmap
 
-The Roadmap view is the product-planning counterpart to the Kanban build pipeline: it holds the project's vision, phases and candidate features as a Kanban of its own, so planning and shipping stay in the same app.
+WorkPilot AI includes a built-in Roadmap view that lays out product vision as a Kanban of features rather than a static document. Each entry can carry a phase, a MoSCoW priority (Must, Should, Could, Won't), competitor context, and team votes, giving everyone a shared, prioritized picture of what's planned and why.
 
-Each roadmap item carries a **MoSCoW priority** (Must have, Should have, Could have, Won't have), can be compared against **competitors**, and can be voted on — letting a team surface which planned features matter most before committing engineering time to them. Any roadmap feature can be checked against what already exists on the build board via **Ask the board**'s "Check an idea," so the same feature isn't planned twice, and any item becomes an actual Kanban task with a single **Build** action — handing it straight into the spec → planner → coder → QA pipeline.
+The roadmap is not a passive wishlist: any feature on it can become a Kanban task with a single **Build** action, which hands it directly into the same plan → code → QA → review → merge pipeline used for every other task. This keeps roadmap planning and execution in the same tool, instead of requiring a separate hand-off between a planning document and the build system.
 
-Roadmap sits alongside two related planning views that feed it or are fed by it:
+The roadmap also feeds, and is fed by, two other features:
 
-| View | Role |
+| Feature | How it connects to the Roadmap |
 |---|---|
-| **Roadmap** | Vision, phases, MoSCoW priorities, competitors, votes; turns a feature into a task |
-| **Ideation** | Agents scan the project and propose improvements by type, each with rationale and files |
-| **Insights** | Ask about the codebase; a finding can become a task in one click |
+| **Ask the board** | Answers natural-language questions by searching across tickets, roadmap items, ideas and merged changes together, ranked by meaning (a local embeddings model first) and judged by the selected provider's model. |
+| **Check an idea** | Tells you whether a planned feature is already represented on the roadmap, helping avoid duplicate proposals. |
 
-Roadmap items are plain planning data — no code is written from the Roadmap view itself. Turning an item into a task via **Build** feeds it into the same governed pipeline as any other Kanban card: it is planned, coded in its own git worktree, reviewed by QA, and only reaches the project through a pull request a human reviews.
+Both of these work not only on a local board but also against a team server's board from the desktop app, and from the mobile app — so roadmap context stays available to the whole team, not just whoever opened the planning view.
 
-The view is reachable from the desktop app's menu and, like the rest of the Kanban board, is covered by the "Ask the board" semantic search so planned-but-unbuilt features are discoverable in natural language, in English or French, from the desktop or a team server.
+In short, the Roadmap turns longer-term product thinking (phases, priorities, competitive positioning, votes) into something that stays queryable alongside day-to-day tickets and ideas, and that can be converted into real, trackable work with one click.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Recent releases

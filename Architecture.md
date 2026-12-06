@@ -161,50 +161,28 @@ High-level map of the WorkPilot AI codebase: Electron frontend, Python backend, 
 <!-- AUTOGEN:MODULES:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Architecture
+## Architecture
 
-WorkPilot AI is organized as a desktop application with a Python backend engine, both running locally on the user's machine, with optional server and mobile components for teams.
+WorkPilot AI runs locally around three cooperating processes. The **Electron desktop app** (main process + preload + React renderer) talks over typed IPC to a local **Python engine**, which exposes a REST API on `127.0.0.1:9000` and a WebSocket on `:8765`. The engine drives the agent pipeline, works on your git repository, and gives every task its own **git worktree** so builds stay isolated until merge. An optional **team server** shares the Kanban board, memory and run state live across machines and feeds the **mobile app** (iOS/Android). The engine itself talks outward to AI providers, code forges and issue trackers, and can expose its board to other AI clients (e.g. the `workpilot-board` MCP server).
 
-## Local components
-
-| Component | Role |
-|---|---|
-| Electron desktop app (`apps/frontend/`, React + TypeScript) | UI, Kanban board, settings, task panels |
-| Python engine (`apps/backend/`) | Agents, specs, QA, local API (127.0.0.1:9000), WebSocket (:8765) |
-| Shared connectors (`src/`) | Jira, Azure DevOps and other integrations used across the backend |
-
-The desktop app and the Python engine work together on the user's own git repository. Every task runs in its own git worktree, so the main branch stays untouched until a human reviews and merges the result.
-
-## External connections
-
-The backend talks outward to several categories of systems:
-
-- **AI providers** — Anthropic Claude, OpenAI, Google Gemini, Grok, Mistral, DeepSeek, GitHub Copilot, Windsurf, OpenRouter, Hugging Face, Azure OpenAI, local models (Ollama, LM Studio), and agent CLIs (Codex, OpenCode, Antigravity, pi, Hermes).
-- **Forges and trackers** — GitHub, GitLab, Azure DevOps, Bitbucket, Jira, Linear.
-- **Other AI clients** — via the `workpilot-board` MCP server, exposing the Kanban to tools like Claude Code, Codex, Gemini CLI, Copilot and Cursor.
-
-## Team server and mobile
-
-An optional team server shares the Kanban board live across a team (organizations, roles, JWT/OIDC sign-in, per-project quotas) and is consumed by the iOS/Android mobile app, which acts as its client.
-
-## Repository layout
-
-| Folder | Contents |
+| Folder | What it holds |
 |---|---|
 | `apps/backend/` | Python agents, specs, QA, local API, server mode |
 | `apps/frontend/` | Electron desktop app (React + TypeScript) |
-| `apps/mobile/` | iOS/Android app (Expo), server-mode client |
-| `src/` | Shared Python connectors |
-| `capabilities/` | Provider/harness capability declarations |
-| `config/` | Provider list for Settings |
+| `apps/mobile/` | iOS and Android app (Expo), client of server mode |
+| `src/` | Shared Python connectors (Jira, Azure DevOps…) |
+| `capabilities/` | What each provider and harness can do |
+| `config/` | Provider list shown in Settings |
 | `workflows/` | One declarative workflow per task kind |
-| `skills/` | Skill pack sources |
+| `skills/` | Skill packs (`.agents/skills/` is generated) |
 | `deploy/` | Server image and docker-compose |
 | `docs/` | Rules, design rationale, guides |
-| `tests/` | Backend and frontend tests |
+| `tests/` | Python tests (frontend tests sit next to the code) |
 | `scripts/` | Build, release and maintenance scripts |
 
-For the detailed pipeline (agents, subagents, workflows, state and security layers), see `docs/ARCHITECTURE.md`, and for design rationale behind individual features, `docs/architecture/`.
+The backend is also usable headless via a small CLI (`spec_runner.py`, `run.py`) for scripting and CI use, independent of the desktop UI.
+
+Deeper references: `docs/ARCHITECTURE.md` for how agents, workflows, state and security layers fit together, and `docs/architecture/` for a design-rationale file per feature, explaining *why* each one is built the way it is.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

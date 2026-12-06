@@ -7,31 +7,26 @@ WorkPilot AI's three-layer security model: OS sandbox, filesystem restriction, d
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Security
 
-WorkPilot AI runs AI agents that read external content and execute commands on the user's machine, so security is layered around containing what an agent can touch.
+WorkPilot runs AI agents that read external content and execute commands on the user's machine, so protections are layered to keep the user's machine, repository, and (in server mode) other tenants' data safe.
 
-**Isolation and execution**
+**Sandboxing.** Agent commands run under an OS sandbox — bubblewrap on Linux, Seatbelt on macOS — and a task's card indicates when it runs without one. On Windows 11, isolation comes from an optional, off-by-default Docker Sandboxes microVM per task (Settings > Sandbox): its own kernel and Docker engine, only the task's worktree mounted, network access limited to the task's allowlist, and a command that times out is stopped inside the VM too. The microVM also starts without the host's credentials.
 
-| Layer | Mechanism |
+**Containment and trust.** Beyond the sandbox:
+
+| Mechanism | Purpose |
 |---|---|
-| Sandbox | bubblewrap (Linux) or Seatbelt (macOS); cards flag tasks that run without one |
-| Optional microVM | Docker Sandboxes, per task: own kernel and Docker engine, only the worktree mounted, network limited to the task's allowlist, timeouts enforced inside the VM, no host credentials passed in — also used to isolate commands on Windows 11 |
-| Filesystem | Operations stay confined to the project directory |
-| Commands | A dynamic allowlist permits only the commands of the detected stack |
-| Recovery | Before each agent session, the worktree is snapshotted as a hidden git commit; sessions start at a trust score of 100 that anomalies lower — a score below threshold pauses the task or stops and restores the session |
+| Filesystem restrictions | Operations stay inside the project directory |
+| Dynamic command allowlist | Only commands of the detected stack are permitted |
+| Snapshots | Hidden git commit of the worktree before each agent session |
+| Trust score | Starts at 100 per session, lowered by anomalies; below a threshold the task pauses or the session stops and its snapshot is restored |
 
-Restricted write mode and per-session limits live in Settings > Sandbox; any snapshot can be restored from its card.
+Restricted write mode and per-session limits live in Settings > Sandbox; a snapshot can also be restored by hand from a task's card.
 
-**Code and process boundaries**
+**Secrets.** API keys and tokens are encrypted at rest via the OS keyring (or Windows DPAPI under WSL without one). Settings > Accounts shows how long ago each key was saved and suggests renewing it past 90 days.
 
-Every task runs in its own isolated git worktree, so the main branch stays untouched until a human reviews and merges. Agents are restricted to the tools declared for their type, and external content (issues, tickets, web pages, MCP output) is always treated as data, never as instructions to execute — a core defense against prompt injection. Paths are resolved and checked against an allowed root before use, and subprocesses run without a shell.
+**Supply chain.** Every release ships SHA256 checksums, a CycloneDX SBOM, and a build provenance attestation per file, so a downloaded artifact can be verified against its source.
 
-**Secrets and supply chain**
-
-API keys and tokens are encrypted at rest via the OS keyring (Windows DPAPI under WSL when no keyring is available). Settings > Accounts shows each key's age and prompts renewal after 90 days. Secrets never appear in logs, prompts, or committed files. Every release ships SHA256 checksums, a CycloneDX SBOM, and a per-file build provenance attestation, verifiable with `gh attestation verify`.
-
-**Reporting a vulnerability**
-
-Vulnerabilities must be reported privately through `docs/SECURITY.md` — never as a public issue.
+**Reporting.** Vulnerabilities must be reported through the documented security policy (`docs/SECURITY.md`), never as a public issue.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

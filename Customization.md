@@ -7,25 +7,19 @@ Themes, languages, command palette, keyboard shortcuts, and custom layouts.
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Customization
 
-WorkPilot AI adapts across several layers, from how work is organized to how the interface looks and feels.
+WorkPilot AI lets you tune how agents work, what they're allowed to do, and how the app looks, at nearly every level — from a single task to the whole organization.
 
-**Engine and execution.** Provider, model and effort level can be changed per task, even mid-task, since each provider's capabilities are declared in `capabilities/providers.yaml`. Beyond single tasks, **Mission Control auto-compose** suggests a crew of agents mixing providers and models filtered by capability, priced by the Cost Intelligence catalog, with a cheaper crew option under a budget. **Best-of-N** builds a task on 2–4 engines and keeps the best result. Several accounts per provider can be registered, each with its own default and optional monthly budget, and failover order between them is user-defined.
+**Engines and models.** Provider, model and effort can be set per task, and changed mid-task. Several accounts can be registered per provider, each with its own default and an optional monthly budget; a project or even a single Kanban card can pin its own account. Automatic failover follows a chain you order yourself (Claude accounts, API profiles, Copilot, OpenAI, Mistral, Ollama…), so a rate-limited or expired account hands off without losing progress.
 
-**Workflow and governance.** Each task kind follows its own workflow (bug, investigation, refactor, hotfix…), and `workpilot.policy.yaml` lets a project set allowed working hours, forbidden/review-required files, token budgets, and approval tiers (N0–N3) — the policy can only be made stricter, never loosened.
+**How agents behave.** The **personal coach** learns your coding style per language from your git history and lint config and feeds those preferences to the coder and QA fixer. **Learned review conventions** let you accept or reject AI review findings; a repeatedly rejected kind of remark is downgraded and eventually stops being raised (security and critical findings never are), and the learned rules can be reviewed or reset per project. **Guardrails as code** (`workpilot.policy.yaml`) set allowed working hours, forbidden or review-required files, token budgets, and approval tiers — enforced on every provider and reviewable in an audit trail.
 
-**Interface.** The UI ships with 7 color themes (light and dark) plus a theme editor, full English/French localization with language-aware date and time formats, and a customizable menu: pages can be dragged between spaces, pins reordered, a "Labo" groups experimental views, and unused pages can be hidden after 30 days. On a team server, menu layout follows the user across devices.
+**Look and feel.** Seven light/dark color themes plus a theme editor, full English and French interfaces (dates and pickers follow the app's language, not the system region), and a resizable menu you rearrange yourself: drag pages between spaces, reorder pins, or hide pages unused for 30 days. Kanban cards take their color from task type, and Pixel Office characters can wear a skin you choose.
 
-**Boards and reporting.** The Kanban/agile board supports custom swimlanes (by sprint, sub-project, priority, type, source or parent), labels, saved views, quick filters, and configurable auto-archive (7/14/30 days).
-
-| Layer | Customizable via |
+| Area | What you customize |
 |---|---|
-| AI engine | Provider/model/effort per task, Mission Control crews, Best-of-N |
-| Governance | `workpilot.policy.yaml`, approval tiers |
-| Look | 7 themes, theme editor, language |
-| Navigation | Draggable menu, pins, Labo |
-| Board | Swimlanes, labels, saved views, filters |
-
-Customization choices are never silent: policy and approval settings can tighten but not weaken enforced controls, keeping personalization from undermining review guarantees.
+| Engines | Provider, model, effort per task; account failover order |
+| Agent behavior | Coding style (coach), review conventions, policy rules |
+| Interface | Themes, language (en/fr), menu layout |
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

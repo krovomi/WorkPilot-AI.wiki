@@ -16,28 +16,27 @@ _Auto-generated from `apps/backend/integrations/` · 4 integrations._
 <!-- AUTOGEN:INTEGRATIONS:END -->
 
 <!-- AUTOGEN:NARRATIVE:START -->
-Integrations
+## Integrations
 
-WorkPilot AI connects to the tools teams already use for planning, code hosting, and communication, letting agents work with existing tickets and pipelines rather than a closed system.
+WorkPilot AI connects to the tools a team already uses for tracking, review and notifications, so a task stays linked to its source of truth from creation to merge.
 
-**Issue trackers and forges**
+**Issue trackers and forges.** Jira (Cloud, Data Center and Server) is a first-class integration: accounts are saved once and picked per project, Jira's own search feeds the import panel (keywords, "My tickets," current sprint, JQL), and imported tickets keep their points, sprint, epic, parent, labels and component. Opening a pull request posts the link back to the ticket, with an optional comment and status change, repeated at merge. Any Kanban task can also be linked by hand to a Jira ticket, an Azure DevOps work item, or a GitHub/GitLab issue — the ticket is read before linking, and a comment names the task on it. GitHub, GitLab, Azure DevOps, Bitbucket Cloud, Jira and Linear all support importing issues, investigating them and reviewing pull requests, with multiple accounts per forge.
 
-- **Jira** (Cloud, Data Center, and Server) is the deepest integration: accounts are saved once and picked per project, authenticated with an API token, scoped token, or personal access token. The import panel uses Jira's own search (keywords, "My tickets," current sprint, JQL) and imported tickets keep their points, sprint, epic, parent, labels, and component. "Refresh from Jira" re-syncs a ticket, and opening or merging a task's pull request writes the PR link, an optional comment, and a status change back to Jira. Agents given Jira access get it as a read-only (or, if configured, writable) MCP server.
-- **Linked tickets** let any task be connected by hand to a Jira ticket, an Azure DevOps work item, or a GitHub/GitLab issue — read before linking, with a comment naming the task that is removed on unlink.
-- **GitHub, GitLab, Azure DevOps, Bitbucket Cloud, and Linear** support importing issues, investigating them, and reviewing pull requests, with multiple accounts per forge and GitHub triage comparing issues by meaning.
-
-**Review and automation**
-
-AI PR review learns from feedback: rejected finding categories are downgraded and eventually stop being raised, except for security and critical issues. Automations turn events — a labelled issue, a red CI build, a schedule, or a production incident — into draft or chained cards. CI/CD triggers can kick off pipelines on PR open/merge, watch the resulting deployment, and offer a rollback or incident report.
-
-**Extensibility and notifications**
-
-| Area | Support |
+| Area | What it does |
 |---|---|
-| MCP | Marketplace with security-scored servers, custom MCP servers, sandboxed low-score servers |
+| Jira | Import, keep metadata, push PR link/status, read-only MCP server for agents |
+| Linked tickets | Manual link from a task to Jira/Azure DevOps/GitHub/GitLab, with a tracking comment |
+| Forges | Issue import, investigation, PR review across GitHub, GitLab, Azure DevOps, Bitbucket, Linear |
+| AI PR review | Learns from accepted/rejected findings per category, writes `.workpilot/review-conventions.md` |
+| Automations | Turns events (labelled issue, red CI, cron, production incident) into draft cards; CI/CD triggers and rollback/incident reporting |
+| MCP | Marketplace with security scoring, custom servers, and a `workpilot-board` server exposing the Kanban to external AI clients |
 | Notifications | Slack, Teams, Discord, Google Chat, webhooks, ntfy, Telegram |
 
-These integrations are available identically from the desktop app, a team server, and the mobile app.
+**Learning review feedback.** The AI PR reviewer tracks accepted and rejected findings per category; repeatedly rejected finding types are downgraded and eventually stop being raised (security and critical findings are exempt), with a per-project view to inspect or reset the learned rules.
+
+**Automation and CI/CD.** Events — a labelled issue, a failing CI run, a cron schedule, or a production incident — can be turned into draft cards or chained sequences of cards. CI/CD triggers kick off pipelines when a task's PR opens or merges, watch the resulting deployment's health, and can offer or start a rollback with an incident report.
+
+**MCP ecosystem.** Beyond a marketplace of vetted MCP servers (each scored for security) and support for custom servers, WorkPilot itself exposes a `workpilot-board` MCP server so external AI clients (Claude Code, Codex, Gemini CLI, Copilot, Cursor) can read the Kanban board directly.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ## Bitbucket Cloud and several forge accounts

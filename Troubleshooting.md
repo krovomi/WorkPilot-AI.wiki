@@ -7,27 +7,34 @@ Common issues, diagnostic commands, log locations, and how to open a good bug re
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Troubleshooting
 
-WorkPilot AI treats most interruptions as recoverable states, not failures — a stopped build keeps its progress and tells you why it stopped rather than silently disappearing.
+WorkPilot AI ships with several built-in diagnostics, but the primary troubleshooting resource is the installation guide: [docs/INSTALLATION.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/INSTALLATION.md) covers requirements, install methods, AI provider setup, Windows-specific notes, and common fixes (currently available in French).
 
-**Interrupted builds.** Closing the app, a crash, or a team server restart pauses any build in progress. At the next launch (or sign-in, on a team server), WorkPilot lists what was interrupted: provider, model, how it stopped (closed, crashed, or stopped by you), and where it resumes. Builds the app can safely resume are ticked by default; a build that would fail immediately — an expired Claude sign-in, a missing spec folder — is unticked with the reason shown. Cards read **Interrupted**, never "Stuck," with a **Resume** button; Settings > Agent Settings controls whether this happens automatically (Ask me, Resume all, Resume none).
+### Where to look, by symptom
 
-**Stuck or runaway agents.** An agent that repeats the same tool call with the same result is paused automatically by the circuit breaker, on every provider. "Stop all agents" (Ctrl+Shift+.) pauses every running task at once, each resumable from its card.
-
-**Provider failures.** With automatic failover enabled, a task stopped by a rate limit, a spent quota, a refused key, or a lost connection resumes on the next account in your ordered chain, picking up at the phase where it stopped.
-
-**CI failures.** A task branch whose CI goes red surfaces in its own **Red Build** column on the Kanban board rather than silently blocking; self-healing and bisect agents can investigate from there.
-
-| Symptom | Where to look |
+| Symptom | Where to check |
 |---|---|
-| Build paused after a close/crash | Resume prompt at launch |
-| Server run interrupted | Desktop or mobile resume list |
-| Agent looping | Circuit breaker / Stop all agents |
-| Rate limit, bad key | Account failover chain |
-| CI red on a task branch | Red Build column |
-| Install/provider setup | [docs/INSTALLATION.md](../docs/INSTALLATION.md) |
-| Green on Linux, red on Windows | [docs/windows-development.md](../docs/windows-development.md) |
+| Provider won't connect or sign in fails | **Settings > AI accounts**: shows each provider's sign-in state, whether it answers, usage and key age |
+| Task stuck mid-run after a crash or close | App restart prompt / **Interrupted** cards on the board — see why it stopped and resume |
+| Agent repeating the same action | The **circuit breaker** auto-pauses an agent that repeats an identical tool call with the same result |
+| Need to halt everything | **"Stop all agents"** (sidebar button or Ctrl+Shift+.) pauses every running task |
+| Governance file rejected | An invalid `workpilot.policy.yaml` pauses every task until corrected |
+| Rate limits / spent quota / lost connection | Automatic failover moves the task to the next configured account or provider, resuming at the phase where it stopped |
+| CI failing on a task's branch | **Red Build** column on the Kanban board, with self-healing bisection naming the first bad commit |
+| Budget exceeded | Cost budgets pause the task at its limit, with an option to step down to a lighter model |
 
-Security vulnerabilities are reported through [docs/SECURITY.md](../docs/SECURITY.md), never as a public issue.
+### Logs and audit trails
+
+- Settings > Guardrails exports the policy audit trail (daily/weekly counts, including circuit-breaker trips) as CSV or JSON.
+- Rate-limit monitor (in Analytics) tracks account usage and switching.
+- Secrets are never written to logs, prompts, or error messages — logs are redacted by design, so troubleshooting output should never need to mask keys manually.
+
+### Command-line diagnostics
+
+From `apps/backend/`, `python run.py --list` shows every spec and its status, `python run.py --spec <id> --qa-status` checks QA state, and `python spec/validate_spec.py --spec-dir <dir> --checkpoint all` validates a spec directly. Full reference: [docs/CLI-USAGE.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/CLI-USAGE.md).
+
+### Reporting problems
+
+For bugs or unexpected behavior, open a [GitHub issue](https://github.com/krovomi/WorkPilot-AI/issues) or ask in [Discussions](https://github.com/krovomi/WorkPilot-AI/discussions). Security vulnerabilities must **never** be filed as a public issue — follow the private disclosure process in [docs/SECURITY.md](https://github.com/krovomi/WorkPilot-AI/blob/main/docs/SECURITY.md) instead.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

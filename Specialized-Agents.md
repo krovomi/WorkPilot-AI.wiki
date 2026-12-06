@@ -63,26 +63,26 @@ _Auto-generated from `apps/backend/prompts/` · 49 agents._
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Specialized Agents
 
-Beyond the core spec → planner → coder → QA pipeline, WorkPilot AI ships a set of specialized agents that handle narrow, recurring maintenance jobs outside the main build flow. Rather than writing directly to the project, every specialized agent proposes its work on a review branch, keeping the same "reviewed, always" guarantee that applies to the rest of the app.
+WorkPilot AI's build pipeline isn't limited to the core chain (spec → planner → coder → QA reviewer → QA fixer). Alongside that chain, the system ships a set of specialized agents, each focused on one kind of ongoing work rather than feature delivery. Their output always lands on a review branch — none of them write straight into the project folder.
 
-| Agent | What it does |
+| Agent | Focus |
 |---|---|
-| Test generator | Writes tests for coverage gaps |
-| Flaky test detective | Finds the cause of a flaky test and opens a fix card |
-| Refactorer | Proposes refactorings |
-| Docs and drift | Keeps documentation in sync with code |
+| Test generator | Writes tests to close coverage gaps |
+| Flaky test detective | Diagnoses flaky tests and opens a fix card with the cause |
+| Refactorer | Restructures code without changing behavior |
+| Docs and drift | Keeps documentation aligned with the code |
 | Accessibility | Scores WCAG 2.2 compliance and proposes fixes |
 | i18n | Handles translation and localization gaps |
-| API contract watcher | Flags breaking API changes |
-| Compliance evidence | Gathers compliance artifacts |
+| API contract watcher | Flags breaking changes to API contracts |
+| Compliance evidence | Gathers evidence for compliance requirements |
 | Notebooks | Checks cell dependencies and fresh-kernel runs |
-| Migration | Assists framework/version/language migrations |
-| Self-healing | Reacts to CI failures |
-| Technical debt tracker | Tracks and surfaces technical debt |
+| Migration | Supports framework, version and language migrations |
+| Self-healing on CI failures | Reacts to CI breakage automatically |
+| Technical debt tracker | Tracks accumulating technical debt |
 
-The self-healing agent goes further than reacting to the last commit: it tracks per-file risk trends across scans (surfacing fast-rising files and directories that degrade together), groups production errors from several monitoring tools into one incident per bug with its suspect commits, and bisects a CI failure in a temporary worktree to name the first bad commit for the fixer.
+The **self-healing** capability goes beyond reacting to the latest commit: it tracks risk trends per file across scans (surfacing a hot list of fast-rising files and directories degrading together), groups production errors from multiple monitoring tools into a single incident per bug with its suspect commits, and bisects a CI failure in a temporary worktree to name the first bad commit for the fixer.
 
-These agents sit alongside other orchestration features — Execution Waves grouping independent specs into conflict-free batches, Mission Control for running several agents toward one goal, and Pixel Office's visual representation of agents at work — but they are distinguished by being purpose-built for a single kind of upkeep task rather than general feature building. All of them can run on any of the supported AI providers, and their output always lands as a reviewable diff, never a direct write to your working tree.
+These agents work alongside orchestration features such as **Mission Control** (running several agents on one goal, with auto-composed crews suited to a task), **Agent Replay** (shareable recorded sessions), and **Pixel Office** (a visual, gamified view of agents at work). Every specialized agent operates under the same tool-and-permission model as the core pipeline — it can only use the tools declared for its type, on any AI provider.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

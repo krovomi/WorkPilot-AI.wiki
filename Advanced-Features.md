@@ -7,24 +7,28 @@ Mission Control, Arena Mode, Self-Healing, Voice Control, Batch Review Wizard, M
 <!-- AUTOGEN:NARRATIVE:START -->
 ## Advanced Features
 
-Beyond planning and building tasks, WorkPilot AI layers several advanced capabilities onto the core pipeline for teams that need more control, scale or insight into how agents work.
+Beyond the core plan-code-review-merge pipeline, WorkPilot AI offers several capabilities for scaling and customizing how tasks are built:
 
-**Orchestration at scale.** Mission Control groups queued specs into *execution waves* that share no files, computed from plans, worktrees and git history, then runs them wave by wave with no model call needed. Auto-compose assembles a crew of agents from a description or template, mixing providers and models filtered by capability and cost, and reassigns stuck agents mid-run. **Swarm mode** builds a plan's subtasks in parallel worktrees, merging each wave into the task branch. **Best-of-N** builds a task 2–4 times on different engines and keeps the best result, with an arbiter for divergent outcomes.
-
-**Engine comparison and visibility.** Arena and Bounty Board compare engines head-to-head; Repo bench measures them against your own past tasks. **Agent Replay** records and shares sessions (as a `.wpreplay` bundle or a standalone HTML/video export), with secrets and reasoning optionally masked.
-
-**Resilience and safety.** Cost budgets, a circuit breaker, and a global kill switch stop runaway or repeating agents. Governance lives in `workpilot.policy.yaml` (allowed hours, forbidden paths, token budgets), enforced identically across every provider.
-
-**Self-improving agents.** A shared Obsidian-based memory vault, journalled and reversible, feeds lessons back into specs, plans, code and QA. A **personal coach** learns individual coding style from git history; self-healing agents bisect CI failures and group production incidents.
-
-| Feature | Purpose |
+| Feature | What it does |
 |---|---|
-| Mission Control | Parallel wave-based orchestration |
-| Swarm mode | Parallel subtask builds, merged per wave |
-| Best-of-N | Multiple engines, best result kept |
-| Agent Replay | Shareable recorded sessions |
-| Shared memory | Cross-session lessons learned |
-| Policy-as-code | Enforced guardrails across providers |
+| **Swarm mode** | Builds a plan's subtasks side by side, each in its own worktree, merging into the task's branch after each wave |
+| **Best-of-N** | Builds a task 2–4 times on different engines and keeps the best result, with an arbiter when variants disagree |
+| **Automatic split & stacked tasks** | Splits large tasks into small, grouped pull requests, stacking them when they depend on each other |
+| **Multi-repo changes** | Applies one change across several repositories |
+| **Plan rehearsal** | Replays a spec's plan over the base branch before building |
+| **Red team** | After QA, an agent tries to break what the task built |
+| **Migration guard** | Reports what a task's database migrations would do to production, for any stack |
+| **Goal mode** | Marks a task done only when a command (e.g. `dotnet test`) exits successfully |
+| **Cross review** | A second AI engine independently reviews the work |
+| **Code mode** | A provider can write a single JavaScript `run_script` whose tool calls still pass through the same security checks |
+
+**Mission Control** lets several agents work toward one goal at once: specs are grouped into non-conflicting "waves" based on their plans and file overlap, then run wave by wave in merge order, with auto-composed crews mixing providers and models under a budget.
+
+**Approval tiers** (N0–N3) classify every pull request by risk — low-risk PRs merge automatically once green, higher-tiered ones wait for human approval. Dependabot and Renovate PRs get an **express lane** with no task and no model involved.
+
+**Runtime verification** starts and drives the actual app (web, Electron, mobile, API, or Windows desktop) after QA, capturing proof videos and comparing against the base branch, backed by **hard gates** that catch invented packages, toothless tests, and broken formal proofs.
+
+Specialized agents extend this further: a flaky test detective, refactorer, accessibility auditor, i18n checker, API contract watcher, migration agent, and a self-healing system that bisects CI failures and groups production errors into incidents — all proposing fixes on review branches, never writing directly to your project.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---

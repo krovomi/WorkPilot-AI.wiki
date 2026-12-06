@@ -5,25 +5,30 @@
 WorkPilot AI uses **Graphiti**, a semantic graph memory system, to retain knowledge across sessions. Agents no longer need to re-discover your project on each task.
 
 <!-- AUTOGEN:NARRATIVE:START -->
-## Memory System
+Memory in WorkPilot AI is a **shared brain** — a single Obsidian vault and graph that every agent reads and writes, across sessions and across AI providers. It carries forward lessons from one build to the next rather than starting each task cold.
 
-WorkPilot AI gives its agents a persistent, shared memory layer rather than letting each session start cold. Memory lives in a single Obsidian vault and graph that every agent — across sessions and across providers — can read and write. A **learning loop** analyzes each completed build with a model from whichever provider is selected, and the lessons it draws feed forward into the spec, planning, coding and QA phases of future work.
+**How it's used**
 
-Every change to a memory note is journalled, not silent:
-
-| Action | Behavior |
+| Stage | What memory contributes |
 |---|---|
-| Created, forgotten, restored, pinned, merged | Logged with author and reason |
-| Undo | Automatic changes reversible within the hour; a merge reversible anytime; two patterns merged by the learning loop reversible within 30 days |
-| Forgotten notes | Kept 30 days in a trash before permanent removal |
-| Conflicting sync | Flagged; a pair of notes that repeatedly flip-flop escalates to the maintainers the team names |
-| Scope | A memory note can be scoped to a specific part of the codebase |
+| Spec | A historical-context phase reads the vault before writing the spec (skipped if memory is off) |
+| Plan / code / QA | Lessons feed directly into these phases |
+| Learning loop | After each build, a model (from whichever provider is active) analyses the run and distills lessons back into the vault |
+| Task panel | Lists the adopted rules, learned patterns and kind-specific checkpoints (bug fix, refactor, upgrade…) a task's prompts carried; any one can be turned off for that task alone |
+| Skills | Provider-agnostic skill packs sit alongside the memory system |
 
-On a team server, project memory follows the same lifecycle, with write access governed by whoever is permitted to author the project's insights.
+**Lifecycle and governance**
 
-Beyond the general vault, memory surfaces concretely in day-to-day work: the task panel lists, per task, the adopted rules, learned patterns and kind-specific checkpoints (e.g., for a bug fix, refactor or upgrade) that were injected into that task's prompts — and any single one can be turned off for that task alone. A checkpoint for a given task kind only reaches the spec once this repository's own QA history shows that kind of spec recurring, so the system earns its checkpoints from evidence rather than assuming them upfront.
+Every memory decision — created, forgotten, restored, pinned, merged — is journalled with its author and reason, and can be reversed: the last automatic change within the hour, a merge at any time, or two patterns the learning loop merged within 30 days. Forgotten notes aren't deleted outright; they sit in a trash for 30 days first. A memory can also be scoped to a specific part of the code rather than the whole project.
 
-Memory is optional: `BRAIN_ENABLED=false` turns it off, and `WORKPILOT_BRAIN_DIR` controls where the vault is stored (default `~/.workpilot/brain`). On the mobile app, a card's project memory can be pinned, forgotten or restored directly from the phone.
+On a team server, project memory follows the same lifecycle, decided by whoever holds permission to write the project's insights. If a team sync contradicts an existing note, it's flagged; a pair of notes that keeps flip-flopping is escalated to the maintainers the team names. The mobile app lets a team member pin, forget or restore a project's memory entries directly.
+
+**Controls**
+
+- `BRAIN_ENABLED` (default on) turns memory off entirely.
+- `WORKPILOT_BRAIN_DIR` sets where the vault lives (default `~/.workpilot/brain`).
+
+Design rationale lives in `docs/architecture/memory-lifecycle.md`.
 <!-- AUTOGEN:NARRATIVE:END -->
 
 ---
