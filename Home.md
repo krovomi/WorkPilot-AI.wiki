@@ -13,13 +13,13 @@
 
 ---
 
-## 🆕 What's new in 1.7.0 / Nouveautés de la 1.7.0
+## 🆕 What's new in 1.8.0 / Nouveautés de la 1.8.0
 
-**Jira end to end**: Cloud, Data Center and Server, an account saved once and picked per project, Jira's own search in the import panel, imported tickets that keep their points, sprint and epic and follow their task's PR to the merge, an MCP server for the agents, on a team server and the phone too. Any task can be **linked by hand** to a Jira, Azure DevOps, GitHub or GitLab ticket, with a comment on it that names the task. **Azure OpenAI** is a real provider with one account per resource, **Settings > Scheduling** manages scheduled tasks (cron, chains of cards), a running task says **« Right now »** what it does, pull requests show **captures before and after**, and the tasks a close or a server restart interrupted are offered to resume. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
+A task's new **Changes** tab shows, live while the agent writes, the files that will make up its pull request, by subtask, by folder or as a graph, with the diff of the file being written and what just changed; **Working docs** lists everything the agent prepared (request, spec, plan read as phases, reports), and a team server pushes the changes to the desktop and the phone. The **time ruler** gives each estimated task three sourced time ranges (agents alone, with AI help, without AI), adds them up in sprint planning and compares them with the real time in Reports. **« Update all »** updates every agent CLI at the same time, and WorkPilot takes its new **« Plan de vol »** visual identity: app icons on every system and the phone, the logo in the team server's emails, and new README and wiki banners. → [Roadmap](Roadmap) · [Feuille de route](Roadmap.fr) · [Release notes](https://github.com/krovomi/WorkPilot-AI/releases)
 
-Jira de bout en bout, des tâches liées aux tickets, Azure OpenAI et des tâches planifiées.
+Les changements d'une tâche en direct, la règle des temps et l'identité « Plan de vol ».
 
-Before that, **1.6.1** added sprint planning and « Propose the sprint », and **1.6.0** made the Kanban an agile board you can ask questions: see the [Roadmap](Roadmap).
+Before that, **1.7.0** brought Jira end to end, tasks linked to tickets, Azure OpenAI and scheduled tasks: see the [Roadmap](Roadmap).
 
 ---
 

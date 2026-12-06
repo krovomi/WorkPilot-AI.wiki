@@ -20,7 +20,35 @@ WorkPilot AI vise à devenir le **framework de référence pour le développemen
 
 ## 🧭 Versions récentes
 
-### v1.7.0 — Stable actuelle (décembre 2026)
+### v1.8.0 — Stable actuelle (décembre 2026)
+
+*Les changements d'une tâche en direct, la règle des temps et l'identité « Plan de vol ».* Détail dans le
+[CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).
+
+- **Changements en direct** : l'onglet Changements d'une tâche liste les fichiers de sa future pull
+  request pendant que l'agent écrit (ajoutés, modifiés, supprimés, renommés, pas encore commités), par
+  sous-tâche, par dossier ou en graphe, avec le diff du fichier ouvert qui se relit tout seul, « Suivre
+  l'agent » et un fil d'activité ; « En ce moment », les sous-tâches et la carte de revue y mènent, et le
+  graphe des modifications en devient une vue. Sur un serveur d'équipe, le serveur pousse chaque
+  modification au bureau et au téléphone, qui ouvre le diff de n'importe quel fichier
+- **Documents de travail** (l'ancien onglet « Fichiers ») : la demande, la spécification, le plan lu en
+  phases et étapes avec leur état, le contexte du code, la complexité, les rapports de QA et tous les
+  autres fichiers écrits pour n'importe quel provider, lisibles ou bruts
+- **Règle des temps** : trois fourchettes de temps par tâche estimée (agents seuls, avec l'aide de l'IA,
+  sans IA), chacune avec sa source et sa fiabilité, sur les cartes, la tâche, la liste et la frise ; celle
+  des agents calibrée sans modèle sur leur temps réel, les humaines sur le temps noté dans Jira, le
+  barème de l'équipe (affinable par l'IA) ou le temps déclaré (coupé par défaut, réservé à
+  l'administrateur sur un serveur) ; planification du sprint en points ou en temps, rapports « Estimé
+  contre réel » et « Temps gagné » ; aussi sur un serveur d'équipe et le téléphone. Les points restent
+  l'unité du sprint
+- **« Tout mettre à jour »** dans Outils CLI lance toutes les mises à jour des CLI d'agents en même
+  temps ; un échec n'arrête plus les autres
+- **Identité visuelle « Plan de vol »** : nouvelle icône de l'app sur Windows, macOS et Linux, nouvelles
+  icônes iOS et Android (avec les icônes à thème d'Android 13), le logo dans les e-mails du serveur
+  d'équipe (intégré, rien n'est chargé depuis Internet), des bannières README et wiki qui suivent le
+  thème clair ou sombre de GitHub, et la charte dans `docs/brand.md`
+
+### v1.7.0 — 5 décembre 2026
 
 *Jira de bout en bout, des tâches liées aux tickets, Azure OpenAI et des tâches planifiées.* Détail dans le
 [CHANGELOG](https://github.com/krovomi/WorkPilot-AI/blob/main/CHANGELOG.md).

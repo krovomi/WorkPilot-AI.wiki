@@ -26,7 +26,15 @@ The view is reachable from the desktop app's menu and, like the rest of the Kanb
 
 ## Recent releases
 
-### v1.7.0 — current stable (December 2026)
+### v1.8.0 — current stable (December 2026)
+
+- **Changes, live**: a task's Changes tab lists the files of its future pull request while the agent writes (added, modified, deleted, renamed, not committed yet), by subtask, by folder or as a graph, with the open file's diff refreshed by itself, « Follow the agent » and an activity rail; « Right now », the subtasks and the review card lead to it, and the change graph became one of its views. On a team server the server pushes each change to the desktop and the phone, which opens any file's diff
+- **Working docs** (formerly « Files »): the request, the spec, the plan read as phases and steps with their state, the code context, the complexity, the QA reports and every other file written for any provider, readable or raw
+- **Time ruler**: three time ranges per estimated task (agents alone, with AI help, without AI), each with its source and reliability, on the cards, the task, the list and the timeline; the agents' range is calibrated without any model on their real time, the human ones on Jira's logged time, the team's scale (refinable by AI) or declared time (off by default, admin-only on a server); sprint planning in points or time, « Estimated vs actual » and « Time saved » reports; on a team server and the phone too. Points stay the sprint's unit
+- **« Update all »** in CLI Tools runs every agent CLI update at the same time; one failure no longer stops the others
+- **« Plan de vol » visual identity**: new app icon on Windows, macOS and Linux, new iOS and Android icons (with Android 13 themed icons), the logo in the team server's emails (embedded, nothing loaded from the Internet), README and wiki banners that follow GitHub's light or dark theme, and the brand charter in `docs/brand.md`
+
+### v1.7.0 — December 5, 2026
 
 - **Jira end to end**: Jira Cloud, Data Center and Server (API token, scoped token or personal access token), an account saved once in Settings > Forge and Jira accounts and picked per project; the import panel lets Jira run the search (words, my tickets, current sprint, unfinished, JQL, more pages); an imported ticket keeps its points, sprint, epic, parent, labels and component, is never imported twice and can be refreshed; the PR's link, a comment and a status change go back to the ticket when the PR opens and merges; agents get the project's Jira as an MCP server, read-only unless allowed; the same on a team server with each member's token, and on the phone
 - **Linked tickets**: link a task by hand to a Jira ticket, an Azure DevOps work item or a GitHub or GitLab issue, read before the link, with a comment on the ticket that names the task (removed at unlink), a badge per ticket on the card and search by key; on the desktop, a team server and the phone
