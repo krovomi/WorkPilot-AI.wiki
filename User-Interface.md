@@ -337,6 +337,16 @@ While a task runs, its Overview opens on « Right now »: the phase and since wh
 
 ![Right now](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-now.png)
 
+### Changes and working docs
+
+A task's **Changes** tab shows the files that will make up its pull request, updated live while the agent writes (added, modified, deleted, renamed, not committed yet), whatever the project's language or the AI provider. Group them by subtask, by folder or as a graph; the open file's diff refreshes by itself, « Follow the agent » opens the file it is writing, and an activity rail says what just changed. Before the first file the tab points to the working docs; once the branch is merged it shows the files the subtasks recorded. « Right now », a click on a subtask and the review card each lead to Changes, filtered on that subtask when it applies. On a team server, the server pushes each change to the desktop and to the phone, whose card marks the file that just changed and opens any file's diff. Design: [task-changes-live.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/task-changes-live.md).
+
+![Changes](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-changes.png)
+
+**Working docs** (formerly « Files ») lists everything the agent prepared for the task, in three groups (what the task must do, how the agent goes about it, reports and other files): the request, the specification, the plan read as phases and steps with their state, the code context, the complexity, the QA reports and every other file of the spec folder written for Claude or another provider. Each reads formatted or raw; a file that is not text or is too big is named without a preview.
+
+![Working docs](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/working-docs.png)
+
 ### Scheduling
 
 Settings > Scheduling lists the scheduled tasks of every project: days and a time, or a five-field cron expression with its next three runs; each can be edited, paused or deleted there. A scheduled task can create a **chain of cards** (Lint, then Test, then Build…) where each card waits for the previous one, and the page shows the chain's progress. The scheduler can start with the app or by hand and checks the clock every 5 to 120 seconds (30 by default); a team project's schedules are run by the server. Design: [automations.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/automations.md).

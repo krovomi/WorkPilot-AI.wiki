@@ -33,7 +33,7 @@ WorkPilot AI is built to work with the engine you already use rather than lockin
 | OpenRouter, Hugging Face | API key — hundreds of models behind one gateway, filtered to those that call tools, with price and context read from the gateway |
 | Azure OpenAI | Resource endpoint, key and deployment names; one account per resource |
 | Local models | Ollama, LM Studio or llama.cpp, no key needed |
-| Agent CLIs | Codex, OpenCode, Antigravity, pi, Hermes — installed and updated in one click from the CLI Tools sidebar |
+| Agent CLIs | Codex, OpenCode, Antigravity, pi, Hermes — installed and updated in one click from the CLI Tools sidebar; « Update all » runs every update at the same time |
 
 You can register several accounts per provider — multiple API keys for key-based providers, several Claude sign-in profiles, one sign-in per account for Copilot, Codex CLI and Gemini CLI. Each provider has a default account you switch from its popover, and each account can track spend against an optional monthly budget; a project or even a single Kanban card can pin its own account.
 

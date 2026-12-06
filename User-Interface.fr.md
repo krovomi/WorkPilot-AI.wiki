@@ -342,6 +342,16 @@ Pendant qu'une tâche tourne, son onglet Avancement s'ouvre sur « En ce moment 
 
 ![En ce moment](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-now.png)
 
+### Changements et documents de travail
+
+L'onglet **Changements** d'une tâche montre les fichiers qui composeront sa pull request, mis à jour en direct pendant que l'agent écrit (ajoutés, modifiés, supprimés, renommés, pas encore commités), quel que soit le langage du projet ou le provider IA. On les range par sous-tâche, par dossier ou en graphe ; le diff du fichier ouvert se relit tout seul, « Suivre l'agent » ouvre le fichier qu'il est en train d'écrire, et un fil d'activité dit ce qui vient de changer. Avant le premier fichier, l'onglet renvoie vers les documents de travail ; une fois la branche fusionnée, il montre les fichiers enregistrés par les sous-tâches. « En ce moment », un clic sur une sous-tâche et la carte de revue mènent chacun à Changements, filtré sur cette sous-tâche quand il y a lieu. Sur un serveur d'équipe, le serveur pousse chaque modification au bureau et au téléphone, dont la carte marque le fichier qui vient de changer et ouvre le diff de n'importe quel fichier. Conception : [task-changes-live.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/task-changes-live.md).
+
+![Changements](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/task-changes.png)
+
+**Documents de travail** (l'ancien onglet « Fichiers ») liste tout ce que l'agent a préparé pour la tâche, en trois groupes (ce que la tâche doit faire, comment l'agent s'y prend, rapports et autres fichiers) : la demande, la spécification, le plan lu en phases et étapes avec leur état, le contexte du code, la complexité, les rapports de QA et tous les autres fichiers du dossier de spec écrits pour Claude ou un autre provider. Chacun se lit mis en forme ou brut ; un fichier qui n'est pas du texte ou qui est trop gros est nommé sans aperçu.
+
+![Documents de travail](https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/screenshots/working-docs.png)
+
 ### Planification
 
 Paramètres > Planification liste les tâches planifiées de tous les projets : des jours et une heure, ou une expression cron à cinq champs avec ses trois prochains passages ; chacune s'y modifie, se met en pause ou se supprime. Une tâche planifiée peut créer une **chaîne de cartes** (Lint, puis Test, puis Build…) où chaque carte attend la précédente, et la page montre l'avancement de la chaîne. Le planificateur démarre avec l'app ou à la main et regarde l'horloge toutes les 5 à 120 secondes (30 par défaut) ; les plannings d'un projet d'équipe sont tenus par le serveur. Conception : [automations.md](https://github.com/krovomi/WorkPilot-AI/blob/develop/docs/architecture/automations.md).
