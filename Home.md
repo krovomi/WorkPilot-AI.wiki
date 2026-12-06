@@ -1,3 +1,10 @@
+<a href="https://github.com/krovomi/WorkPilot-AI">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/brand/png/readme-banner-en-dark.png">
+  <img alt="WorkPilot AI. Describe it. AI agents plan, code, test and open the pull request. Any stack, any AI provider, runs on your machine." src="https://raw.githubusercontent.com/krovomi/WorkPilot-AI/develop/.github/assets/brand/png/readme-banner-en-light.png" width="100%">
+</picture>
+</a>
+
 # WorkPilot AI Wiki
 
 **WorkPilot AI** is an autonomous multi-agent coding framework that **plans, builds, and validates** software for you. Describe a goal — WorkPilot AI handles analysis, breakdown, implementation, testing, review and merge.
